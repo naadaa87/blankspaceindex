@@ -6,6 +6,8 @@
 const { INDEXES, BADGES, PICTOGRAMS, JOURNEY } = require('../data/registry');
 const { TRACK, MARKET, ONSITE_ONLY } = require('../data/site');
 const { pipeline } = require('../partials/figures');
+const { PRICING } = require('../data/pricing');
+const CREDIT = PRICING.credit.toProject;
 
 /* ---------- 인라인 아이콘 ---------- */
 const I = {
@@ -129,7 +131,7 @@ module.exports = (entry) => {
             <span># 데이터 기반 진단</span><span># 근거와 한계 병기</span><span># 검증 상태 공개</span><span># 무저장 무료 진단</span>
           </div>
           <div class="btn-row">
-            <a class="btn btn--primary btn--lg" href="/check/">3분 무료 진단 시작하기</a>
+            <a class="btn btn--primary btn--lg" href="/check/" data-kpi="무료 진단 시작 · 메인">3분 무료 진단 시작하기</a>
             <a class="btn btn--ghost btn--lg" href="/about-index/">지수 체계 보기</a>
           </div>
           <div class="feature-row">
@@ -191,7 +193,7 @@ module.exports = (entry) => {
         </div>`
         ).join('\n        ')}
       </div>
-      <p class="lead reveal" style="max-width:760px;margin-top:44px;">평균은 방향을 보여 주지만, 결정은 언제나 자산 하나에서 일어납니다. 같은 13.1%라는 숫자 아래에서 어떤 거리는 다시 채워지고, 어떤 건물은 몇 년째 그대로 비어 있습니다. 지금 필요한 것은 시장의 평균이 아니라 <em style="font-style:normal;color:var(--teal);font-weight:600;">내 공간이 왜 그런지에 대한 진단</em>입니다.</p>
+      <p class="lead reveal" style="max-width:760px;margin-top:44px;">평균은 방향을 보여 주지만, 결정은 언제나 자산 하나에서 일어납니다. 같은 13.7%라는 숫자 아래에서 어떤 거리는 다시 채워지고, 어떤 건물은 몇 년째 그대로 비어 있습니다. 지금 필요한 것은 시장의 평균이 아니라 <em style="font-style:normal;color:var(--teal);font-weight:600;">내 공간이 왜 그런지에 대한 진단</em>입니다.</p>
     </div>
   </section>
 
@@ -398,7 +400,7 @@ module.exports = (entry) => {
       </div>
       <div class="btn-row reveal">
         <a class="btn btn--primary" href="/products/onsite/">현장 점검 알아보기</a>
-        <a class="btn btn--ghost" href="/apply/#onsite">사전 신청하기</a>
+        <a class="btn btn--ghost" href="/apply/#onsite" data-kpi="현장 점검 신청 · 사전 신청하기">사전 신청하기</a>
       </div>
     </div>
   </section>
@@ -424,6 +426,30 @@ module.exports = (entry) => {
     </div>
   </section>
 
+  <!-- 10-2. 진단 다음은 실행 — 공백 본사이트와의 관계 -->
+  <section class="section section--tight" aria-labelledby="exec-title">
+    <div class="container">
+      <div class="exec-band reveal">
+        <div>
+          <p class="eyebrow">진단 다음</p>
+          <h2 class="h1" id="exec-title">진단은 여기서,<br><em>실행은 공백이 합니다</em></h2>
+          <p class="lead">BLANK SPACE INDEX는 공간을 판정하는 평가 체계이고, 그 판정을 실제 공간으로 옮기는 기획·구축·운영은 같은 회사의 실행 사업 <b>공백</b>이 맡습니다. 두 쪽은 하나의 케이스번호로 이어지고, 수임이 결정되면 임대인센터에 프로젝트가 열려 진행 상황과 자료, 일정, 정산을 한 화면에서 보실 수 있습니다.</p>
+          <p class="muted" style="margin-top:14px;">유료 진단 비용은 이후 실행 프로젝트 계약에서 ${CREDIT} 공제됩니다. 진단만 받고 다른 업체와 실행하셔도 됩니다 — 결과지는 그대로 쓰실 수 있습니다.</p>
+          <div class="btn-row">
+            <a class="btn btn--dark" href="https://vacancy.co.kr" rel="noopener" data-kpi="공백 본사이트 이동 · 메인">공백 · 공실개발 사업 보기</a>
+            <a class="btn btn--ghost" href="https://vacancy.co.kr/center" rel="noopener" data-kpi="임대인센터 이동 · 메인">임대인센터 로그인</a>
+          </div>
+        </div>
+        <ol class="exec-flow">
+          <li><span class="num">01</span><b>진단</b><p>BLANK SPACE INDEX에서 원인과 적합 모델을 판정합니다.</p></li>
+          <li><span class="num">02</span><b>케이스 개설</b><p>신청이 접수되면 케이스번호가 붙고 담당자가 배정됩니다.</p></li>
+          <li><span class="num">03</span><b>제안·수임</b><p>대안 비교와 수지를 제안서로 받고, 진행 여부를 정하십니다.</p></li>
+          <li><span class="num">04</span><b>임대인센터</b><p>프로젝트가 열리고 진행·자료·일정·정산이 한곳에 모입니다.</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
   <!-- 11. 최종 CTA -->
   <section class="section final-cta" aria-labelledby="cta-title">
     <div class="container">
@@ -432,7 +458,7 @@ module.exports = (entry) => {
         <h2 class="h1" id="cta-title">주소 하나로 시작해 보세요</h2>
         <p class="lead">3분이면 방향과 위험 신호, 그리고 아직 확인되지 않은 항목이 보입니다.</p>
         <div class="btn-row">
-          <a class="btn btn--primary btn--lg" href="/check/">3분 무료 진단 시작하기</a>
+          <a class="btn btn--primary btn--lg" href="/check/" data-kpi="무료 진단 시작 · 메인">3분 무료 진단 시작하기</a>
           <a class="btn btn--ghost btn--lg" href="/contact/">궁금한 점 문의하기</a>
         </div>
         <div class="final-cta__meta">

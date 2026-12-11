@@ -74,7 +74,7 @@ module.exports = (entry) => {
           <p class="duo__q">“주차 지표 2/5점(현장 실측, 반경 200m 내 공영주차장 34면). 주말 피크 만차율이 높아 예약형 모델의 취소 리스크 요인. 다음 행동 — 인근 민영주차장 2곳과 월 계약 견적을 확인하고, 주차 안내를 예약 확정 문자에 포함.”</p>
           <p>근거(실측)와 숫자(2/5점·34면)와 다음 행동(견적 확인·문자 포함)이 모두 있습니다.</p></div>
       </div>
-      <div class="btn-row reveal"><a class="btn btn--primary" href="/index/smfi/check/">예비 진단으로 먼저 계산해 보기</a><a class="btn btn--ghost" href="/apply/">본 평가 상담하기</a></div>
+      <div class="btn-row reveal"><a class="btn btn--primary" href="/index/smfi/check/">예비 진단으로 먼저 계산해 보기</a><a class="btn btn--ghost" href="/apply/" data-kpi="신청 허브 · 본 평가 상담하기">본 평가 상담하기</a></div>
     </div>
   </section>
   <section class="section">

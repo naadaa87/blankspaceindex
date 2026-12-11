@@ -19,7 +19,9 @@ const MUST_ASSETS = [
 
 const issues = [];
 const pages = [];
+// 관리자 화면(/admin)은 검색에 내보내지 않는 운영 도구라 공개 페이지 규칙(설명문·canonical)을 적용하지 않는다
 (function walk(d) {
+  if (/\/admin$/.test(d)) return;
   for (const f of fs.readdirSync(d)) {
     const p = d + '/' + f;
     if (fs.statSync(p).isDirectory()) walk(p);
@@ -59,7 +61,8 @@ for (const p of pages) {
   }
   for (const m of h.matchAll(/href="(\/[^"#]+?)\/?"/g)) {
     const x = m[1];
-    if (x.startsWith('/assets') || x === '/favicon.ico') continue;
+    // /api 는 서버 함수, /admin 은 검색에서 빼는 관리자 화면 — 정적 링크 검사 대상이 아니다
+    if (x.startsWith('/assets') || x.startsWith('/api/') || x.startsWith('/admin') || x === '/favicon.ico') continue;
     const tf = ROOT + x + (/\.(xml|txt|png|svg|ico)$/.test(x) ? '' : '/index.html');
     if (!fs.existsSync(tf)) issues.push(['링크', rel, x]);
   }

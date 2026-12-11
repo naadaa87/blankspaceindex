@@ -59,7 +59,7 @@
       <div class="nav-sub"><div class="nav-sub__group"><a href="/b2b/#franchise">프랜차이즈 출점 검토</a><a href="/b2b/#broker">중개·자산관리 제휴</a><a href="/b2b/#public">지자체·공공</a><a href="/b2b/#inquiry">제휴 문의</a></div></div>
     </div>
     </nav>
-    <a class="btn btn--primary btn--sm header-cta" href="/check/">3분 무료 진단</a>
+    <a class="btn btn--primary btn--sm header-cta" href="/check/" data-kpi="무료 진단 · 상단 고정">3분 무료 진단</a>
     <button class="nav-burger" aria-expanded="false" aria-controls="mobile-menu" aria-label="메뉴 열기">
       <span></span><span></span><span></span>
     </button>
@@ -75,7 +75,7 @@
       <div class="mobile-menu__sub" hidden><a href="/works/">실적·레퍼런스</a><a href="/insights/">자료실</a><a href="/faq/">자주 묻는 질문</a><a href="/glossary/">용어집</a></div>
       <button class="mobile-menu__group" aria-expanded="false">B2B·제휴 <span class="caret"></span></button>
       <div class="mobile-menu__sub" hidden><a href="/b2b/#franchise">프랜차이즈 출점 검토</a><a href="/b2b/#broker">중개·자산관리 제휴</a><a href="/b2b/#public">지자체·공공</a><a href="/b2b/#inquiry">제휴 문의</a></div>
-      <a class="btn btn--primary mobile-menu__cta" href="/check/">3분 무료 진단</a>
+      <a class="btn btn--primary mobile-menu__cta" href="/check/" data-kpi="무료 진단 · 모바일 메뉴">3분 무료 진단</a>
   </div>
 </header>
 <main id="main">
@@ -90,8 +90,8 @@
           <p class="dhero__name">적정임대료 진단 <span class="code-tag">SRVI 2.1</span> <button type="button" class="badge badge--expert" data-badge="expert" title="전문가 설계 — 설명 보기">Expert-designed</button></p>
           <p class="hero__sub">명목 임대료가 같아도 보증금과 렌트프리, 관리비의 성격에 따라 실제 부담은 크게 다릅니다. 이 진단은 그 차이를 유효임대료로 환산해, 지금 조건이 시장 범위의 어디에 있는지를 봅니다.</p>
           <div class="btn-row">
-            <a class="btn btn--primary btn--lg" href="/apply/#pro">Standard 시작하기</a>
-                   <a class="btn btn--ghost btn--lg" href="/apply/#pro">전문가 진단(Pro) 문의</a>
+            <a class="btn btn--primary btn--lg" href="/apply/#pro" data-kpi="전문가 진단 신청 · Standard 시작하기">Standard 시작하기</a>
+                   <a class="btn btn--ghost btn--lg" href="/apply/#pro" data-kpi="전문가 진단 신청 · 전문가 진단(Pro) 문의">전문가 진단(Pro) 문의</a>
           </div>
           <div class="dhero__meta">
             <span>7문항 · 5분 이내</span><span>결과지 5면 · 신뢰도 충족 시 즉시 발행</span>
@@ -154,10 +154,9 @@
       <div class="section-head reveal"><p class="eyebrow">Standard와 Pro</p><h2 class="h1">두 버전의 약속 수준</h2>
         <p class="lead">Standard는 응답 기반으로 즉시 계산되는 셀프 진단이고, Pro는 자료를 검증하고 평가자가 검토·서명하는 전문가 진단입니다.</p></div>
       <div class="sp-wrap reveal">
-        <table class="table sp-table">
-          <thead><tr><th style="width:16%;"></th><th><span class="chip">Standard · 셀프</span></th><th><span class="chip chip--green">Pro · 전문가</span></th></tr></thead>
+        <table class="table sp-table"><thead><tr><th style="width:16%;"></th><th><span class="chip">Standard · 셀프</span></th><th><span class="chip chip--green">Pro · 전문가</span></th></tr></thead>
           <tbody>
-            <tr><th scope="row">입력</th><td>7문항 · 5분 이내 (대장 자동 채움: 면적·층·용도·연식)</td><td>임대차계약서·관리비 내역 등 제출 + 사례 직접 선정</td></tr><tr><th scope="row">산출</th><td>시장 밴드 위의 내 위치 + 적정 비율·판정 + 등가 조합 + 3가격점 시나리오</td><td>전체 + 공실조정 권장가 + 관리비 성격 판정 + 민감도</td></tr><tr><th scope="row">결과지</th><td>5면 · 신뢰도 C 60 이상 발행 · 본인 참고 전용</td><td>검토자 서명 리포트 · 협상 자리에 사용 가능</td></tr><tr><th scope="row">납기</th><td>즉시</td><td>영업일 3일</td></tr><tr><th scope="row">말하지 않는 것</th><td>공실조정 권장가, 관리비 성격 판정</td><td>검증 없는 확정가</td></tr>
+            <tr><th scope="row">입력</th><td data-th="Standard · 셀프">7문항 · 5분 이내 (대장 자동 채움: 면적·층·용도·연식)</td><td data-th="Pro · 전문가">임대차계약서·관리비 내역 등 제출 + 사례 직접 선정</td></tr><tr><th scope="row">산출</th><td data-th="Standard · 셀프">시장 밴드 위의 내 위치 + 적정 비율·판정 + 등가 조합 + 3가격점 시나리오</td><td data-th="Pro · 전문가">전체 + 공실조정 권장가 + 관리비 성격 판정 + 민감도</td></tr><tr><th scope="row">결과지</th><td data-th="Standard · 셀프">5면 · 신뢰도 C 60 이상 발행 · 본인 참고 전용</td><td data-th="Pro · 전문가">검토자 서명 리포트 · 협상 자리에 사용 가능</td></tr><tr><th scope="row">납기</th><td data-th="Standard · 셀프">즉시</td><td data-th="Pro · 전문가">영업일 3일</td></tr><tr><th scope="row">말하지 않는 것</th><td data-th="Standard · 셀프">공실조정 권장가, 관리비 성격 판정</td><td data-th="Pro · 전문가">검증 없는 확정가</td></tr>
           </tbody>
         </table>
       </div>
@@ -265,8 +264,8 @@
         <a class="next-card" href="/index/vacancy/"><b>공실 수익화 평가 진단</b><p>조건이 맞는데도 비어 있다면 — 다른 축의 원인 확인</p><span class="index-card__cta">바로 가기</span></a><a class="next-card" href="/index/cashflow/"><b>현금흐름 진단</b><p>임대료를 현금흐름 전체 위에서 보고 싶다면 (준비 중)</p><span class="index-card__cta">바로 가기</span></a><a class="next-card" href="/apply/"><b>전문가 진단(Pro) 문의</b><p>협상 자리에 쓸 서명 리포트가 필요하다면</p><span class="index-card__cta">바로 가기</span></a>
       </div>
       <div class="btn-row reveal">
-        <a class="btn btn--primary btn--lg" href="/apply/#pro">Standard 시작하기</a>
-        <a class="btn btn--ghost btn--lg" href="/check/">3분 무료 진단부터 해 보기</a>
+        <a class="btn btn--primary btn--lg" href="/apply/#pro" data-kpi="전문가 진단 신청 · Standard 시작하기">Standard 시작하기</a>
+        <a class="btn btn--ghost btn--lg" href="/check/" data-kpi="무료 진단 · 지수 상세">3분 무료 진단부터 해 보기</a>
       </div>
     </div>
   </section>
@@ -301,6 +300,11 @@
         <div class="footer-col">
           <span class="lbl">준비 중</span>
           <ul><li><a class="is-preparing" href="/index/cashflow/">현금흐름 진단</a></li><li><a class="is-preparing" href="/index/facility/">시설·설비 상태 점검</a></li><li><a class="is-preparing" href="/index/tenant/">임차인 안정성 진단</a></li><li><a class="is-preparing" href="/index/value/">건물 가치 범위 분석</a></li></ul>
+          <span class="lbl" style="margin-top:22px;">실행은 공백이 합니다</span>
+          <ul>
+            <li><a href="https://vacancy.co.kr" rel="noopener" data-kpi="공백 본사이트 이동">공백 · vacancy.co.kr</a></li>
+            <li><a href="https://vacancy.co.kr/center" rel="noopener" data-kpi="임대인센터 이동">임대인센터 로그인</a></li>
+          </ul>
         </div>
         <div class="footer-col">
           <span class="lbl">회사와 신뢰</span>
@@ -328,7 +332,7 @@
           
           
         </p>
-        <p style="margin-top:8px;color:#6B7774;">사업자등록번호·통신판매업 신고번호·주소는 온라인 결제 개시에 맞춰 이 자리에 표기됩니다. 현재는 모든 신청을 이메일로 접수합니다.</p>
+        <p style="margin-top:8px;color:#93A19C;">사업자등록번호·통신판매업 신고번호·주소는 온라인 결제 개시에 맞춰 이 자리에 표기됩니다. 지금은 결제를 받지 않고, 신청은 접수 후 서면 견적으로 진행합니다.</p>
       </div>
       <div class="footer-bottom">
         <span>© <span data-year>2026</span> BLANK Inc. · BLANK SPACE INDEX</span>

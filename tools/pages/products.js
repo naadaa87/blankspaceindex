@@ -53,7 +53,7 @@ module.exports = (entry) => {
                <p class="prod__desc">${desc}</p>
                <div class="prod__price"><b>${label(PRICING.standard[key]).main}</b><small>${label(PRICING.standard[key]).sub}</small></div>
                <div class="prod__foot"><span class="prod__terms">${terms}</span>
-                 <span class="prod__btns"><a class="btn btn--ghost btn--sm" href="${href}">자세히</a><a class="btn btn--primary btn--sm" href="/apply/#pro">시작하기</a></span></div>`
+                 <span class="prod__btns"><a class="btn btn--ghost btn--sm" href="${href}">자세히</a><a class="btn btn--primary btn--sm" href="/apply/#pro" data-kpi="전문가 진단 신청 · 시작하기">시작하기</a></span></div>`
             )
           )
           .join('\n        ')}
@@ -80,7 +80,7 @@ module.exports = (entry) => {
                <p class="prod__desc">${desc}</p>
                <div class="prod__price"><b>${label(PRICING.pro[key]).main}</b><small>${label(PRICING.pro[key]).sub}</small></div>
                <div class="prod__foot"><span class="prod__terms">${terms}</span>
-                 <span class="prod__btns"><a class="btn btn--ghost btn--sm" href="${href}">자세히</a><a class="btn btn--primary btn--sm" href="/apply/#pro">신청하기</a></span></div>`
+                 <span class="prod__btns"><a class="btn btn--ghost btn--sm" href="${href}">자세히</a><a class="btn btn--primary btn--sm" href="/apply/#pro" data-kpi="전문가 진단 신청 · 신청하기">신청하기</a></span></div>`
             )
           )
           .join('\n        ')}
@@ -164,7 +164,7 @@ module.exports = (entry) => {
       <div class="section-head section-head--center reveal">
         <h2 class="h1">어디서 시작할지 모르겠다면</h2>
         <p class="lead">3분 무료 진단이 상황에 맞는 상품을 골라 드립니다.</p>
-        <div class="btn-row"><a class="btn btn--primary btn--lg" href="/check/">3분 무료 진단 시작하기</a><a class="btn btn--ghost btn--lg" href="/apply/">바로 신청하기</a></div>
+        <div class="btn-row"><a class="btn btn--primary btn--lg" href="/check/">3분 무료 진단 시작하기</a><a class="btn btn--ghost btn--lg" href="/apply/" data-kpi="신청 허브 · 바로 신청하기">바로 신청하기</a></div>
       </div>
     </div>
   </section>`;

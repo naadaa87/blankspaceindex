@@ -14,7 +14,7 @@ module.exports = (entry) => {
           <h1 class="h-display" style="font-size:clamp(30px,3.8vw,44px);">원격이 못 본 것을,<br><em>가서 확정합니다</em></h1>
           <p class="hero__sub">리포트에 확인 불가로 남은 항목은 결국 현장에서 끝납니다. 일곱 개 영역, 약 100개 항목을 실측하고 사진으로 남겨 — 추정을 확정으로 바꿉니다.</p>
           <div class="btn-row">
-            <a class="btn btn--primary btn--lg" href="/apply/#onsite">사전 신청하기</a>
+            <a class="btn btn--primary btn--lg" href="/apply/#onsite" data-kpi="현장 점검 신청 · 사전 신청하기">사전 신청하기</a>
             <a class="btn btn--ghost btn--lg" href="/check/">3분 무료 진단부터</a>
           </div>
           <div class="dhero__meta"><span>방문 후 영업일 5일 발행</span><span>사진 증빙 리포트</span><span>육안·비파괴 측정 범위</span></div>
@@ -87,7 +87,7 @@ module.exports = (entry) => {
       <div class="section-head section-head--center reveal">
         <h2 class="h1">확인 필요를 확정으로</h2>
         <p class="lead">사전 신청을 남겨 주시면 권역·일정이 열리는 대로 순서대로 연락드립니다.</p>
-        <div class="btn-row"><a class="btn btn--primary btn--lg" href="/apply/#onsite">현장 점검 사전 신청</a></div>
+        <div class="btn-row"><a class="btn btn--primary btn--lg" href="/apply/#onsite" data-kpi="현장 점검 신청 · 현장 점검 사전 신청">현장 점검 사전 신청</a></div>
       </div>
     </div>
   </section>`;

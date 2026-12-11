@@ -59,7 +59,7 @@
       <div class="nav-sub"><div class="nav-sub__group"><a href="/b2b/#franchise">프랜차이즈 출점 검토</a><a href="/b2b/#broker">중개·자산관리 제휴</a><a href="/b2b/#public">지자체·공공</a><a href="/b2b/#inquiry">제휴 문의</a></div></div>
     </div>
     </nav>
-    <a class="btn btn--primary btn--sm header-cta" href="/check/">3분 무료 진단</a>
+    <a class="btn btn--primary btn--sm header-cta" href="/check/" data-kpi="무료 진단 · 상단 고정">3분 무료 진단</a>
     <button class="nav-burger" aria-expanded="false" aria-controls="mobile-menu" aria-label="메뉴 열기">
       <span></span><span></span><span></span>
     </button>
@@ -75,7 +75,7 @@
       <div class="mobile-menu__sub" hidden><a href="/works/">실적·레퍼런스</a><a href="/insights/">자료실</a><a href="/faq/">자주 묻는 질문</a><a href="/glossary/">용어집</a></div>
       <button class="mobile-menu__group" aria-expanded="false">B2B·제휴 <span class="caret"></span></button>
       <div class="mobile-menu__sub" hidden><a href="/b2b/#franchise">프랜차이즈 출점 검토</a><a href="/b2b/#broker">중개·자산관리 제휴</a><a href="/b2b/#public">지자체·공공</a><a href="/b2b/#inquiry">제휴 문의</a></div>
-      <a class="btn btn--primary mobile-menu__cta" href="/check/">3분 무료 진단</a>
+      <a class="btn btn--primary mobile-menu__cta" href="/check/" data-kpi="무료 진단 · 모바일 메뉴">3분 무료 진단</a>
   </div>
 </header>
 <main id="main">
@@ -84,7 +84,7 @@
     <div class="container">
       <p class="eyebrow">신청 허브</p>
       <h1 class="h-display" style="font-size:clamp(30px,3.8vw,44px);">무엇을 진행할지<br>여기서 고르시면 됩니다</h1>
-      <p class="hero__sub" style="max-width:660px;">네 갈래 중 하나를 골라 신청을 남겨 주세요. 신청은 지금 바로 받습니다. 온라인 결제와 마이페이지 진행 추적은 2차 오픈에서 열리며, 그때까지는 이메일로 접수해 <b>영업일 1일 안에</b> 회신드립니다.</p>
+      <p class="hero__sub" style="max-width:680px;">네 갈래 중 하나를 골라 아래에서 바로 신청하시면 됩니다. 접수번호가 즉시 발급되고, 담당자가 <b>접수 당일</b> 확인 연락을 드립니다. 자료가 갖춰지면 영업일 3일 안에 1차 검토 방향을 회신드립니다.</p>
     </div>
   </section>
 
@@ -93,53 +93,178 @@
       <div class="apply-grid">
         <div class="apply-card reveal" id="pro">
           <div class="prod__head"><span class="chip">Standard · Pro</span><h2 class="h2">전문가 진단 신청</h2><span class="code-tag">지수 선택형</span></div>
-          <p class="prod__desc">공실 수익화 · 적정임대료 · 업종 영업 허가신청 중 지수를 골라 신청합니다. Standard는 즉시형, Pro는 자료 검증과 검토자 서명이 들어갑니다.</p>
-          <div class="apply-docs"><span class="lbl">신청 시 알려 주시면 좋은 것</span><ul><li>원하는 지수(공실 수익화 / 적정임대료 / 업종 영업 허가신청)</li><li>Pro 희망 시 — 임대차계약서·관리비 내역 등 보유 자료 여부</li><li>의뢰 목적 한 줄</li></ul></div>
-          <a class="btn btn--primary" href="mailto:spaceblank0100@gmail.com?subject=%5B%EC%82%AC%EC%A0%84%20%EC%8B%A0%EC%B2%AD%5D%20%EC%A0%84%EB%AC%B8%EA%B0%80%20%EC%A7%84%EB%8B%A8&body=%EC%8B%A0%EC%B2%AD%20%EC%9C%A0%ED%98%95%3A%20%EC%A0%84%EB%AC%B8%EA%B0%80%20%EC%A7%84%EB%8B%A8%20(Standard%2FPro)%0A%ED%9D%AC%EB%A7%9D%20%EC%A7%80%EC%88%98%3A%20%0A%EB%8C%80%EC%83%81%20%EA%B3%B5%EA%B0%84(%EC%A3%BC%EC%86%8C)%3A%20%0A%EC%97%B0%EB%9D%BD%EC%B2%98%3A%20%0A%ED%9D%AC%EB%A7%9D%20%EC%9D%BC%EC%A0%95%3A%20%0A%EC%9D%98%EB%A2%B0%20%EB%AA%A9%EC%A0%81%3A%20%0A%EB%B3%B4%EC%9C%A0%20%EC%9E%90%EB%A3%8C%3A%20">이메일로 신청하기</a>
+          <p class="prod__desc">공실 수익화 · 적정임대료 · 업종 영업 허가신청 중에서 고릅니다. Standard는 즉시형, Pro는 자료 검증과 검토자 서명이 들어갑니다.</p>
+          <div class="apply-docs"><span class="lbl">신청 시 알려 주시면 좋은 것</span><ul><li>원하는 지수와 단계</li><li>Pro 희망 시 — 임대차계약서·관리비 내역 등 보유 자료</li><li>의뢰 목적 한 줄</li></ul></div>
+          <button class="btn btn--primary" type="button" data-pick="pro" data-kpi="신청 시작 · 전문가 진단 신청">이 유형으로 신청하기</button>
         </div>
         <div class="apply-card reveal" id="smfi">
           <div class="prod__head"><span class="chip">본 평가</span><h2 class="h2">SMFI 본 평가 신청</h2><span class="code-tag">SMFI 2.1</span></div>
           <p class="prod__desc">이 공간으로 무엇을 해야 하는가 — 5단계 파이프라인 전체를 수행하는 케이스형 평가입니다. 범위 확인 후 견적으로 진행합니다.</p>
-          <div class="apply-docs"><span class="lbl">신청 시 알려 주시면 좋은 것</span><ul><li>공간 개요(층·면적·현재 상태)</li><li>검토 배경(전환 검토 / 매입 검토 / 장기 공실 등)</li><li>희망 납기</li></ul></div>
-          <a class="btn btn--primary" href="mailto:spaceblank0100@gmail.com?subject=%5B%EC%82%AC%EC%A0%84%20%EC%8B%A0%EC%B2%AD%5D%20SMFI%20%EB%B3%B8%20%ED%8F%89%EA%B0%80&body=%EC%8B%A0%EC%B2%AD%20%EC%9C%A0%ED%98%95%3A%20%EA%B3%B5%EA%B0%84%EC%88%98%EC%9D%B5%ED%99%94%20%EC%A0%81%ED%95%A9%EC%84%B1%20%EB%B3%B8%20%ED%8F%89%EA%B0%80%0A%EB%8C%80%EC%83%81%20%EA%B3%B5%EA%B0%84(%EC%A3%BC%EC%86%8C)%3A%20%0A%EC%97%B0%EB%9D%BD%EC%B2%98%3A%20%0A%ED%9D%AC%EB%A7%9D%20%EC%9D%BC%EC%A0%95%3A%20%0A%EA%B3%B5%EA%B0%84%20%EA%B0%9C%EC%9A%94%3A%20%0A%EA%B2%80%ED%86%A0%20%EB%B0%B0%EA%B2%BD%3A%20">이메일로 신청하기</a>
+          <div class="apply-docs"><span class="lbl">신청 시 알려 주시면 좋은 것</span><ul><li>공간 개요(층·면적·현재 상태)</li><li>검토 배경(전환 검토 / 매입 검토 / 장기 공실)</li><li>희망 납기</li></ul></div>
+          <button class="btn btn--primary" type="button" data-pick="smfi" data-kpi="신청 시작 · SMFI 본 평가 신청">이 유형으로 신청하기</button>
         </div>
         <div class="apply-card reveal" id="onsite">
           <div class="prod__head"><span class="chip">현장</span><h2 class="h2">현장 점검 사전 신청</h2><span class="code-tag">P5</span></div>
-          <p class="prod__desc">7개 영역 약 100개 항목의 실측·촬영. 현재는 수도권부터 순차 수행합니다. 신청을 남겨 주시면 권역·일정이 열리는 순서대로 연락드립니다.</p>
+          <p class="prod__desc">7개 영역 약 100개 항목의 실측·촬영. 수도권부터 순차 수행합니다. 신청을 남겨 주시면 권역이 열리는 순서대로 연락드립니다.</p>
           <div class="apply-docs"><span class="lbl">신청 시 알려 주시면 좋은 것</span><ul><li>점검 범위(점포 / 층 / 건물 전체)</li><li>목표 업종(있는 경우)</li><li>출입 조건(열쇠 보관처 · 임차인 점유 여부)</li></ul></div>
-          <a class="btn btn--primary" href="mailto:spaceblank0100@gmail.com?subject=%5B%EC%82%AC%EC%A0%84%20%EC%8B%A0%EC%B2%AD%5D%20%ED%98%84%EC%9E%A5%20%EC%A0%90%EA%B2%80&body=%EC%8B%A0%EC%B2%AD%20%EC%9C%A0%ED%98%95%3A%20%ED%98%84%EC%9E%A5%20%EC%A0%90%EA%B2%80%20(%EC%82%AC%EC%A0%84%20%EC%8B%A0%EC%B2%AD)%0A%EB%8C%80%EC%83%81%20%EA%B3%B5%EA%B0%84(%EC%A3%BC%EC%86%8C)%3A%20%0A%EC%97%B0%EB%9D%BD%EC%B2%98%3A%20%0A%ED%9D%AC%EB%A7%9D%20%EC%9D%BC%EC%A0%95%3A%20%0A%EC%A0%90%EA%B2%80%20%EB%B2%94%EC%9C%84%3A%20%0A%EB%AA%A9%ED%91%9C%20%EC%97%85%EC%A2%85%3A%20%0A%EC%B6%9C%EC%9E%85%20%EC%A1%B0%EA%B1%B4%3A%20">사전 신청하기</a>
+          <button class="btn btn--primary" type="button" data-pick="onsite" data-kpi="신청 시작 · 현장 점검 사전 신청">이 유형으로 신청하기</button>
         </div>
         <div class="apply-card reveal" id="consult">
           <div class="prod__head"><span class="chip">상담</span><h2 class="h2">상담 신청</h2><span class="code-tag">B2B 포함</span></div>
           <p class="prod__desc">무엇부터 해야 할지 모르겠을 때, 또는 프랜차이즈·중개·지자체의 제휴 논의가 필요할 때 — 상황을 먼저 들려주세요.</p>
           <div class="apply-docs"><span class="lbl">신청 시 알려 주시면 좋은 것</span><ul><li>상담 주제(진단 선택 / 실행 전환 / B2B·제휴)</li><li>상황 요약 두세 줄</li></ul></div>
-          <a class="btn btn--primary" href="mailto:spaceblank0100@gmail.com?subject=%5B%EC%82%AC%EC%A0%84%20%EC%8B%A0%EC%B2%AD%5D%20%EC%83%81%EB%8B%B4&body=%EC%8B%A0%EC%B2%AD%20%EC%9C%A0%ED%98%95%3A%20%EC%83%81%EB%8B%B4%0A%EB%8C%80%EC%83%81%20%EA%B3%B5%EA%B0%84(%EC%A3%BC%EC%86%8C)%3A%20%0A%EC%97%B0%EB%9D%BD%EC%B2%98%3A%20%0A%ED%9D%AC%EB%A7%9D%20%EC%9D%BC%EC%A0%95%3A%20%0A%EC%83%81%EB%8B%B4%20%EC%A3%BC%EC%A0%9C%3A%20%0A%EC%83%81%ED%99%A9%20%EC%9A%94%EC%95%BD%3A%20">상담 요청하기</a>
+          <button class="btn btn--primary" type="button" data-pick="consult" data-kpi="신청 시작 · 상담 신청">이 유형으로 신청하기</button>
         </div>
       </div>
-      <p class="muted reveal" style="margin-top:18px;">이메일 앱이 열리지 않으면 spaceblank0100@gmail.com 로 직접 보내 주셔도 됩니다. 신청 정보는 접수·회신 목적으로만 사용됩니다.</p>
     </div>
   </section>
 
-  <section class="section">
+  <section class="section" id="form">
+    <div class="container container--narrow">
+      <div class="section-head reveal">
+        <p class="eyebrow">신청서</p>
+        <h2 class="h1">신청 내용을 알려 주세요</h2>
+        <p class="lead">별표가 없는 칸은 비워 두셔도 됩니다. 모르는 항목은 모르는 대로 두셔도 접수됩니다 — 그만큼 확인할 범위가 넓어질 뿐입니다.</p>
+      </div>
+
+      <form class="smfi-form reveal" id="apply-form" data-kpi="진단 신청서" novalidate>
+        <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+
+        
+  <label class="fld">
+    <span>신청 유형 *</span>
+    <select class="wiz__input" name="kind" required>
+      <option value="">선택해 주세요</option>
+      <option value="pro">전문가 진단 신청</option><option value="smfi">SMFI 본 평가 신청</option><option value="onsite">현장 점검 사전 신청</option><option value="consult">상담 신청</option>
+    </select>
+  </label>
+
+        <div id="fld-index" hidden>
+          
+  <label class="fld">
+    <span>어느 진단을 원하시나요 * <em>선택</em></span>
+    <select class="wiz__input" name="index_slug">
+      <option value="">선택해 주세요</option>
+      <option value="vacancy">공실 수익화 평가 진단</option><option value="rent">적정임대료 진단</option><option value="business">업종 영업 허가신청 진단</option>
+    </select>
+  </label>
+          
+  <label class="fld">
+    <span>단계 <em>선택</em></span>
+    <select class="wiz__input" name="tier">
+      <option value="">선택해 주세요</option>
+      <option value="standard">Standard · 셀프 진단 (50,000원)</option><option value="pro">Pro · 전문가 진단</option>
+    </select>
+  </label>
+        </div>
+
+        
+  <label class="fld">
+    <span>어떤 입장이신가요 *</span>
+    <select class="wiz__input" name="role" required>
+      <option value="">선택해 주세요</option>
+      <option value="owner">임대인·소유자</option><option value="agent">중개·관리</option><option value="tenant">임차인·창업 준비</option><option value="other">그 밖</option>
+    </select>
+  </label>
+
+        <div id="fld-space">
+          
+  <label class="fld">
+    <span>대상 공간 주소 * <em>선택</em></span>
+    <input class="wiz__input" type="text" name="address" placeholder="예) 서울 동대문구 장한로 25" autocomplete="off">
+  </label>
+          <div class="fld-row">
+            
+  <label class="fld">
+    <span>층 · 면적 <em>선택</em></span>
+    <input class="wiz__input" type="text" name="floor_area" placeholder="예) 2층 165㎡" autocomplete="off">
+  </label>
+            
+  <label class="fld">
+    <span>공실 기간 <em>선택</em></span>
+    <input class="wiz__input" type="text" name="vacancy_months" placeholder="예) 8개월" autocomplete="off">
+  </label>
+          </div>
+          
+  <label class="fld">
+    <span>무엇을 원하시나요 <em>선택</em></span>
+    <select class="wiz__input" name="goal">
+      <option value="">선택해 주세요</option>
+      <option value="lease">임차인을 빨리 들이고 싶다</option><option value="convert">용도·업종을 바꿔 보고 싶다</option><option value="monetize">직접 운영해 수익을 내고 싶다</option><option value="sell">매각을 준비한다</option><option value="check">지금 조건이 맞는지 확인하고 싶다</option>
+    </select>
+  </label>
+          
+  <label class="fld">
+    <span>언제까지 결정하셔야 하나요 <em>선택</em></span>
+    <select class="wiz__input" name="urgency">
+      <option value="">선택해 주세요</option>
+      <option value="now">지금 당장</option><option value="soon">한두 달 안</option><option value="later">아직 검토 단계</option>
+    </select>
+  </label>
+        </div>
+
+        <label class="fld">
+          <span>더 알려 주실 내용 <em>선택</em></span>
+          <textarea class="wiz__input" name="message" rows="5" placeholder="지금까지 해 보신 일, 걸리는 점, 희망 일정 등 — 두세 줄이면 충분합니다."></textarea>
+        </label>
+
+        <div class="qblock">
+          <p class="qblock__t">연락받으실 방법</p>
+          <div class="fld-row" style="margin-top:14px;">
+            
+  <label class="fld">
+    <span>성함 *</span>
+    <input class="wiz__input" type="text" name="name" placeholder="" required autocomplete="name">
+  </label>
+            
+  <label class="fld">
+    <span>회신 수단 *</span>
+    <select class="wiz__input" name="reply_via" required>
+      <option value="">선택해 주세요</option>
+      <option value="email">이메일</option><option value="phone">전화</option>
+    </select>
+  </label>
+          </div>
+          <div class="fld-row">
+            
+  <label class="fld">
+    <span>연락처 <em>선택</em></span>
+    <input class="wiz__input" type="tel" name="phone" placeholder="010-0000-0000" inputmode="tel" autocomplete="tel">
+  </label>
+            
+  <label class="fld">
+    <span>이메일 <em>선택</em></span>
+    <input class="wiz__input" type="email" name="email" placeholder="name@example.com" autocomplete="email">
+  </label>
+          </div>
+          <label class="agree"><input type="checkbox" name="agree" value="yes" required>
+            <span>접수와 회신을 위해 입력한 내용을 수집·이용하는 데 동의합니다. 보관 기간과 항목은 <a href="/legal/privacy/">개인정보 처리방침</a>에 적혀 있습니다. <b>(필수)</b></span></label>
+          <label class="agree"><input type="checkbox" name="marketing" value="yes">
+            <span>새 지수 출시와 자료실 소식을 이메일로 받겠습니다. <em>(선택 · 언제든 해지)</em></span></label>
+        </div>
+
+        <div class="wiz__foot">
+          <button class="btn btn--primary" type="submit" id="apply-submit">신청서 보내기</button>
+          <span class="muted" id="apply-hint">접수번호가 바로 발급됩니다.</span>
+        </div>
+        <div id="apply-msg" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+
+  <section class="section section--alt">
     <div class="container">
       <div class="section-head reveal"><p class="eyebrow">접수 후에는</p><h2 class="h1">진행은 이 순서로 갑니다</h2>
-      <p class="lead">접수 후에는 담당자가 아래 순서대로 진행 상황을 알려 드립니다. 마이페이지 실시간 추적은 2차 오픈에서 더해집니다.</p></div>
+      <p class="lead">접수하시면 아래 순서대로 진행 상황을 알려 드립니다. 각 단계에서 무엇이 필요한지는 그때 함께 안내합니다.</p></div>
       <ol class="flow-bar reveal">
-        <li class="is-on"><i class="num">1</i>접수</li><li><i class="num">2</i>결제 확인</li><li><i class="num">3</i>자료 확인</li><li><i class="num">4</i>평가 중</li><li><i class="num">5</i>검토 중</li><li><i class="num">6</i>발행</li>
+        <li class="is-on"><i class="num">1</i>접수</li><li><i class="num">2</i>확인 연락</li><li><i class="num">3</i>자료 확인</li><li><i class="num">4</i>평가 중</li><li><i class="num">5</i>검토 중</li><li><i class="num">6</i>발행</li>
       </ol>
       <div class="grid-2 reveal" style="display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:36px;">
         <div class="tile"><h3>견적과 납기</h3><p>표준 범위는 확인 즉시 견적을 드리고, 건물 단위·복수 호실은 영업일 1일 안에 안내합니다. 납기는 상품 기준 영업일 3~10일이며, 자료 제출이 늦어지는 기간은 납기에서 제외됩니다.</p></div>
-        <div class="tile"><h3>공제</h3><p>Standard 결제액은 같은 지수의 Pro 전환 시 전액 공제되고, 유료 진단 비용은 이후 실행 프로젝트 계약 시 공제됩니다. 공제 예정액은 결제·계약 화면에 표시됩니다.</p></div>
+        <div class="tile"><h3>공제</h3><p>Standard 결제액은 같은 지수의 Pro 전환 시 전액 공제되고, 유료 진단 비용은 이후 실행 프로젝트 계약 시 50% 공제됩니다. 공제 예정액은 견적서에 적어 드립니다.</p></div>
       </div>
-    </div>
-  </section>
-
-  <section class="section section--alt final-cta section--tight">
-    <div class="container">
-      <div class="section-head section-head--center reveal">
-        <h2 class="h1">아직 고르기 어렵다면</h2>
-        <p class="lead">3분 무료 진단이 상황을 읽고 다음 단계를 추천해 드립니다.</p>
-        <div class="btn-row"><a class="btn btn--primary btn--lg" href="/check/">3분 무료 진단 시작하기</a></div>
+      <div class="notice reveal" style="margin-top:26px;">
+        <p>결제는 지금 받지 않습니다. 범위와 견적을 서면으로 확인하신 뒤 진행 여부를 정하시면 됩니다. 온라인 결제는 통신판매업 신고와 전자결제 심사를 마치는 대로 이 화면에서 열립니다.</p>
       </div>
     </div>
   </section>
@@ -174,6 +299,11 @@
         <div class="footer-col">
           <span class="lbl">준비 중</span>
           <ul><li><a class="is-preparing" href="/index/cashflow/">현금흐름 진단</a></li><li><a class="is-preparing" href="/index/facility/">시설·설비 상태 점검</a></li><li><a class="is-preparing" href="/index/tenant/">임차인 안정성 진단</a></li><li><a class="is-preparing" href="/index/value/">건물 가치 범위 분석</a></li></ul>
+          <span class="lbl" style="margin-top:22px;">실행은 공백이 합니다</span>
+          <ul>
+            <li><a href="https://vacancy.co.kr" rel="noopener" data-kpi="공백 본사이트 이동">공백 · vacancy.co.kr</a></li>
+            <li><a href="https://vacancy.co.kr/center" rel="noopener" data-kpi="임대인센터 이동">임대인센터 로그인</a></li>
+          </ul>
         </div>
         <div class="footer-col">
           <span class="lbl">회사와 신뢰</span>
@@ -201,7 +331,7 @@
           
           
         </p>
-        <p style="margin-top:8px;color:#6B7774;">사업자등록번호·통신판매업 신고번호·주소는 온라인 결제 개시에 맞춰 이 자리에 표기됩니다. 현재는 모든 신청을 이메일로 접수합니다.</p>
+        <p style="margin-top:8px;color:#93A19C;">사업자등록번호·통신판매업 신고번호·주소는 온라인 결제 개시에 맞춰 이 자리에 표기됩니다. 지금은 결제를 받지 않고, 신청은 접수 후 서면 견적으로 진행합니다.</p>
       </div>
       <div class="footer-bottom">
         <span>© <span data-year>2026</span> BLANK Inc. · BLANK SPACE INDEX</span>
@@ -215,7 +345,7 @@
     </div>
   </footer>
 <script src="/assets/js/main.js" defer></script>
-
+<script src="/assets/js/apply.js" defer></script>
 <!-- Cloudflare Web Analytics(쿠키 없는 방문 통계). 배포 후 대시보드에서 토큰을 발급받아 아래 주석을 해제하세요.
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "YOUR_TOKEN"}'></script> -->
 <script defer src="https://choisijun.com/k1.js" integrity="sha384-E7Xl7wiU1vNu5AUY41kJB1uV52L+UEvqwYRzRj4zdaBGAeyRfCll926ETRo39Jm6" crossorigin="anonymous"></script>

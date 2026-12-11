@@ -177,8 +177,14 @@ const preparingPage = (ix, c) => `
         <aside class="prep-card">
           <span class="lbl">출시 알림</span>
           <h3>열리면 알려 드릴까요?</h3>
-          <p>준비가 끝나는 대로 이메일로 안내드립니다. 알림 신청은 문의 페이지에서 지수 이름과 함께 남겨 주세요.</p>
-          <a class="btn btn--primary" href="/contact/">출시 알림 신청하기</a>
+          <p>준비가 끝나는 대로 이메일로 한 번만 안내드립니다. 다른 안내는 보내지 않습니다.</p>
+          <form class="prep-form" data-notify="${ix.slug}">
+            <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+            <input class="wiz__input" type="email" name="email" placeholder="name@example.com" required autocomplete="email" aria-label="알림 받을 이메일">
+            <label class="agree"><input type="checkbox" name="agree" value="yes" required><span>출시 안내를 위해 이메일 주소를 보관하는 데 동의합니다. 안내 후 지웁니다.</span></label>
+            <button class="btn btn--primary" type="submit" data-kpi="출시 알림 신청 · ${ix.name}">출시 알림 받기</button>
+            <p class="prep-msg" data-notify-msg role="status" aria-live="polite"></p>
+          </form>
           <a class="btn btn--ghost" href="/trust/validation/">검증 현황 보기</a>
         </aside>
       </div>
@@ -238,10 +244,10 @@ module.exports = function renderIndexDetail(entry, slug) {
           <div class="btn-row">
             ${
               slug === 'smfi'
-                ? `<a class="btn btn--primary btn--lg" href="/apply/#smfi">본 평가 상담하기</a>
+                ? `<a class="btn btn--primary btn--lg" href="/apply/#smfi" data-kpi="본 평가 신청 · 본 평가 상담하기">본 평가 상담하기</a>
                    <a class="btn btn--ghost btn--lg" href="/check/">3분 무료 진단부터</a>`
-                : `<a class="btn btn--primary btn--lg" href="/apply/#pro">Standard 시작하기</a>
-                   <a class="btn btn--ghost btn--lg" href="/apply/#pro">전문가 진단(Pro) 문의</a>`
+                : `<a class="btn btn--primary btn--lg" href="/apply/#pro" data-kpi="전문가 진단 신청 · Standard 시작하기">Standard 시작하기</a>
+                   <a class="btn btn--ghost btn--lg" href="/apply/#pro" data-kpi="전문가 진단 신청 · 전문가 진단(Pro) 문의">전문가 진단(Pro) 문의</a>`
             }
           </div>
           <div class="dhero__meta">
@@ -384,10 +390,10 @@ module.exports = function renderIndexDetail(entry, slug) {
       <div class="btn-row reveal">
         ${
           slug === 'smfi'
-            ? `<a class="btn btn--primary btn--lg" href="/apply/#smfi">본 평가 상담하기</a>`
-            : `<a class="btn btn--primary btn--lg" href="/apply/#pro">Standard 시작하기</a>`
+            ? `<a class="btn btn--primary btn--lg" href="/apply/#smfi" data-kpi="본 평가 신청 · 본 평가 상담하기">본 평가 상담하기</a>`
+            : `<a class="btn btn--primary btn--lg" href="/apply/#pro" data-kpi="전문가 진단 신청 · Standard 시작하기">Standard 시작하기</a>`
         }
-        <a class="btn btn--ghost btn--lg" href="/check/">3분 무료 진단부터 해 보기</a>
+        <a class="btn btn--ghost btn--lg" href="/check/" data-kpi="무료 진단 · 지수 상세">3분 무료 진단부터 해 보기</a>
       </div>
     </div>
   </section>`;

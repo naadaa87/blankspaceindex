@@ -106,8 +106,53 @@ function stubBody(entry) {
   </section>`;
 }
 
+/* ---------- 모바일 표 카드화 — 각 td 에 열 이름(data-th)을 심는다 ----------
+   CSS(36절)가 640px 이하에서 thead 를 숨기고 data-th 를 각 칸의 머리글로 세운다.
+   가로 스크롤 대신 카드로 쌓이므로 작은 화면에서 가격표를 옆으로 밀 필요가 없다. */
+const stripTags = (s) => String(s).replace(/<[^>]*>/g, '').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
+
+function cardifyTables(html) {
+  return html.replace(/<table class="(table sp-table|doc__table)"[^>]*>([\s\S]*?)<\/table>/g, (whole, cls, inner) => {
+    const headMatch = inner.match(/<thead>([\s\S]*?)<\/thead>/);
+    if (!headMatch) return whole;
+    const heads = [...headMatch[1].matchAll(/<th[^>]*>([\s\S]*?)<\/th>/g)].map((m) => stripTags(m[1]));
+    if (heads.length < 2) return whole;
+    const rest = inner.slice(headMatch.index + headMatch[0].length);
+    const labeled = rest.replace(/<tr>([\s\S]*?)<\/tr>/g, (rowAll, row) => {
+      // 행 머리글(th scope=row)이 있으면 첫 열을 차지하므로 td 는 두 번째 열부터 시작한다
+      let col = /<th[^>]*scope="row"/.test(row) ? 1 : 0;
+      const out = row.replace(/<td(\s[^>]*)?>/g, (tdAll, attrs) => {
+        if (/data-th=/.test(tdAll)) { col++; return tdAll; }
+        const label = heads[col] || '';
+        col++;
+        return `<td data-th="${label.replace(/"/g, '&quot;')}"${attrs || ''}>`;
+      });
+      return `<tr>${out}</tr>`;
+    });
+    return whole.replace(inner, headMatch[0] + labeled);
+  });
+}
+
+/* ---------- 실제 수정일 ----------
+   sitemap 의 lastmod 를 빌드 날짜로 쓰면 바뀌지 않은 페이지까지 매일 '오늘 수정됨'으로 나가
+   검색엔진이 그 값을 무시한다. 페이지 내용의 해시를 저장해 두고, 내용이 바뀐 날만 날짜를 올린다. */
+const LASTMOD_FILE = path.join(__dirname, 'data', 'lastmod.json');
+function loadLastmod() {
+  try { return JSON.parse(fs.readFileSync(LASTMOD_FILE, 'utf8')); } catch (_) { return {}; }
+}
+function pageDigest(html) {
+  // 쪽마다 들어가는 빌드 산출물(사이트 버전 표기 등)은 제외하고 본문만 비교한다
+  let body = (html.match(/<main[\s\S]*?<\/main>/) || [html])[0];
+  // '함께 읽을 글'은 새 글이 올라올 때마다 바뀐다. 그 변경으로 기존 글의 수정일이 움직이면
+  // sitemap 의 lastmod 가 다시 무의미해지므로 비교에서 뺀다.
+  body = body.replace(/<div class="next-cards"[\s\S]*?<\/div>\s*<\/div>/g, '');
+  return require('crypto').createHash('sha1').update(body).digest('hex').slice(0, 16);
+}
+
 function build() {
   let built = 0, stubbed = 0;
+  const today = new Date().toISOString().slice(0, 10);
+  const lastmod = loadLastmod();
   for (const entry of SITEMAP) {
     const mod = pageModuleFor(entry.path);
     let page;
@@ -136,7 +181,13 @@ function build() {
     }
     const file = pathToFile(entry.path);
     fs.mkdirSync(path.dirname(file), { recursive: true });
-    fs.writeFileSync(file, layout(page));
+    const html = cardifyTables(layout(page));
+    fs.writeFileSync(file, html);
+    const digest = pageDigest(html);
+    const prev = lastmod[entry.path];
+    // 글은 다른 글이 새로 올라올 때마다 '함께 읽을 글'이 바뀌어 파일이 다시 쓰인다.
+    // 그 변경으로 수정일을 올리면 글 20편의 날짜가 매일 같이 움직이므로, 글은 자기 발행일을 쓴다.
+    lastmod[entry.path] = (prev && prev.h === digest) ? prev : { h: digest, d: today };
   }
 
   // 404
@@ -153,8 +204,8 @@ function build() {
   fs.writeFileSync(path.join(OUT, '404.html'), notFound);
 
   // sitemap.xml — 색인 정책: 진단 진행 화면(/check 내부 단계)은 단일 URL이므로 그대로 두고, 스텁 포함 공개 페이지를 나열
-  const today = new Date().toISOString().slice(0, 10);
-  const urls = SITEMAP.map((e) => `  <url><loc>${SITE.origin}${e.path}</loc><lastmod>${today}</lastmod></url>`).join('\n');
+  fs.writeFileSync(LASTMOD_FILE, JSON.stringify(lastmod, null, 1) + '\n');
+  const urls = SITEMAP.map((e) => `  <url><loc>${SITE.origin}${e.path}</loc><lastmod>${(lastmod[e.path] || {}).d || today}</lastmod></url>`).join('\n');
   fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`);
   
   // rss.xml — 자료실 피드
@@ -179,7 +230,7 @@ function build() {
     'Bingbot', 'Yeti',                                 // Bing · 네이버
   ];
   const robots = [
-    'User-agent: *', 'Allow: /', 'Disallow: /cdn-cgi/', '',
+    'User-agent: *', 'Allow: /', 'Disallow: /cdn-cgi/', 'Disallow: /admin/', 'Disallow: /api/', '',
     '# 생성형 검색·답변 엔진의 수집을 허용합니다.',
     '# 근거와 한계를 함께 적은 문서가 그대로 인용되는 편이 낫다고 판단했습니다.',
     ...AI_BOTS.flatMap((b) => [`User-agent: ${b}`, 'Allow: /', '']),

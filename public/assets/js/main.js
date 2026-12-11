@@ -127,13 +127,51 @@
       e.preventDefault();
       var no = (vf.no.value || '').trim().toUpperCase();
       var note = document.querySelector('[data-verify-note]');
-      var okForm = /^BSI-[A-Z]{4}-\d{4}-[0-9A-Z]{4,}$/.test(no);
-      note.textContent = no
-        ? (okForm
-          ? '형식이 맞는 발행 번호입니다. 온라인 조회는 정식 오픈과 함께 열립니다 — 그때까지는 아래 이메일 대조 창구로 보내 주시면 영업일 1일 안에 발행 사실을 회신드립니다.'
-          : '발행 번호 형식이 다릅니다. 예시 형식(BSI-SRVI-2609-0184)을 확인해 주세요. 형식이 다른 문서를 받으셨다면 위·변조 가능성이 있으니 이메일로 문서 사진과 함께 알려 주세요.')
-        : '발행 번호를 입력해 주세요.';
       note.classList.add('is-active');
+      if (!no) { note.textContent = '발행 번호를 입력해 주세요.'; return; }
+      if (!/^BSI-[A-Z]{3,5}-\d{4}-\d{4}$/.test(no)) {
+        note.textContent = '발행 번호 형식이 다릅니다. 예시 형식(BSI-SRVI-2609-0184)을 확인해 주세요. 형식이 다른 문서를 받으셨다면 위·변조 가능성이 있으니 이메일로 문서 사진과 함께 알려 주세요.';
+        return;
+      }
+      note.textContent = '조회하는 중…';
+      fetch('/api/verify?no=' + encodeURIComponent(no)).then(function (r) { return r.json(); }).then(function (j) {
+        if (!j || !j.ok) throw new Error((j && j.error) || 'fail');
+        if (!j.found) {
+          note.textContent = '그 번호로 발행된 문서가 확인되지 않습니다. 번호를 다시 확인해 주시고, 번호가 맞는데도 조회되지 않으면 위·변조 가능성이 있으니 아래 창구로 알려 주세요.';
+          return;
+        }
+        if (j.revoked) {
+          note.textContent = '이 번호로 발행된 문서가 있으나 정정·회수되었습니다(' + j.issued_at + ' 발행). 최신본은 발행 대상자에게 다시 전달되었으니 원본 보유자에게 확인해 주세요.';
+          return;
+        }
+        note.textContent = '확인되었습니다 — ' + (j.index_name || j.index_code || '') +
+          (j.tier ? ' · ' + j.tier : '') + ' · ' + j.issued_at + ' 발행' + (j.engine ? ' (' + j.engine + ')' : '') +
+          '. 결과의 내용은 발행 대상자의 동의 없이 공개되지 않습니다.';
+      }).catch(function () {
+        note.textContent = '지금은 온라인 조회가 되지 않습니다. 아래 이메일 대조 창구로 보내 주시면 영업일 1일 안에 발행 사실을 회신드립니다.';
+      });
     });
   }
+  /* 준비 중 지수 — 출시 알림 신청 */
+  document.querySelectorAll('[data-notify]').forEach(function (f) {
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var msg = f.querySelector('[data-notify-msg]');
+      var btn = f.querySelector('button[type=submit]');
+      var email = (f.email.value || '').trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { msg.textContent = '이메일 주소를 다시 확인해 주세요.'; f.email.focus(); return; }
+      if (!f.agree.checked) { msg.textContent = '보관 동의를 체크해 주세요.'; return; }
+      btn.disabled = true; msg.textContent = '신청하는 중…';
+      fetch('/api/notify', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: email, index_slug: f.getAttribute('data-notify'), agree: 'yes', website: f.website.value }),
+      }).then(function (r) { return r.json(); }).then(function (j) {
+        if (!j || !j.ok) throw new Error('fail');
+        f.innerHTML = '<p class="prep-msg">신청되었습니다. 출시되면 ' + email.replace(/(^.).*(@.*$)/, '$1***$2') + ' 로 한 번 알려 드립니다.</p>';
+      }).catch(function () {
+        btn.disabled = false;
+        msg.innerHTML = '지금은 신청이 되지 않았습니다. <a href="/contact/">문의 페이지</a>에서 지수 이름과 함께 남겨 주시면 같은 안내를 드립니다.';
+      });
+    });
+  });
 })();

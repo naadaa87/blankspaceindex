@@ -321,6 +321,22 @@
 
   /* ───────── 상태 ───────── */
   var state = { addr: '', situation: null, answers: {}, step: 0 };
+
+  /* 계측 — 이벤트 이름과 단계 번호까지만 보낸다. 응답 내용·주소는 싣지 않는다. */
+  var SID = (function () {
+    try {
+      var k = sessionStorage.getItem('bsi_sid');
+      if (!k) { var a = new Uint8Array(8); crypto.getRandomValues(a); k = Array.from(a, function (b) { return b.toString(16).padStart(2, '0'); }).join(''); sessionStorage.setItem('bsi_sid', k); }
+      return k;
+    } catch (_) { return null; }
+  })();
+  function track(name, step) {
+    try {
+      var body = JSON.stringify({ e: name, n: step == null ? undefined : String(step), s: SID, p: location.pathname });
+      if (navigator.sendBeacon) navigator.sendBeacon('/api/track', new Blob([body], { type: 'application/json' }));
+      else fetch('/api/track', { method: 'POST', body: body, keepalive: true });
+    } catch (_) { /* 계측 실패는 진단에 영향을 주지 않는다 */ }
+  }
   var flow = []; // 동적 화면 목록
 
   function buildFlow() {
@@ -478,11 +494,21 @@
         '</div>' +
 
         '<p class="res__read">더 읽어 보기 — <a href="' + READS[state.situation].href + '">' + READS[state.situation].t + '</a></p>' +
+        '<div class="res__keep" data-keep>' +
+          '<p class="eyebrow" style="margin-bottom:10px;">결과 보관</p>' +
+          '<p class="res__keep-d">이 화면을 벗어나면 결과는 사라집니다. 아래에서 결과 코드를 받아 두시면 90일 동안 같은 결과를 다시 열어 보실 수 있습니다. 이메일을 적으시면 코드와 요약을 함께 보내 드립니다.</p>' +
+          '<div class="res__keep-row">' +
+            '<input class="wiz__input" type="email" data-keep-mail placeholder="name@example.com (선택)" autocomplete="email" aria-label="결과를 받을 이메일">' +
+            '<button type="button" class="btn btn--primary" data-keep-go data-kpi="진단 결과 받기">결과 받기</button>' +
+          '</div>' +
+          '<label class="agree"><input type="checkbox" data-keep-agree><span>결과 보관과 발송을 위해 입력한 내용을 수집·이용하는 데 동의합니다. 상세 주소는 저장하지 않고 시·구까지만 남깁니다. <a href="/legal/privacy/">처리방침</a></span></label>' +
+          '<p class="res__keep-msg" data-keep-msg role="status" aria-live="polite"></p>' +
+        '</div>' +
         '<div class="res__actions">' +
           '<button type="button" class="btn btn--ghost" data-copy>결과 요약 복사</button>' +
           '<button type="button" class="btn btn--ghost" data-restart>처음부터 다시</button>' +
         '</div>' +
-        '<p class="wiz__note">응답은 저장되지 않았습니다. 이 화면을 벗어나면 결과도 사라지니, 필요하면 요약을 복사해 두세요. 결과 코드 이어받기와 이메일 수신은 정식 오픈과 함께 제공됩니다.</p>' +
+        '<p class="wiz__note">답변은 코드 발급을 누르기 전까지 서버로 보내지 않습니다. 계산은 이 브라우저 안에서 끝납니다.</p>' +
         '<textarea class="sr-only" data-summary readonly>' + esc(summary) + '</textarea>' +
       '</div>'
     );
@@ -491,7 +517,13 @@
   /* ───────── 전환 ───────── */
   var busy = false;
   function show(step, dir) {
+    var prev = state.step;
     state.step = step;
+    if (step !== prev) {
+      var ft = flow[step] && flow[step].type;
+      if (ft === 'q' || ft === 'situation') track('check_step', step);
+      else if (ft === 'result') track('check_done');
+    }
     var f = flow[step];
     var node =
       f.type === 'addr' ? screenAddr()
@@ -576,6 +608,40 @@
         buildFlow();
         show(0, 'back');
       });
+      /* 결과 보관 — 코드 발급(+이메일) */
+      var keep = node.querySelector('[data-keep]');
+      if (keep) {
+        var kGo = keep.querySelector('[data-keep-go]');
+        var kMail = keep.querySelector('[data-keep-mail]');
+        var kAgree = keep.querySelector('[data-keep-agree]');
+        var kMsg = keep.querySelector('[data-keep-msg]');
+        kGo.addEventListener('click', function () {
+          var mail = (kMail.value || '').trim();
+          if (mail && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)) { kMsg.textContent = '이메일 주소를 다시 확인해 주세요.'; kMail.focus(); return; }
+          if (!kAgree.checked) { kMsg.textContent = '수집·이용에 동의해 주셔야 보관할 수 있습니다.'; kAgree.focus(); return; }
+          kGo.disabled = true; kMsg.textContent = '보관하는 중…';
+          var ta = node.querySelector('[data-summary]');
+          fetch('/api/check', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ result: state, summary: ta ? ta.value : '', email: mail, agree: 'yes' }),
+          }).then(function (r) { return r.json(); }).then(function (j) {
+            if (!j || !j.ok) throw new Error((j && j.error) || 'fail');
+            try { window.localStorage.setItem('bsi_check_code', j.code); } catch (_) {}
+            track(mail ? 'check_lead' : 'check_save');
+            var url = location.origin + '/check/?code=' + encodeURIComponent(j.code);
+            keep.innerHTML = '<p class="eyebrow" style="margin-bottom:10px;">결과 보관</p>' +
+              '<p class="res__keep-d">결과 코드는 <b style="letter-spacing:.06em">' + j.code + '</b> 입니다. 아래 주소로 90일 동안 같은 결과를 다시 열 수 있습니다.</p>' +
+              '<p class="res__keep-url"><a href="' + url + '">' + url + '</a></p>' +
+              (j.mailed ? '<p class="res__keep-msg">입력하신 이메일로도 보내 드렸습니다.</p>' : '') +
+              '<p class="res__keep-msg">전문가 진단을 신청하실 때 이 결과가 자동으로 이어집니다.</p>';
+          }).catch(function (e) {
+            kGo.disabled = false;
+            kMsg.textContent = '지금은 보관이 되지 않았습니다. 아래 \u2018결과 요약 복사\u2019로 내용을 담아 두셔도 됩니다.';
+            console.warn('check save', e);
+          });
+        });
+      }
+
       var copyBtn = node.querySelector('[data-copy]');
       copyBtn.addEventListener('click', function () {
         var ta = node.querySelector('[data-summary]');
@@ -615,7 +681,25 @@
     if (btns[idx]) btns[idx].click();
   });
 
-  /* 시작 */
-  buildFlow();
-  show(0, 'fwd');
+  /* 시작 — ?code= 로 들어오면 보관해 둔 결과를 그대로 다시 연다 */
+  var CODE = new URLSearchParams(location.search).get('code') || '';
+  if (/^BSI-[A-Z0-9]{6}$/.test(CODE)) {
+    app.innerHTML = '<div class="wiz__screen"><p class="eyebrow">결과 불러오는 중</p><p class="lead">보관해 둔 진단 결과를 여는 중입니다.</p></div>';
+    fetch('/api/check?code=' + encodeURIComponent(CODE)).then(function (r) { return r.json(); }).then(function (j) {
+      if (!j || !j.ok || !j.result) throw new Error((j && j.error) || 'not_found');
+      state = { addr: j.result.addr || '', situation: j.result.situation, answers: j.result.answers || {}, step: 0 };
+      buildFlow();
+      track('check_resume');
+      show(flow.length - 1, 'fwd');
+    }).catch(function (e) {
+      var gone = String(e && e.message) === 'expired';
+      app.innerHTML = '<div class="wiz__screen"><p class="eyebrow">결과를 찾지 못했습니다</p>' +
+        '<p class="lead">' + (gone ? '보관 기간 90일이 지나 결과가 지워졌습니다.' : '그 코드로 보관된 결과가 없습니다. 코드를 다시 확인해 주세요.') + '</p>' +
+        '<p class="btn-row"><a class="btn btn--primary" href="/check/">진단 다시 시작하기</a></p></div>';
+    });
+  } else {
+    buildFlow();
+    track('check_start');
+    show(0, 'fwd');
+  }
 })();

@@ -59,7 +59,7 @@
       <div class="nav-sub"><div class="nav-sub__group"><a href="/b2b/#franchise">프랜차이즈 출점 검토</a><a href="/b2b/#broker">중개·자산관리 제휴</a><a href="/b2b/#public">지자체·공공</a><a href="/b2b/#inquiry">제휴 문의</a></div></div>
     </div>
     </nav>
-    <a class="btn btn--primary btn--sm header-cta" href="/check/">3분 무료 진단</a>
+    <a class="btn btn--primary btn--sm header-cta" href="/check/" data-kpi="무료 진단 · 상단 고정">3분 무료 진단</a>
     <button class="nav-burger" aria-expanded="false" aria-controls="mobile-menu" aria-label="메뉴 열기">
       <span></span><span></span><span></span>
     </button>
@@ -75,7 +75,7 @@
       <div class="mobile-menu__sub" hidden><a href="/works/">실적·레퍼런스</a><a href="/insights/">자료실</a><a href="/faq/">자주 묻는 질문</a><a href="/glossary/">용어집</a></div>
       <button class="mobile-menu__group" aria-expanded="false">B2B·제휴 <span class="caret"></span></button>
       <div class="mobile-menu__sub" hidden><a href="/b2b/#franchise">프랜차이즈 출점 검토</a><a href="/b2b/#broker">중개·자산관리 제휴</a><a href="/b2b/#public">지자체·공공</a><a href="/b2b/#inquiry">제휴 문의</a></div>
-      <a class="btn btn--primary mobile-menu__cta" href="/check/">3분 무료 진단</a>
+      <a class="btn btn--primary mobile-menu__cta" href="/check/" data-kpi="무료 진단 · 모바일 메뉴">3분 무료 진단</a>
   </div>
 </header>
 <main id="main">
@@ -103,13 +103,12 @@
       <div class="section-head reveal"><p class="eyebrow">무엇을 참조했는가</p><h2 class="h1">방법론 스택 — 네 개의 층</h2>
       <p class="lead">전문성을 입증하는 가장 확실한 방법은 검증된 방법론들 위에 서 있음을 보여 주고, 블랭크의 고유 데이터로 그것을 보정하는 것이라고 믿습니다.</p></div>
       <div class="sp-wrap reveal">
-        <table class="table sp-table">
-          <thead><tr><th style="width:18%;">층위</th><th>채택 방법론</th><th style="width:28%;">적용 위치</th></tr></thead>
+        <table class="table sp-table"><thead><tr><th style="width:18%;">층위</th><th>채택 방법론</th><th style="width:28%;">적용 위치</th></tr></thead>
           <tbody>
-            <tr><th scope="row">① 가치평가 정합</th><td>감정평가에 관한 규칙과 실무기준이 정의하는 비교·수익·원가 3방식의 용어와 논리 구조, IVS(국제평가기준)의 가치 전제·접근법·보고 원칙을 참조 틀로 채택합니다.</td><td>기준시점·가치 전제 메타데이터, 리포트의 전제 명시</td></tr>
-            <tr><th scope="row">② 다기준 의사결정</th><td>전문가 합의(Delphi)와 쌍대비교(AHP, 일관성비율 0.10 이하 목표)로 평가축 가중치의 상대 중요도를 검토하되, 그 결과를 확정치로 쓰지 않고 실증 보정과 병행합니다.</td><td>10개 영역 가중치, 14개 모델 가중치 매트릭스</td></tr>
-            <tr><th scope="row">③ 통계·계량 모형</th><td>특성 분해 회귀(임대료), 로지스틱·생존분석(공실 발생과 기간), 분위 기반 정규화와 극단값 처리(왜도 자료)를 사용합니다.</td><td>전문가 진단의 보정, 공통 정규화 함수</td></tr>
-            <tr><th scope="row">④ 성능·공정성 지표</th><td>오차율(MAPE·중앙값 APE)과 범위 포함률, 판별력(AUC)·확률 보정(Brier·캘리브레이션), 산포 지표, 평가자 간 편차 분석으로 성적표를 만듭니다.</td><td>검증 로드맵 전 단계, 오차 요약 공시</td></tr>
+            <tr><th scope="row">① 가치평가 정합</th><td data-th="채택 방법론">감정평가에 관한 규칙과 실무기준이 정의하는 비교·수익·원가 3방식의 용어와 논리 구조, IVS(국제평가기준)의 가치 전제·접근법·보고 원칙을 참조 틀로 채택합니다.</td><td data-th="적용 위치">기준시점·가치 전제 메타데이터, 리포트의 전제 명시</td></tr>
+            <tr><th scope="row">② 다기준 의사결정</th><td data-th="채택 방법론">전문가 합의(Delphi)와 쌍대비교(AHP, 일관성비율 0.10 이하 목표)로 평가축 가중치의 상대 중요도를 검토하되, 그 결과를 확정치로 쓰지 않고 실증 보정과 병행합니다.</td><td data-th="적용 위치">10개 영역 가중치, 14개 모델 가중치 매트릭스</td></tr>
+            <tr><th scope="row">③ 통계·계량 모형</th><td data-th="채택 방법론">특성 분해 회귀(임대료), 로지스틱·생존분석(공실 발생과 기간), 분위 기반 정규화와 극단값 처리(왜도 자료)를 사용합니다.</td><td data-th="적용 위치">전문가 진단의 보정, 공통 정규화 함수</td></tr>
+            <tr><th scope="row">④ 성능·공정성 지표</th><td data-th="채택 방법론">오차율(MAPE·중앙값 APE)과 범위 포함률, 판별력(AUC)·확률 보정(Brier·캘리브레이션), 산포 지표, 평가자 간 편차 분석으로 성적표를 만듭니다.</td><td data-th="적용 위치">검증 로드맵 전 단계, 오차 요약 공시</td></tr>
           </tbody>
         </table>
       </div>
@@ -135,10 +134,9 @@
       <div class="section-head reveal"><p class="eyebrow">STEP 1 · 탈락 우선</p><h2 class="h1">하드게이트 12 — 통과 조건이지 감점 항목이 아닙니다</h2>
       <p class="lead">가중평균 점수가 치명적 결함을 덮어 버리는 일을 막기 위해, 12가지 결격 항목은 점수와 별개로 먼저 판정합니다. 해소할 수 없는 <b>절대게이트 3개</b>는 미해소 시 평가를 진행하지 않고, 공사·인허가·계약으로 풀 수 있는 <b>조건게이트 9개</b>는 해소 조건과 개략 비용, 기간을 명시한 채 평가를 계속합니다.</p></div>
       <div class="sp-wrap reveal">
-        <table class="table sp-table">
-          <thead><tr><th style="width:9%;">No</th><th style="width:20%;">게이트</th><th style="width:11%;">구분</th><th>확인 내용</th></tr></thead>
+        <table class="table sp-table"><thead><tr><th style="width:9%;">No</th><th style="width:20%;">게이트</th><th style="width:11%;">구분</th><th>확인 내용</th></tr></thead>
           <tbody>
-            <tr><th scope="row" class="num">G1</th><td><b>위반건축물</b> <span class="chip chip--muted" style="font-size:10px;">예비 진단 포함</span></td><td><span class="verdict verdict--warn">조건</span></td><td>위반건축물 등재 여부와 원상복구·추인을 통한 해소 가능성</td></tr><tr><th scope="row" class="num">G2</th><td><b>용도 적합성</b> <span class="chip chip--muted" style="font-size:10px;">예비 진단 포함</span></td><td><span class="verdict verdict--warn">조건</span></td><td>용도지역·건축물 용도가 검토 모델에 맞는지, 용도변경이 가능한지</td></tr><tr><th scope="row" class="num">G3</th><td><b>소방·피난</b> <span class="chip chip--muted" style="font-size:10px;">예비 진단 포함</span></td><td><span class="verdict verdict--warn">조건</span></td><td>피난 동선과 소방 기준 충족 가능성, 다중이용업 해당 여부</td></tr><tr><th scope="row" class="num">G4</th><td><b>구조 안전</b></td><td><span class="verdict verdict--fail">절대</span></td><td>하중·균열·노후 등 구조적 중대 결함 여부</td></tr><tr><th scope="row" class="num">G5</th><td><b>누수·침수</b> <span class="chip chip--muted" style="font-size:10px;">예비 진단 포함</span></td><td><span class="verdict verdict--warn">조건</span></td><td>최근 누수·침수 이력과 원인 해소 여부</td></tr><tr><th scope="row" class="num">G6</th><td><b>전기 용량</b></td><td><span class="verdict verdict--warn">조건</span></td><td>모델의 소요 전력 대비 계약 전력과 증설 가능성</td></tr><tr><th scope="row" class="num">G7</th><td><b>급배수·정화조</b></td><td><span class="verdict verdict--warn">조건</span></td><td>급배수 배관과 정화조 용량 (F&B 계열 필수 확인)</td></tr><tr><th scope="row" class="num">G8</th><td><b>냉난방·환기</b></td><td><span class="verdict verdict--warn">조건</span></td><td>냉난방·환기 설비 현황과 증설 여지</td></tr><tr><th scope="row" class="num">G9</th><td><b>출입·접근</b></td><td><span class="verdict verdict--fail">절대</span></td><td>엘리베이터·계단 폭·보행 동선의 구조적 최소 기준</td></tr><tr><th scope="row" class="num">G10</th><td><b>소음·민원</b></td><td><span class="verdict verdict--warn">조건</span></td><td>인접 세대·용도 구성에 따른 소음·진동 민원 리스크</td></tr><tr><th scope="row" class="num">G11</th><td><b>권리관계·동의</b> <span class="chip chip--muted" style="font-size:10px;">예비 진단 포함</span></td><td><span class="verdict verdict--fail">절대</span></td><td>소유 구조, 임대차 관계, 용도 활용에 대한 소유자 동의</td></tr><tr><th scope="row" class="num">G12</th><td><b>최소 사업 조건</b> <span class="chip chip--muted" style="font-size:10px;">예비 진단 포함</span></td><td><span class="verdict verdict--warn">조건</span></td><td>면적·임대료·계약 기간이 모델의 하한 조건을 넘는지</td></tr>
+            <tr><th scope="row" class="num">G1</th><td data-th="게이트"><b>위반건축물</b> <span class="chip chip--muted" style="font-size:10px;">예비 진단 포함</span></td><td data-th="구분"><span class="verdict verdict--warn">조건</span></td><td data-th="확인 내용">위반건축물 등재 여부와 원상복구·추인을 통한 해소 가능성</td></tr><tr><th scope="row" class="num">G2</th><td data-th="게이트"><b>용도 적합성</b> <span class="chip chip--muted" style="font-size:10px;">예비 진단 포함</span></td><td data-th="구분"><span class="verdict verdict--warn">조건</span></td><td data-th="확인 내용">용도지역·건축물 용도가 검토 모델에 맞는지, 용도변경이 가능한지</td></tr><tr><th scope="row" class="num">G3</th><td data-th="게이트"><b>소방·피난</b> <span class="chip chip--muted" style="font-size:10px;">예비 진단 포함</span></td><td data-th="구분"><span class="verdict verdict--warn">조건</span></td><td data-th="확인 내용">피난 동선과 소방 기준 충족 가능성, 다중이용업 해당 여부</td></tr><tr><th scope="row" class="num">G4</th><td data-th="게이트"><b>구조 안전</b></td><td data-th="구분"><span class="verdict verdict--fail">절대</span></td><td data-th="확인 내용">하중·균열·노후 등 구조적 중대 결함 여부</td></tr><tr><th scope="row" class="num">G5</th><td data-th="게이트"><b>누수·침수</b> <span class="chip chip--muted" style="font-size:10px;">예비 진단 포함</span></td><td data-th="구분"><span class="verdict verdict--warn">조건</span></td><td data-th="확인 내용">최근 누수·침수 이력과 원인 해소 여부</td></tr><tr><th scope="row" class="num">G6</th><td data-th="게이트"><b>전기 용량</b></td><td data-th="구분"><span class="verdict verdict--warn">조건</span></td><td data-th="확인 내용">모델의 소요 전력 대비 계약 전력과 증설 가능성</td></tr><tr><th scope="row" class="num">G7</th><td data-th="게이트"><b>급배수·정화조</b></td><td data-th="구분"><span class="verdict verdict--warn">조건</span></td><td data-th="확인 내용">급배수 배관과 정화조 용량 (F&B 계열 필수 확인)</td></tr><tr><th scope="row" class="num">G8</th><td data-th="게이트"><b>냉난방·환기</b></td><td data-th="구분"><span class="verdict verdict--warn">조건</span></td><td data-th="확인 내용">냉난방·환기 설비 현황과 증설 여지</td></tr><tr><th scope="row" class="num">G9</th><td data-th="게이트"><b>출입·접근</b></td><td data-th="구분"><span class="verdict verdict--fail">절대</span></td><td data-th="확인 내용">엘리베이터·계단 폭·보행 동선의 구조적 최소 기준</td></tr><tr><th scope="row" class="num">G10</th><td data-th="게이트"><b>소음·민원</b></td><td data-th="구분"><span class="verdict verdict--warn">조건</span></td><td data-th="확인 내용">인접 세대·용도 구성에 따른 소음·진동 민원 리스크</td></tr><tr><th scope="row" class="num">G11</th><td data-th="게이트"><b>권리관계·동의</b> <span class="chip chip--muted" style="font-size:10px;">예비 진단 포함</span></td><td data-th="구분"><span class="verdict verdict--fail">절대</span></td><td data-th="확인 내용">소유 구조, 임대차 관계, 용도 활용에 대한 소유자 동의</td></tr><tr><th scope="row" class="num">G12</th><td data-th="게이트"><b>최소 사업 조건</b> <span class="chip chip--muted" style="font-size:10px;">예비 진단 포함</span></td><td data-th="구분"><span class="verdict verdict--warn">조건</span></td><td data-th="확인 내용">면적·임대료·계약 기간이 모델의 하한 조건을 넘는지</td></tr>
           </tbody>
         </table>
       </div>
@@ -152,11 +150,10 @@
       <div class="section-head reveal"><p class="eyebrow">STEP 2 · 기초 체력</p><h2 class="h1">10개 영역 57개 지표</h2>
       <p class="lead">게이트를 통과한 공간은 모델과 무관하게 갖춰야 할 기초 체력을 평가받습니다. <b>핵심 영역</b>으로 표시한 네 영역은 어느 하나라도 만점의 40%에 미치지 못하면 종합점수와 무관하게 판정 상한이 ‘보류’로 제한됩니다.</p></div>
       <div class="sp-wrap reveal">
-        <table class="table sp-table">
-          <thead><tr><th style="width:22%;">평가 영역</th><th style="width:10%;">지표 수</th><th style="width:10%;">가중치</th><th>주요 확인 내용</th></tr></thead>
+        <table class="table sp-table"><thead><tr><th style="width:22%;">평가 영역</th><th style="width:10%;">지표 수</th><th style="width:10%;">가중치</th><th>주요 확인 내용</th></tr></thead>
           <tbody>
-            <tr class="is-core"><th scope="row">입지·접근성 <span class="chip" style="font-size:10px;">핵심</span></th><td class="num">7</td><td class="num">14</td><td>대중교통·도보 접근, 가시성, 주차, 진입 동선</td></tr><tr class="is-core"><th scope="row">상권·수요 <span class="chip" style="font-size:10px;">핵심</span></th><td class="num">6</td><td class="num">14</td><td>배후 인구와 유동 특성, 수요 시간대, 상권의 방향</td></tr><tr class="is-core"><th scope="row">건물·물리 조건 <span class="chip" style="font-size:10px;">핵심</span></th><td class="num">8</td><td class="num">13</td><td>면적과 형상, 층고, 기둥·구조, 채광, 하중</td></tr><tr class="is-core"><th scope="row">법규·인허가 <span class="chip" style="font-size:10px;">핵심</span></th><td class="num">6</td><td class="num">12</td><td>용도지역·건축물 용도의 적합성, 인허가 난이도</td></tr><tr><th scope="row">설비 인프라</th><td class="num">7</td><td class="num">11</td><td>전기, 급배수, 냉난방·환기, 통신, 증설 여지</td></tr><tr><th scope="row">안전·보안</th><td class="num">4</td><td class="num">6</td><td>소방 설비, 방범·출입 통제, 야간 안전</td></tr><tr><th scope="row">비용·임대 조건</th><td class="num">5</td><td class="num">12</td><td>임대료·관리비, 보증금, 계약 조건의 유연성</td></tr><tr><th scope="row">경쟁 환경</th><td class="num">5</td><td class="num">8</td><td>동종 시설 밀도, 대체재, 차별화 여지</td></tr><tr><th scope="row">운영 여건</th><td class="num">5</td><td class="num">6</td><td>소음·민원 리스크, 관리 동선, 무인 운영 가능성</td></tr><tr><th scope="row">확장성·유연성</th><td class="num">4</td><td class="num">4</td><td>용도 전환 여지, 증설·분할, 재계약 조건</td></tr>
-            <tr><th scope="row" style="background:var(--teal-tint);">합계</th><td class="num" style="background:var(--teal-tint);"><b>57</b></td><td class="num" style="background:var(--teal-tint);"><b>100</b></td><td style="background:var(--teal-tint);">지표별 정의와 척도의 최종 원천은 SMFI 워크북이며, 개별 채점표 전문은 본 평가 리포트에서 전부 공개합니다.</td></tr>
+            <tr class="is-core"><th scope="row">입지·접근성 <span class="chip" style="font-size:10px;">핵심</span></th><td class="num">7</td><td class="num">14</td><td>대중교통·도보 접근, 가시성, 주차, 진입 동선</td></tr><tr class="is-core"><th scope="row">상권·수요 <span class="chip" style="font-size:10px;">핵심</span></th><td class="num">6</td><td class="num">14</td><td>배후 인구와 유동 특성, 수요 시간대, 상권의 방향</td></tr><tr class="is-core"><th scope="row">건물·물리 조건 <span class="chip" style="font-size:10px;">핵심</span></th><td class="num">8</td><td class="num">13</td><td>면적과 형상, 층고, 기둥·구조, 채광, 하중</td></tr><tr class="is-core"><th scope="row">법규·인허가 <span class="chip" style="font-size:10px;">핵심</span></th><td class="num">6</td><td class="num">12</td><td>용도지역·건축물 용도의 적합성, 인허가 난이도</td></tr><tr><th scope="row">설비 인프라</th><td data-th="지표 수" class="num">7</td><td data-th="가중치" class="num">11</td><td data-th="주요 확인 내용">전기, 급배수, 냉난방·환기, 통신, 증설 여지</td></tr><tr><th scope="row">안전·보안</th><td data-th="지표 수" class="num">4</td><td data-th="가중치" class="num">6</td><td data-th="주요 확인 내용">소방 설비, 방범·출입 통제, 야간 안전</td></tr><tr><th scope="row">비용·임대 조건</th><td data-th="지표 수" class="num">5</td><td data-th="가중치" class="num">12</td><td data-th="주요 확인 내용">임대료·관리비, 보증금, 계약 조건의 유연성</td></tr><tr><th scope="row">경쟁 환경</th><td data-th="지표 수" class="num">5</td><td data-th="가중치" class="num">8</td><td data-th="주요 확인 내용">동종 시설 밀도, 대체재, 차별화 여지</td></tr><tr><th scope="row">운영 여건</th><td data-th="지표 수" class="num">5</td><td data-th="가중치" class="num">6</td><td data-th="주요 확인 내용">소음·민원 리스크, 관리 동선, 무인 운영 가능성</td></tr><tr><th scope="row">확장성·유연성</th><td data-th="지표 수" class="num">4</td><td data-th="가중치" class="num">4</td><td data-th="주요 확인 내용">용도 전환 여지, 증설·분할, 재계약 조건</td></tr>
+            <tr><th scope="row" style="background:var(--teal-tint);">합계</th><td data-th="지표 수" class="num" style="background:var(--teal-tint);"><b>57</b></td><td data-th="가중치" class="num" style="background:var(--teal-tint);"><b>100</b></td><td data-th="주요 확인 내용" style="background:var(--teal-tint);">지표별 정의와 척도의 최종 원천은 SMFI 워크북이며, 개별 채점표 전문은 본 평가 리포트에서 전부 공개합니다.</td></tr>
           </tbody>
         </table>
       </div>
@@ -191,10 +188,9 @@
       </div>
       <div class="section-head reveal" style="margin-top:64px;"><p class="eyebrow">판정</p><h2 class="h1">판정 밴드와 다음 행동</h2></div>
       <div class="sp-wrap reveal">
-        <table class="table sp-table">
-          <thead><tr><th style="width:16%;">판정</th><th style="width:14%;">구간</th><th>의미와 표준 다음 행동</th></tr></thead>
+        <table class="table sp-table"><thead><tr><th style="width:16%;">판정</th><th style="width:14%;">구간</th><th>의미와 표준 다음 행동</th></tr></thead>
           <tbody>
-            <tr><th scope="row"><span class="verdict verdict--ok">적합</span></th><td class="num">80 이상</td><td>상위 모델의 실행 설계(견적·일정·운영 구조) 단계로 넘어갈 수 있는 구간입니다.</td></tr><tr><th scope="row"><span class="verdict verdict--warn">조건부 적합</span></th><td class="num">65 ~ 79</td><td>명시된 조건을 해소하는 것을 전제로 검토할 수 있습니다. 해소 견적을 먼저 확인하세요.</td></tr><tr><th scope="row"><span class="verdict verdict--neutral">보류</span></th><td class="num">50 ~ 64</td><td>현재 조건에서는 진행 근거가 부족합니다. 약점 영역을 개선하거나 자료를 보강한 뒤 다시 보는 편이 안전합니다.</td></tr><tr><th scope="row"><span class="verdict verdict--fail">부적합</span></th><td class="num">50 미만</td><td>검토한 모델 전반에서 사업성이 확인되지 않았습니다. 개발 대신 임대 조건 재설계나 매각 등 대안을 검토해 보세요.</td></tr>
+            <tr><th scope="row"><span class="verdict verdict--ok">적합</span></th><td data-th="구간" class="num">80 이상</td><td data-th="의미와 표준 다음 행동">상위 모델의 실행 설계(견적·일정·운영 구조) 단계로 넘어갈 수 있는 구간입니다.</td></tr><tr><th scope="row"><span class="verdict verdict--warn">조건부 적합</span></th><td data-th="구간" class="num">65 ~ 79</td><td data-th="의미와 표준 다음 행동">명시된 조건을 해소하는 것을 전제로 검토할 수 있습니다. 해소 견적을 먼저 확인하세요.</td></tr><tr><th scope="row"><span class="verdict verdict--neutral">보류</span></th><td data-th="구간" class="num">50 ~ 64</td><td data-th="의미와 표준 다음 행동">현재 조건에서는 진행 근거가 부족합니다. 약점 영역을 개선하거나 자료를 보강한 뒤 다시 보는 편이 안전합니다.</td></tr><tr><th scope="row"><span class="verdict verdict--fail">부적합</span></th><td data-th="구간" class="num">50 미만</td><td data-th="의미와 표준 다음 행동">검토한 모델 전반에서 사업성이 확인되지 않았습니다. 개발 대신 임대 조건 재설계나 매각 등 대안을 검토해 보세요.</td></tr>
           </tbody>
         </table>
       </div>
@@ -208,10 +204,9 @@
       <div class="section-head reveal"><p class="eyebrow">증거등급</p><h2 class="h1">증거등급은 점수를 깎지 않습니다</h2>
       <p class="lead">이전 버전은 자료의 등급을 점수에 곱해 감점했습니다. 그러면 ‘조건이 나쁘다’와 ‘조건을 모른다’가 한 숫자에 섞여, 자료 준비가 부족한 공간은 실제 조건과 무관하게 점수가 무너집니다. 그래서 2.1에서는 둘을 분리했습니다 — 점수는 보수적 산정 원칙만으로 내고, 증거등급은 <b>신뢰도 지수</b>가 되어 점수 옆에 함께 표기됩니다.</p></div>
       <div class="sp-wrap reveal">
-        <table class="table sp-table">
-          <thead><tr><th style="width:10%;">등급</th><th style="width:24%;">자료의 성격</th><th style="width:12%;">계수</th><th>대표 예시</th></tr></thead>
+        <table class="table sp-table"><thead><tr><th style="width:10%;">등급</th><th style="width:24%;">자료의 성격</th><th style="width:12%;">계수</th><th>대표 예시</th></tr></thead>
           <tbody>
-            <tr><th scope="row" class="num" style="font-size:17px;">A</th><td><b>공부·공적 서류</b></td><td class="num">1.00</td><td>등기부등본, 건축물대장, 토지이용계획확인원</td></tr><tr><th scope="row" class="num" style="font-size:17px;">B</th><td><b>실측·현장 확인</b></td><td class="num">0.75</td><td>현장 실사 측정값, 사진·영상 기록, 설비 명판</td></tr><tr><th scope="row" class="num" style="font-size:17px;">C</th><td><b>당사자 진술·간접</b></td><td class="num">0.50</td><td>임대인·관리인 구두 확인, 매물 광고 정보</td></tr><tr><th scope="row" class="num" style="font-size:17px;">D</th><td><b>추정치</b></td><td class="num">0.25</td><td>유사 사례 기반 추정, 미확인 가정값</td></tr>
+            <tr><th scope="row" class="num" style="font-size:17px;">A</th><td data-th="자료의 성격"><b>공부·공적 서류</b></td><td data-th="계수" class="num">1.00</td><td data-th="대표 예시">등기부등본, 건축물대장, 토지이용계획확인원</td></tr><tr><th scope="row" class="num" style="font-size:17px;">B</th><td data-th="자료의 성격"><b>실측·현장 확인</b></td><td data-th="계수" class="num">0.75</td><td data-th="대표 예시">현장 실사 측정값, 사진·영상 기록, 설비 명판</td></tr><tr><th scope="row" class="num" style="font-size:17px;">C</th><td data-th="자료의 성격"><b>당사자 진술·간접</b></td><td data-th="계수" class="num">0.50</td><td data-th="대표 예시">임대인·관리인 구두 확인, 매물 광고 정보</td></tr><tr><th scope="row" class="num" style="font-size:17px;">D</th><td data-th="자료의 성격"><b>추정치</b></td><td data-th="계수" class="num">0.25</td><td data-th="대표 예시">유사 사례 기반 추정, 미확인 가정값</td></tr>
           </tbody>
         </table>
       </div>
@@ -269,6 +264,11 @@
         <div class="footer-col">
           <span class="lbl">준비 중</span>
           <ul><li><a class="is-preparing" href="/index/cashflow/">현금흐름 진단</a></li><li><a class="is-preparing" href="/index/facility/">시설·설비 상태 점검</a></li><li><a class="is-preparing" href="/index/tenant/">임차인 안정성 진단</a></li><li><a class="is-preparing" href="/index/value/">건물 가치 범위 분석</a></li></ul>
+          <span class="lbl" style="margin-top:22px;">실행은 공백이 합니다</span>
+          <ul>
+            <li><a href="https://vacancy.co.kr" rel="noopener" data-kpi="공백 본사이트 이동">공백 · vacancy.co.kr</a></li>
+            <li><a href="https://vacancy.co.kr/center" rel="noopener" data-kpi="임대인센터 이동">임대인센터 로그인</a></li>
+          </ul>
         </div>
         <div class="footer-col">
           <span class="lbl">회사와 신뢰</span>
@@ -296,7 +296,7 @@
           
           
         </p>
-        <p style="margin-top:8px;color:#6B7774;">사업자등록번호·통신판매업 신고번호·주소는 온라인 결제 개시에 맞춰 이 자리에 표기됩니다. 현재는 모든 신청을 이메일로 접수합니다.</p>
+        <p style="margin-top:8px;color:#93A19C;">사업자등록번호·통신판매업 신고번호·주소는 온라인 결제 개시에 맞춰 이 자리에 표기됩니다. 지금은 결제를 받지 않고, 신청은 접수 후 서면 견적으로 진행합니다.</p>
       </div>
       <div class="footer-bottom">
         <span>© <span data-year>2026</span> BLANK Inc. · BLANK SPACE INDEX</span>

@@ -59,7 +59,7 @@ const mobileMenu = () => {
       <div class="mobile-menu__sub" hidden>${sub}</div>`;
   }).join('\n      ');
   return `${groups}
-      <a class="btn btn--primary mobile-menu__cta" href="${CTA.href}">${CTA.label}</a>`;
+      <a class="btn btn--primary mobile-menu__cta" href="${CTA.href}" data-kpi="무료 진단 · 모바일 메뉴">${CTA.label}</a>`;
 };
 
 const footer = () => {
@@ -98,6 +98,11 @@ const footer = () => {
         <div class="footer-col">
           <span class="lbl">준비 중</span>
           <ul>${preparingLinks}</ul>
+          <span class="lbl" style="margin-top:22px;">실행은 공백이 합니다</span>
+          <ul>
+            <li><a href="${SITE.companySite}" rel="noopener" data-kpi="공백 본사이트 이동">공백 · vacancy.co.kr</a></li>
+            <li><a href="${SITE.companySite}/center" rel="noopener" data-kpi="임대인센터 이동">임대인센터 로그인</a></li>
+          </ul>
         </div>
         <div class="footer-col">
           <span class="lbl">회사와 신뢰</span>
@@ -125,7 +130,7 @@ const footer = () => {
           ${SITE.biz.mailOrderNo ? `<span><b>통신판매업</b> ${SITE.biz.mailOrderNo}</span>` : ''}
           ${SITE.biz.address ? `<span><b>주소</b> ${SITE.biz.address}</span>` : ''}
         </p>
-        ${SITE.biz.regNo && SITE.biz.mailOrderNo ? '' : '<p style="margin-top:8px;color:#6B7774;">사업자등록번호·통신판매업 신고번호·주소는 온라인 결제 개시에 맞춰 이 자리에 표기됩니다. 현재는 모든 신청을 이메일로 접수합니다.</p>'}
+        ${SITE.biz.regNo && SITE.biz.mailOrderNo ? '' : '<p style="margin-top:8px;color:#93A19C;">사업자등록번호·통신판매업 신고번호·주소는 온라인 결제 개시에 맞춰 이 자리에 표기됩니다. 지금은 결제를 받지 않고, 신청은 접수 후 서면 견적으로 진행합니다.</p>'}
       </div>
       <div class="footer-bottom">
         <span>© <span data-year>2026</span> BLANK Inc. · BLANK SPACE INDEX</span>
@@ -187,7 +192,7 @@ ${SEO.ld(SEO.organization())}${SEO.ld(SEO.website())}
     <nav class="nav" aria-label="주 메뉴">
       ${navLinks(page.path)}
     </nav>
-    <a class="btn btn--primary btn--sm header-cta" href="${CTA.href}">${CTA.label}</a>
+    <a class="btn btn--primary btn--sm header-cta" href="${CTA.href}" data-kpi="무료 진단 · 상단 고정">${CTA.label}</a>
     <button class="nav-burger" aria-expanded="false" aria-controls="mobile-menu" aria-label="메뉴 열기">
       <span></span><span></span><span></span>
     </button>

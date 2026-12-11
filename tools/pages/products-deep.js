@@ -8,7 +8,7 @@ module.exports = (entry) => {
       <p class="eyebrow">종합 심층 리포트 · P6</p>
       <h1 class="h-display" style="font-size:clamp(30px,3.8vw,44px);max-width:760px;">한 공간에 대해<br>물을 수 있는 <em>전부</em></h1>
       <p class="hero__sub" style="max-width:640px;">원인과 임대료, 법규와 적합성, 경제성과 실행까지 — 전 지수를 하나의 판정 체계 위에 올리고, 시나리오와 실행 계획으로 마무리하는 최상위 구성입니다. 제본 리포트와 대면 보고가 포함됩니다.</p>
-      <div class="btn-row"><a class="btn btn--primary btn--lg" href="/apply/#consult">상담 신청하기</a><a class="btn btn--ghost btn--lg" href="/products/">전체 상품 보기</a></div>
+      <div class="btn-row"><a class="btn btn--primary btn--lg" href="/apply/#consult" data-kpi="상담 신청 · 상담 신청하기">상담 신청하기</a><a class="btn btn--ghost btn--lg" href="/products/">전체 상품 보기</a></div>
       <div class="dhero__meta"><span>영업일 10일</span><span>제본 리포트 + 대면 보고</span><span>규모·범위 기준 견적</span></div>
     </div>
   </section>
@@ -50,7 +50,7 @@ module.exports = (entry) => {
       <ol class="proc-steps reveal">
         ${['상담 — 대상과 목적 확인', '범위·견적 확정', '자료 제출과 평가 수행', '검토와 리포트 제작', '대면 보고와 질의'].map((s, i) => `<li><i class="num">${i + 1}</i>${s}</li>`).join('')}
       </ol>
-      <div class="btn-row reveal"><a class="btn btn--primary btn--lg" href="/apply/#consult">상담 신청하기</a></div>
+      <div class="btn-row reveal"><a class="btn btn--primary btn--lg" href="/apply/#consult" data-kpi="상담 신청 · 상담 신청하기">상담 신청하기</a></div>
     </div>
   </section>`;
 

@@ -59,7 +59,7 @@
       <div class="nav-sub"><div class="nav-sub__group"><a href="/b2b/#franchise">프랜차이즈 출점 검토</a><a href="/b2b/#broker">중개·자산관리 제휴</a><a href="/b2b/#public">지자체·공공</a><a href="/b2b/#inquiry">제휴 문의</a></div></div>
     </div>
     </nav>
-    <a class="btn btn--primary btn--sm header-cta" href="/check/">3분 무료 진단</a>
+    <a class="btn btn--primary btn--sm header-cta" href="/check/" data-kpi="무료 진단 · 상단 고정">3분 무료 진단</a>
     <button class="nav-burger" aria-expanded="false" aria-controls="mobile-menu" aria-label="메뉴 열기">
       <span></span><span></span><span></span>
     </button>
@@ -75,7 +75,7 @@
       <div class="mobile-menu__sub" hidden><a href="/works/">실적·레퍼런스</a><a href="/insights/">자료실</a><a href="/faq/">자주 묻는 질문</a><a href="/glossary/">용어집</a></div>
       <button class="mobile-menu__group" aria-expanded="false">B2B·제휴 <span class="caret"></span></button>
       <div class="mobile-menu__sub" hidden><a href="/b2b/#franchise">프랜차이즈 출점 검토</a><a href="/b2b/#broker">중개·자산관리 제휴</a><a href="/b2b/#public">지자체·공공</a><a href="/b2b/#inquiry">제휴 문의</a></div>
-      <a class="btn btn--primary mobile-menu__cta" href="/check/">3분 무료 진단</a>
+      <a class="btn btn--primary mobile-menu__cta" href="/check/" data-kpi="무료 진단 · 모바일 메뉴">3분 무료 진단</a>
   </div>
 </header>
 <main id="main">
@@ -139,13 +139,12 @@
         <span class="doc__wm" aria-hidden="true">SAMPLE</span>
         <h3 class="doc__h">2 · 유효임대료 환산 — 명목을 실질로</h3>
         <p class="doc__p">보증금의 운용 가치와 렌트프리, 관리비의 성격을 반영해 현재 조건과 비교 사례를 같은 기준 위에 올렸습니다.</p>
-        <table class="doc__table">
-          <thead><tr><th>항목</th><th>현재 조건</th><th>환산 반영</th></tr></thead>
+        <table class="doc__table"><thead><tr><th>항목</th><th>현재 조건</th><th>환산 반영</th></tr></thead>
           <tbody>
-            <tr><td>명목 월 임대료</td><td class="num">3,200,000원</td><td rowspan="4" class="doc__table-note">보증금 환산 가산 +125,000원<br>렌트프리 차감 0원<br>관리비 성격 반영 — Pro에서 판정</td></tr>
-            <tr><td>보증금</td><td class="num">50,000,000원</td></tr>
-            <tr><td>렌트프리</td><td>없음</td></tr>
-            <tr><td>관리비(별도)</td><td class="num">150,000원</td></tr>
+            <tr><td data-th="항목">명목 월 임대료</td><td data-th="현재 조건" class="num">3,200,000원</td><td data-th="환산 반영" rowspan="4" class="doc__table-note">보증금 환산 가산 +125,000원<br>렌트프리 차감 0원<br>관리비 성격 반영 — Pro에서 판정</td></tr>
+            <tr><td data-th="항목">보증금</td><td data-th="현재 조건" class="num">50,000,000원</td></tr>
+            <tr><td data-th="항목">렌트프리</td><td data-th="현재 조건">없음</td></tr>
+            <tr><td data-th="항목">관리비(별도)</td><td data-th="현재 조건" class="num">150,000원</td></tr>
           </tbody>
           <tfoot><tr><th>유효임대료(월)</th><th class="num">3,325,000원</th><th class="num">㎡당 약 6.1만 원</th></tr></tfoot>
         </table>
@@ -158,11 +157,10 @@
         <span class="doc__wm" aria-hidden="true">SAMPLE</span>
         <h3 class="doc__h">3 · 등가 조합 — 같은 실질, 다른 구성</h3>
         <p class="doc__p">협상에서 고를 수 있도록, 실질 부담이 동일한 두 가지 구성을 제시합니다.</p>
-        <table class="doc__table">
-          <thead><tr><th style="width:26%;">구성</th><th>조건</th><th style="width:30%;">이런 상대에게</th></tr></thead>
+        <table class="doc__table"><thead><tr><th style="width:26%;">구성</th><th>조건</th><th style="width:30%;">이런 상대에게</th></tr></thead>
           <tbody>
-            <tr><td><b>명목 유지안</b></td><td>보증금 5,000만 / 월 320만 + <b>렌트프리 1개월</b></td><td>장부상 명목가를 지켜야 하는 임대인</td></tr>
-            <tr><td><b>명목 조정안</b></td><td>보증금 5,000만 / 월 <b>295만</b> / 렌트프리 없음</td><td>초기 부담을 낮추려는 임차인</td></tr>
+            <tr><td data-th="구성"><b>명목 유지안</b></td><td data-th="조건">보증금 5,000만 / 월 320만 + <b>렌트프리 1개월</b></td><td data-th="이런 상대에게">장부상 명목가를 지켜야 하는 임대인</td></tr>
+            <tr><td data-th="구성"><b>명목 조정안</b></td><td data-th="조건">보증금 5,000만 / 월 <b>295만</b> / 렌트프리 없음</td><td data-th="이런 상대에게">초기 부담을 낮추려는 임차인</td></tr>
           </tbody>
         </table>
         <p class="doc__note">두 구성의 1년 실질 수취액은 같습니다. 협상은 한 숫자의 줄다리기가 아니라 구성의 선택이 됩니다.</p>
@@ -173,12 +171,11 @@
       <article class="doc reveal">
         <span class="doc__wm" aria-hidden="true">SAMPLE</span>
         <h3 class="doc__h">4 · 3가격점 시나리오</h3>
-        <table class="doc__table">
-          <thead><tr><th>시나리오</th><th>유효임대료(월)</th><th>기대되는 흐름</th></tr></thead>
+        <table class="doc__table"><thead><tr><th>시나리오</th><th>유효임대료(월)</th><th>기대되는 흐름</th></tr></thead>
           <tbody>
-            <tr><td>안정 우선</td><td class="num">3,050,000원</td><td>문의 회복이 우선일 때 — 범위 중앙 아래로 내려 반응 폭을 넓힙니다</td></tr>
-            <tr><td>기준</td><td class="num">3,250,000원</td><td>범위 중앙 부근 — 통상적 수요 흐름을 전제로 한 기준선</td></tr>
-            <tr><td>상단 시도</td><td class="num">3,400,000원</td><td>대기 수요가 확인될 때만 — 공실 기간이 길어질 위험을 함께 짊어집니다</td></tr>
+            <tr><td data-th="시나리오">안정 우선</td><td data-th="유효임대료(월)" class="num">3,050,000원</td><td data-th="기대되는 흐름">문의 회복이 우선일 때 — 범위 중앙 아래로 내려 반응 폭을 넓힙니다</td></tr>
+            <tr><td data-th="시나리오">기준</td><td data-th="유효임대료(월)" class="num">3,250,000원</td><td data-th="기대되는 흐름">범위 중앙 부근 — 통상적 수요 흐름을 전제로 한 기준선</td></tr>
+            <tr><td data-th="시나리오">상단 시도</td><td data-th="유효임대료(월)" class="num">3,400,000원</td><td data-th="기대되는 흐름">대기 수요가 확인될 때만 — 공실 기간이 길어질 위험을 함께 짊어집니다</td></tr>
           </tbody>
         </table>
         <h3 class="doc__h" style="margin-top:34px;">5 · 근거 · 신뢰도 · 한계</h3>
@@ -229,6 +226,11 @@
         <div class="footer-col">
           <span class="lbl">준비 중</span>
           <ul><li><a class="is-preparing" href="/index/cashflow/">현금흐름 진단</a></li><li><a class="is-preparing" href="/index/facility/">시설·설비 상태 점검</a></li><li><a class="is-preparing" href="/index/tenant/">임차인 안정성 진단</a></li><li><a class="is-preparing" href="/index/value/">건물 가치 범위 분석</a></li></ul>
+          <span class="lbl" style="margin-top:22px;">실행은 공백이 합니다</span>
+          <ul>
+            <li><a href="https://vacancy.co.kr" rel="noopener" data-kpi="공백 본사이트 이동">공백 · vacancy.co.kr</a></li>
+            <li><a href="https://vacancy.co.kr/center" rel="noopener" data-kpi="임대인센터 이동">임대인센터 로그인</a></li>
+          </ul>
         </div>
         <div class="footer-col">
           <span class="lbl">회사와 신뢰</span>
@@ -256,7 +258,7 @@
           
           
         </p>
-        <p style="margin-top:8px;color:#6B7774;">사업자등록번호·통신판매업 신고번호·주소는 온라인 결제 개시에 맞춰 이 자리에 표기됩니다. 현재는 모든 신청을 이메일로 접수합니다.</p>
+        <p style="margin-top:8px;color:#93A19C;">사업자등록번호·통신판매업 신고번호·주소는 온라인 결제 개시에 맞춰 이 자리에 표기됩니다. 지금은 결제를 받지 않고, 신청은 접수 후 서면 견적으로 진행합니다.</p>
       </div>
       <div class="footer-bottom">
         <span>© <span data-year>2026</span> BLANK Inc. · BLANK SPACE INDEX</span>

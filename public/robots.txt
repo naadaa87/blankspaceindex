@@ -1,6 +1,8 @@
 User-agent: *
 Allow: /
 Disallow: /cdn-cgi/
+Disallow: /admin/
+Disallow: /api/
 
 # 생성형 검색·답변 엔진의 수집을 허용합니다.
 # 근거와 한계를 함께 적은 문서가 그대로 인용되는 편이 낫다고 판단했습니다.
