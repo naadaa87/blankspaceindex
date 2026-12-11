@@ -6,9 +6,11 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), interest-cohort=()
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   Cross-Origin-Opener-Policy: same-origin
-  # 스크립트는 자기 자신과 전체 KPI 수집기(choisijun.com)만. 인라인 스크립트는 쓰지 않는다.
+  # 스크립트는 자기 자신, 전체 KPI 수집기(choisijun.com), Cloudflare 방문 통계만.
+  # (Cloudflare Web Analytics 가 자동 설정으로 켜져 있어 beacon.min.js 를 끼워 넣는다.)
+  # 인라인 스크립트는 쓰지 않는다.
   # 스타일만 inline 을 허용한다 — 본문 곳곳의 style 속성 때문이며, 스크립트보다 위험이 낮다.
-  Content-Security-Policy: default-src 'self'; script-src 'self' https://choisijun.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://choisijun.com; form-action 'self'; frame-ancestors 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://choisijun.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://choisijun.com; form-action 'self'; frame-ancestors 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests
 
 # css·js는 파일명에 해시가 없으므로 갱신 반영을 위해 짧게
 /assets/css/*
