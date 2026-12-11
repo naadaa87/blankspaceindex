@@ -5,6 +5,13 @@
   <description>공실과 임대, 계약을 다루는 글</description>
   <language>ko</language>
   <item>
+    <title>업종을 바꾸면 주차 대수가 다시 계산됩니다</title>
+    <link>https://blankspaceindex.com/insights/parking-count/</link>
+    <guid isPermaLink="true">https://blankspaceindex.com/insights/parking-count/</guid>
+    <pubDate>Sat, 01 Aug 2026 00:00:00 GMT</pubDate>
+    <description><![CDATA[주차 대수는 면적이 아니라 면적을 용도별 분모로 나눈 값입니다. 위락시설은 100제곱미터당 1대, 근린생활시설은 200제곱미터당 1대여서, 면적이 한 평도 늘지 않아도 용도가 바뀌면 요구 대수가 달라집니다. 그 차이를 둘 자리가 없으면 용도변경 자체가 멈춥니다.]]></description>
+  </item>
+  <item>
     <title>위반건축물 표기가 있는 건물, 영업은 되나요</title>
     <link>https://blankspaceindex.com/insights/illegal-building/</link>
     <guid isPermaLink="true">https://blankspaceindex.com/insights/illegal-building/</guid>
