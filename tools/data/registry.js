@@ -53,6 +53,8 @@ const INDEXES = [
     audience: '재계약·조건 조정을 앞둔 임대인, 매입·매도 검토자',
     related: ['vacancy', 'cashflow'],
     pictogram: 'rent',
+    /* 간이 체험 — 브라우저에서 돌아가는 축약판 진입점 */
+    trial: { href: '/index/rent/check/', label: '유효임대료 환산 체험' },
   },
   {
     slug: 'business',
@@ -67,6 +69,8 @@ const INDEXES = [
     audience: '계약을 앞둔 예비 창업자·임차인',
     related: ['vacancy', 'onsite'],
     pictogram: 'business',
+    /* 간이 체험 — 공부로 확인 가능한 관문만 돌리는 축약판 */
+    trial: { href: '/index/business/check/', label: '여덟 관문 간이 확인' },
   },
   {
     slug: 'smfi',

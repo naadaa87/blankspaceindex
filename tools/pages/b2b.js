@@ -4,8 +4,9 @@
  */
 const { SITE } = require('../data/site');
 
-const mail = (subject) =>
-  `mailto:${SITE.email}?subject=${encodeURIComponent('[B2B 제안 요청] ' + subject)}&body=${encodeURIComponent(['기관·회사명: ', '담당자·연락처: ', '검토 배경: ', '규모(월 건수·대상 지역 등): ', '희망 미팅 일정: '].join('\n'))}`;
+/* 접수는 서버(/api/apply)로 간다. 각 절의 버튼은 아래 신청 폼으로 보내고 구분을 미리 골라 둔다. */
+const SEG = { '프랜차이즈': 'fr', '중개·자산관리': 'broker', '지자체·공공': 'public', '일반': '' };
+const formLink = (cta) => (SEG[cta] ? `/b2b/?seg=${SEG[cta]}#inquiry` : '/b2b/#inquiry');
 
 const ICONS = {
   fr: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 9 5.6 4.5h12.8L19.5 9"/><path d="M4.5 9a2.5 2.5 0 0 0 5 0 2.5 2.5 0 0 0 5 0 2.5 2.5 0 0 0 5 0"/><path d="M6 12v7.5h12V12"/><path d="M9.5 19.5V15h5v4.5"/></svg>`,
@@ -26,7 +27,7 @@ const sect = (id, icon, tag, title, lead, rows, cta) => `
           ${rows.map(([k, v]) => `<tr><th scope="row" style="width:20%;">${k}</th><td>${v}</td></tr>`).join('')}
         </tbody></table>
       </div>
-      <div class="btn-row reveal"><a class="btn btn--primary" href="${mail(cta)}">${cta} 제안서 요청 · 미팅 신청</a></div>
+      <div class="btn-row reveal"><a class="btn btn--primary" href="${formLink(cta)}" data-seg="${SEG[cta] || ''}" data-kpi="B2B 신청 시작 · ${cta}">${cta} 제안서 요청 · 미팅 신청</a></div>
     </div>
   </section>`;
 
@@ -71,15 +72,68 @@ module.exports = (entry) => {
       ['진행', '입찰·제안 요청에 대응합니다. 과업 범위 협의 후 규격서를 제출드립니다'],
     ], '지자체·공공')}
 
-  <section class="section section--alt final-cta section--tight" id="inquiry">
-    <div class="container">
-      <div class="section-head section-head--center reveal">
+  <section class="section section--alt" id="inquiry">
+    <div class="container container--narrow">
+      <div class="section-head reveal">
+        <p class="eyebrow">제휴 접수</p>
         <h2 class="h1">어느 자리든, 시작은 대화입니다</h2>
-        <p class="lead">규모와 배경을 알려 주시면 영업일 1일 안에 회신드립니다. ${SITE.email}</p>
-        <div class="btn-row"><a class="btn btn--primary btn--lg" href="${mail('일반')}">제휴 문의하기</a></div>
+        <p class="lead">규모와 배경을 알려 주시면 접수번호가 바로 발급됩니다. 접수 확인은 즉시, 담당자 회신은 영업일 1일 안에 드립니다. 메일이 편하시면 ${SITE.email} 로 보내 주셔도 같습니다.</p>
       </div>
+
+      <form class="smfi-form reveal" id="b2b-form" data-kpi="B2B 제휴 신청서" novalidate>
+        <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+
+        <label class="fld">
+          <span>어느 자리이신가요 *</span>
+          <select class="wiz__input" name="segment" required>
+            <option value="">선택해 주세요</option>
+            <option value="fr">프랜차이즈 · 출점 검토</option>
+            <option value="broker">중개 · 자산관리</option>
+            <option value="public">지자체 · 공공</option>
+            <option value="etc">그 밖의 제휴 논의</option>
+          </select>
+        </label>
+
+        <div class="fld-row">
+          <label class="fld"><span>기관·회사명 *</span>
+            <input class="wiz__input" type="text" name="org" placeholder="예) ○○에프앤비" required autocomplete="organization"></label>
+          <label class="fld"><span>담당자 성함 *</span>
+            <input class="wiz__input" type="text" name="name" placeholder="" required autocomplete="name"></label>
+        </div>
+
+        <div class="fld-row">
+          <label class="fld"><span>이메일 *</span>
+            <input class="wiz__input" type="email" name="email" placeholder="name@company.com" required autocomplete="email"></label>
+          <label class="fld"><span>연락처 <em>선택</em></span>
+            <input class="wiz__input" type="tel" name="phone" placeholder="02-000-0000" inputmode="tel" autocomplete="tel"></label>
+        </div>
+
+        <div class="fld-row">
+          <label class="fld"><span>규모 <em>선택</em></span>
+            <input class="wiz__input" type="text" name="scale" placeholder="예) 월 10~15건 · 수도권" autocomplete="off"></label>
+          <label class="fld"><span>희망 일정 <em>선택</em></span>
+            <input class="wiz__input" type="text" name="when" placeholder="예) 1월 중 미팅" autocomplete="off"></label>
+        </div>
+
+        <label class="fld">
+          <span>검토 배경 <em>선택</em></span>
+          <textarea class="wiz__input" name="message" rows="5" placeholder="지금 어떤 판단이 필요하신지, 어디서 막히는지 두세 줄이면 충분합니다."></textarea>
+        </label>
+
+        <div class="qblock">
+          <label class="agree"><input type="checkbox" name="agree" value="yes" required>
+            <span>접수와 회신을 위해 입력한 내용을 수집·이용하는 데 동의합니다. 보관 기간과 항목은 <a href="/legal/privacy/">개인정보 처리방침</a>에 적혀 있습니다. <b>(필수)</b></span></label>
+        </div>
+
+        <div class="wiz__foot">
+          <button class="btn btn--primary" type="submit" id="b2b-submit">제휴 문의 보내기</button>
+          <span class="muted">접수번호가 바로 발급됩니다.</span>
+        </div>
+        <div id="b2b-msg" role="status" aria-live="polite"></div>
+      </form>
     </div>
   </section>`;
 
-  return { path: entry.path, title: entry.title, description: entry.desc, body, bodyClass: 'page-b2b' };
+  return { path: entry.path, title: entry.title, description: entry.desc, body, bodyClass: 'page-b2b',
+    extraBody: '<script src="/assets/js/b2b.js" defer></script>' };
 };

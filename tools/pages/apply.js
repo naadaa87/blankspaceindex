@@ -55,7 +55,7 @@ module.exports = (entry) => {
     <div class="container">
       <p class="eyebrow">신청 허브</p>
       <h1 class="h-display" style="font-size:clamp(30px,3.8vw,44px);">무엇을 진행할지<br>여기서 고르시면 됩니다</h1>
-      <p class="hero__sub" style="max-width:680px;">네 갈래 중 하나를 골라 아래에서 바로 신청하시면 됩니다. 접수번호가 즉시 발급되고, 담당자가 <b>접수 당일</b> 확인 연락을 드립니다. 자료가 갖춰지면 영업일 3일 안에 1차 검토 방향을 회신드립니다.</p>
+      <p class="hero__sub" style="max-width:680px;">네 갈래 중 하나를 골라 아래에서 바로 신청하시면 됩니다. 접수번호가 즉시 발급되고 접수 확인 메일이 바로 나갑니다. 담당자 회신은 <b>영업일 1일 안에</b> 드리고, 자료가 갖춰지면 영업일 3일 안에 1차 검토 방향을 회신드립니다.</p>
     </div>
   </section>
 

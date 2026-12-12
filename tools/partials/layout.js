@@ -64,7 +64,9 @@ const mobileMenu = () => {
 
 const footer = () => {
   const availableLinks = INDEXES.filter((i) => i.status === 'available' && i.listed !== false)
-    .map((i) => `<li><a href="/index/${i.slug}/">${i.name}</a></li>`)
+    .map((i) => `<li><a href="/index/${i.slug}/">${i.name}</a></li>` +
+      // 간이 체험이 있는 지수는 바로 눌러 볼 수 있게 한 줄 더 둔다
+      (i.trial ? `<li><a href="${i.trial.href}" class="is-sub">└ ${i.trial.label} · 무료</a></li>` : ''))
     .join('');
   const preparingLinks = INDEXES.filter((i) => i.status === 'preparing' && i.listed !== false)
     .map((i) => `<li><a class="is-preparing" href="/index/${i.slug}/">${i.name}</a></li>`)
@@ -115,6 +117,7 @@ const footer = () => {
             <li><a href="/faq/">자주 묻는 질문</a></li>
             <li><a href="/samples/">샘플 결과지</a></li>
             <li><a href="/verify/">리포트 진위 확인</a></li>
+            <li><a href="/status/">진행 상태 조회</a></li>
             <li><a href="/glossary/">용어집</a></li>
           </ul>
         </div>

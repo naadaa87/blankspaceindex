@@ -16,7 +16,7 @@ module.exports = (entry) => {
   <section class="section section--alt">
     <div class="container">
       <div class="section-head reveal"><p class="eyebrow">리포트 공통 규격</p><h2 class="h1">모든 결과지의 여섯 요소</h2></div>
-      <div class="tier-grid reveal" style="grid-template-columns:repeat(3,1fr);">
+      <div class="tier-grid reveal">
         ${[
           ['01 표지와 발행 정보', '발행 번호, 지수와 버전, 발행일, 기준시점, 문서의 용도(본인 참고 / 제시 가능)가 첫 장에 고정됩니다.'],
           ['02 전제의 명시', '이 결과가 어떤 입력과 가정 위에서 계산되었는지를 결론보다 먼저 적습니다.'],

@@ -95,6 +95,7 @@ const NAV = [
           { label: '데이터와 출처', href: '/trust/data/' },
           { label: '개정 이력', href: '/trust/revisions/' },
           { label: '리포트 진위 확인', href: '/verify/' },
+          { label: '진행 상태 조회', href: '/status/' },
           { label: '운영사·신뢰 구조', href: '/company/' },
         ],
       },

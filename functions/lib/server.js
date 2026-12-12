@@ -260,7 +260,7 @@ export async function requireAdmin(env, request) {
   return await sameSecret(given, env.ADMIN_KEY);
 }
 
-export const KIND_LABEL = { pro: '전문가 진단', smfi: 'SMFI 본 평가', onsite: '현장 점검', consult: '상담' };
+export const KIND_LABEL = { pro: '전문가 진단', smfi: 'SMFI 본 평가', onsite: '현장 점검', consult: '상담', b2b: 'B2B·제휴' };
 export const INDEX_LABEL = { vacancy: '공실 수익화 평가 진단', rent: '적정임대료 진단', business: '업종 영업 허가신청 진단' };
 export const ROLE_LABEL = { owner: '임대인·소유자', agent: '중개·관리', tenant: '임차인·창업 준비', other: '그 밖' };
 export const GOAL_LABEL = { lease: '임차인을 빨리 들이고 싶다', convert: '용도·업종을 바꿔 보고 싶다', monetize: '직접 운영해 수익을 내고 싶다', sell: '매각을 준비한다', check: '지금 조건이 맞는지 확인하고 싶다' };

@@ -24,7 +24,9 @@ const SITEMAP = [
   { path: '/about-index/', title: '지수 체계 소개', desc: '조회가 아니라 진단. 여덟 개의 지수와 Standard·Pro 이원 체계, 평가에서 실행까지 이어지는 구조를 소개합니다.' },
   { path: '/index/vacancy/', title: '공실 수익화 평가 진단', desc: '이 공간은 왜 비어 있고, 무엇부터 바꿔야 하는가. 여덟 갈래 원인 분해와 확인 순서를 제시하는 진단입니다.' },
   { path: '/index/rent/', title: '적정임대료 진단', desc: '지금 조건이 시장과 맞는가. 보증금·렌트프리까지 반영한 실질 조건을 시장 범위 위에서 확인합니다.' },
+  { path: '/index/rent/check/', title: '유효임대료 환산 체험', desc: '보증금과 렌트프리, 관리비까지 넣으면 이 조건의 유효임대료가 나옵니다. 같은 금액을 내주는 세 가지 조합까지 브라우저 안에서 계산하는 무료 체험입니다.' },
   { path: '/index/business/', title: '업종 영업 허가신청 진단', desc: '이 공간에서 내가 하려는 영업이 합법적으로 가능한가. 여덟 관문을 차례로 확인합니다.' },
+  { path: '/index/business/check/', title: '영업 허가 관문 간이 확인', desc: '용도·정화조·주차·소방·학교 주변 제한 — 계약 전에 걸리는 관문을 공부 기준으로 훑고, 관할에 그대로 물어볼 질문 문장까지 만들어 드리는 무료 체험입니다.' },
   { path: '/index/smfi/', title: '공간수익화 적합성 평가', desc: '이 공간으로 무엇을 해야 하는가. 결격 확인부터 수익 모델 적합도와 경제성 검증까지의 본 평가입니다.' },
   { path: '/index/smfi/check/', title: 'SMFI 예비 진단', desc: '본 평가와 같은 산식으로 계산하는 무료 자가진단. 예비 점수와 14개 모델 순위, 손익분기 가동률까지 브라우저 안에서 산출합니다.' },
   { path: '/index/cashflow/', title: '현금흐름 진단 (준비 중)', desc: '이 자산의 순수익은 얼마이고 어디서 새는가. 출시를 준비하고 있는 진단입니다.' },
@@ -68,6 +70,7 @@ const SITEMAP = [
   { path: '/b2b/', title: 'B2B·제휴', desc: '프랜차이즈 출점 검토, 중개·자산관리 제휴, 지자체 상권 공실 진단 용역을 안내합니다.' },
   { path: '/samples/', title: '샘플 결과지', desc: '결과지의 공통 규격 여섯 요소와 지수별 샘플 — 사기 전에 받게 될 문서를 그대로 확인하세요.' },
   { path: '/samples/rent/', title: '샘플 — 적정임대료 진단 결과지', desc: '적정임대료 진단 Standard 결과지 5면 전체 샘플. 시장 밴드, 유효임대료 환산, 등가 조합, 시나리오, 신뢰도와 한계까지 실제 지면 그대로.' },
+  { path: '/status/', title: '진행 상태 조회', desc: '접수번호와 접수 시 적으신 이메일로 내 신청이 지금 어느 단계인지 확인합니다. 계정을 만들지 않아도 되고, 번호 하나만으로는 열람되지 않습니다.' },
   { path: '/verify/', title: '리포트 진위 확인', desc: '발행 번호 규격과 진위 확인 절차 — 제3자에게 전달받은 결과지가 발행된 그대로인지 확인하는 자리입니다.' },
   { path: '/glossary/', title: '용어집', desc: '유효임대료, 신뢰도 C, 하드게이트, 캘리브레이션 배지 — 화면과 결과지 전체에서 같은 뜻으로 쓰이는 용어의 정의.' },
   { path: '/trust/calibration/', title: '보정과 교정', desc: '소급 채점과 예측-실적 대장, 연 1회 재검토 — 틀릴 수 있다는 전제로 운영하는 절차와 실패가 만든 지표들.' },
@@ -265,6 +268,8 @@ function build() {
 ${openIdx.map((i) => `- [${i.name}](${SITE.origin}/index/${i.slug}/) (${i.code} ${i.version || ''}) — ${i.oneLiner}`).join('\n')}
 - [본 평가 · 공간수익화 적합성 평가](${SITE.origin}/index/smfi/) (SMFI 2.1) — 공실 수익화 평가 진단의 3·4단계. 하드게이트 12 전수, 10영역 57지표, 14개 수익모델 순위와 경제성 검증.
 - [무료 예비 진단](${SITE.origin}/index/smfi/check/) — 본 평가와 같은 산식을 브라우저에서 실행하는 자가진단.
+- [유효임대료 환산 체험](${SITE.origin}/index/rent/check/) — 보증금·렌트프리·관리비를 반영한 유효임대료와 등가 조합을 브라우저에서 계산하는 무료 체험.
+- [영업 허가 관문 간이 확인](${SITE.origin}/index/business/check/) — 용도·정화조·주차·소방·학교 주변 제한을 공부 기준으로 훑고 관할 질문 문장까지 만드는 무료 체험.
 
 ## 방법론과 검증
 - [방법론 전문](${SITE.origin}/trust/methodology/) — 산식, 하드게이트 12, 57지표 가중치, 판정 밴드, 증거등급, 한계
@@ -273,6 +278,7 @@ ${openIdx.map((i) => `- [${i.name}](${SITE.origin}/index/${i.slug}/) (${i.code} 
 - [Model Card](${SITE.origin}/trust/model-cards/) — 지수별 목적·범위·데이터·한계·버전
 - [데이터와 출처](${SITE.origin}/trust/data/) — 사용하는 공공 데이터 8종과 취급 규칙
 - [용어집](${SITE.origin}/glossary/) — 이 체계가 쓰는 용어의 정의
+- [진행 상태 조회](${SITE.origin}/status/) — 접수번호와 접수 시 이메일로 신청이 어느 단계인지 확인
 
 ## 자료실
 ${ARTICLES.map((a) => `- [${a.title}](${SITE.origin}/insights/${a.slug}/) — ${a.summary}`).join('\n')}

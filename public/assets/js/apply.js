@@ -169,9 +169,10 @@
         try { if (store) store.removeItem(DRAFT); } catch (_) {}
         form.querySelectorAll('input, select, textarea, button').forEach(function (el) { el.disabled = true; });
         show('<p><b>접수했습니다.</b> 접수번호는 <b style="letter-spacing:.04em">' + (res.j.receipt || '-') + '</b> 입니다.</p>' +
-          '<p>담당자가 접수 당일 확인 연락을 드립니다. ' + (res.j.confirmed ? '방금 입력하신 이메일로 접수 확인 메일도 보내 드렸습니다. ' : '') +
+          '<p>담당자 회신은 영업일 1일 안에 드립니다. ' + (res.j.confirmed ? '방금 입력하신 이메일로 접수 확인 메일도 보내 드렸습니다. ' : '') +
           '접수번호는 문의하실 때 알려 주시면 빠르게 찾을 수 있습니다.</p>' +
-          '<p class="muted">접수번호만으로는 진행 내용을 열람할 수 없습니다.</p>', 'notice--ok');
+          '<p><a href="/status/">진행 상태 조회</a>에서 접수번호와 이메일을 함께 넣으시면 지금 어느 단계인지 보실 수 있습니다.</p>' +
+          '<p class="muted">접수번호만으로는 열람되지 않습니다 — 접수할 때 적으신 이메일이 함께 맞아야 합니다.</p>', 'notice--ok');
         return;
       }
       if (res.j && res.j.error === 'validation' && res.j.fields) {

@@ -11,7 +11,9 @@ import {
   KIND_LABEL, INDEX_LABEL, ROLE_LABEL, GOAL_LABEL, URGENCY_LABEL,
 } from '../lib/server.js';
 
-const KINDS = ['pro', 'smfi', 'onsite', 'consult'];
+const KINDS = ['pro', 'smfi', 'onsite', 'consult', 'b2b'];
+// 상담과 B2B 는 특정 호실이 아니라 상황을 먼저 듣는 자리라 주소를 요구하지 않는다
+const NO_ADDRESS = ['consult', 'b2b'];
 
 function shape(body) {
   const g = (k, n = 300) => clip(body[k], n);
@@ -46,8 +48,8 @@ function shape(body) {
   if (d.email && !isEmail(d.email)) fields.push('email');
   if (d.phone && digits(d.phone).length < 9) fields.push('phone');
   if (g('agree', 5) !== 'yes') fields.push('agree');
-  // 상담을 뺀 세 갈래는 대상 공간이 있어야 검토가 시작된다
-  if (kind !== 'consult' && !d.address) fields.push('address');
+  // 상담·B2B 를 뺀 갈래는 대상 공간이 있어야 검토가 시작된다
+  if (kind && !NO_ADDRESS.includes(kind) && !d.address) fields.push('address');
   if (kind === 'pro' && !d.index_slug) fields.push('index_slug');
   if (!d.role) fields.push('role');
 
@@ -77,7 +79,7 @@ export async function onRequestPost({ request, env }) {
       const ex = await DB.prepare(`SELECT id, receipt FROM bsi_apply WHERE client_key = ?1`).bind(ckey).first();
       if (ex) return json({ ok: true, id: ex.id, receipt: ex.receipt, duplicate: true });
     }
-    receipt = receiptNo(d.kind === 'consult' ? 'C' : 'A');
+    receipt = receiptNo(d.kind === 'b2b' ? 'P' : d.kind === 'consult' ? 'C' : 'A');
     const r = await DB.prepare(
       `INSERT INTO bsi_apply (created_at, receipt, kind, index_slug, tier, name, phone, email, reply_via, role, address,
         floor_area, vacancy_months, goal, urgency, message, score, grade, check_code, marketing, source, page, user_agent, client_key)
@@ -130,13 +132,13 @@ export async function onRequestPost({ request, env }) {
     });
 
     if (d.email) {
-      // 표준 프로세스 S0 — 접수 당일 회신, 3영업일 안에 사전검토
+      // 표준 프로세스 S0 — 접수 확인은 즉시, 담당자 회신은 영업일 1일, 3영업일 안에 사전검토
       confirmed = await sendMail(env, {
         to: d.email, replyTo: to,
         subject: `[BLANK SPACE INDEX] ${KIND_LABEL[d.kind]} 신청을 접수했습니다`,
         html: mailLayout('신청을 접수했습니다',
           `<p>${esc(d.name)}님, BLANK SPACE INDEX입니다.</p>
-           <p>${esc(KIND_LABEL[d.kind])} 신청을 접수했습니다. 담당자가 <b>접수 당일</b> 확인 연락을 드리고, 자료가 갖춰지면 <b>영업일 3일 안에</b> 1차 검토 방향을 회신드립니다. 추가로 필요한 자료가 있으면 그때 함께 안내드립니다.</p>
+           <p>${esc(KIND_LABEL[d.kind])} 신청을 접수했습니다. 담당자 회신은 <b>영업일 1일 안에</b> 드리고, 자료가 갖춰지면 <b>영업일 3일 안에</b> 1차 검토 방향을 회신드립니다. 추가로 필요한 자료가 있으면 그때 함께 안내드립니다.</p>
            <p style="background:#F7F8F6;padding:14px 16px;border-radius:8px;font-size:14px;margin:18px 0">
              접수번호 <b style="letter-spacing:.04em">${esc(receipt)}</b><br>
              ${d.address ? `대상 공간 ${esc(d.address)}` : ''}

@@ -247,7 +247,11 @@ module.exports = function renderIndexDetail(entry, slug) {
                 ? `<a class="btn btn--primary btn--lg" href="/apply/#smfi" data-kpi="본 평가 신청 · 본 평가 상담하기">본 평가 상담하기</a>
                    <a class="btn btn--ghost btn--lg" href="/check/">3분 무료 진단부터</a>`
                 : `<a class="btn btn--primary btn--lg" href="/apply/#pro" data-kpi="전문가 진단 신청 · Standard 시작하기">Standard 시작하기</a>
-                   <a class="btn btn--ghost btn--lg" href="/apply/#pro" data-kpi="전문가 진단 신청 · 전문가 진단(Pro) 문의">전문가 진단(Pro) 문의</a>`
+                   ${
+                     ix.trial
+                       ? `<a class="btn btn--ghost btn--lg" href="${ix.trial.href}" data-kpi="간이 체험 · ${ix.name}">${ix.trial.label} · 무료</a>`
+                       : `<a class="btn btn--ghost btn--lg" href="/apply/#pro" data-kpi="전문가 진단 신청 · 전문가 진단(Pro) 문의">전문가 진단(Pro) 문의</a>`
+                   }`
             }
           </div>
           <div class="dhero__meta">
