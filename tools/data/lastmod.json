@@ -152,8 +152,8 @@
   "d": "2026-11-26"
  },
  "/insights/": {
-  "h": "337ce14360771f02",
-  "d": "2026-12-11"
+  "h": "3d5c5c9df917570d",
+  "d": "2026-12-12"
  },
  "/insights/average-illusion/": {
   "h": "74126adc4665c672",
@@ -230,5 +230,9 @@
  "/legal/notice/": {
   "h": "4d5674bf1b1f4ee2",
   "d": "2026-11-26"
+ },
+ "/insights/fire-safety-multiuse/": {
+  "h": "e29e5504db06701e",
+  "d": "2026-12-12"
  }
 }
