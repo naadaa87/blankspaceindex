@@ -152,8 +152,8 @@
   "d": "2026-11-26"
  },
  "/insights/": {
-  "h": "63f8aee9666b8b50",
-  "d": "2026-12-13"
+  "h": "58492f75e4a5e7f0",
+  "d": "2026-12-14"
  },
  "/insights/average-illusion/": {
   "h": "74126adc4665c672",
@@ -250,5 +250,9 @@
  "/insights/direct-operation/": {
   "h": "90e1777227a61890",
   "d": "2026-12-13"
+ },
+ "/insights/breakeven-occupancy/": {
+  "h": "19071732eba2acfc",
+  "d": "2026-12-14"
  }
 }
