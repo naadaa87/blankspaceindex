@@ -152,8 +152,8 @@
   "d": "2026-11-26"
  },
  "/insights/": {
-  "h": "58492f75e4a5e7f0",
-  "d": "2026-12-14"
+  "h": "20e8a316c59749ec",
+  "d": "2026-12-15"
  },
  "/insights/average-illusion/": {
   "h": "74126adc4665c672",
@@ -254,5 +254,9 @@
  "/insights/breakeven-occupancy/": {
   "h": "19071732eba2acfc",
   "d": "2026-12-14"
+ },
+ "/insights/unmanned-operation/": {
+  "h": "b79ecb76646ebc5a",
+  "d": "2026-12-15"
  }
 }
