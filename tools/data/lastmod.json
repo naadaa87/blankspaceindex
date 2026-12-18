@@ -152,8 +152,8 @@
   "d": "2026-11-26"
  },
  "/insights/": {
-  "h": "fe48c35e49ff2f90",
-  "d": "2026-12-17"
+  "h": "05fc4fc55ebe2387",
+  "d": "2026-12-18"
  },
  "/insights/average-illusion/": {
   "h": "74126adc4665c672",
@@ -266,5 +266,9 @@
  "/insights/rooftop-use/": {
   "h": "b117152c0a25f710",
   "d": "2026-12-17"
+ },
+ "/insights/vacancy-stats-read/": {
+  "h": "dbb4476139e8733b",
+  "d": "2026-12-18"
  }
 }
