@@ -3,9 +3,30 @@
  * 디자인: Modern Proptech Intelligence (무드보드 기준)
  * 페이지 모듈은 { path, title, description, body, bodyClass, extraHead, extraBody } 반환
  */
+const fs = require('fs');
+const path = require('path');
+const crypto = require('crypto');
 const { SITE, NAV, CTA, NOTICES } = require('../data/site');
 const { INDEXES } = require('../data/registry');
 const SEO = require('./seo');
+
+/* 에셋 주소에 내용 해시를 붙인다.
+   style.css 와 main.js 는 이름이 그대로라 CDN·브라우저가 옛 파일을 몇 시간 들고 있다.
+   고친 내용이 바로 반영되도록 파일이 바뀔 때만 주소가 바뀌게 한다. */
+const ASSET_ROOT = path.join(__dirname, '..', '..', 'public');
+const assetHash = new Map();
+const stamp = (href) => {
+  const rel = href.replace(/^\//, '');
+  if (!assetHash.has(rel)) {
+    let h = '';
+    try { h = crypto.createHash('sha1').update(fs.readFileSync(path.join(ASSET_ROOT, rel))).digest('hex').slice(0, 8); }
+    catch (_) { h = ''; }
+    assetHash.set(rel, h);
+  }
+  const h = assetHash.get(rel);
+  return h ? `${href}?v=${h}` : href;
+};
+const stampAll = (html) => html.replace(/(["'])(\/assets\/(?:css|js)\/[A-Za-z0-9._-]+\.(?:css|js))\1/g, (m, q, href) => q + stamp(href) + q);
 
 const esc = (s = '') =>
   String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -155,7 +176,7 @@ const layout = (page) => {
   const canonical = SITE.origin + page.path;
   const ogTitle = page.ogTitle || title;
 
-  return `<!DOCTYPE html>
+  const html = `<!DOCTYPE html>
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
@@ -218,6 +239,7 @@ ${page.extraBody || ''}
 <script defer src="https://choisijun.com/k1.js" integrity="sha384-E7Xl7wiU1vNu5AUY41kJB1uV52L+UEvqwYRzRj4zdaBGAeyRfCll926ETRo39Jm6" crossorigin="anonymous"></script>
 </body>
 </html>`;
+  return stampAll(html);
 };
 
 module.exports = { layout, esc };
