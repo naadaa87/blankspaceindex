@@ -93,5 +93,5 @@ module.exports = (entry) => {
     </div>
   </section>`;
 
-  return { path: entry.path, title: entry.title, description: entry.desc, body, bodyClass: 'page-onsite' };
+  return { path: entry.path, title: entry.title, description: entry.desc, body, bodyClass: 'page-onsite', ogImage: '/assets/img/og/share-onsite.jpg' };
 };

@@ -140,6 +140,6 @@ module.exports = (entry) => {
     </div>
   </section>`;
 
-  return { path: entry.path, title: entry.title, description: entry.desc, body, bodyClass: 'page-b2b',
+  return { path: entry.path, title: entry.title, description: entry.desc, body, bodyClass: 'page-b2b', ogImage: '/assets/img/og/share-b2b.jpg',
     extraBody: '<script src="/assets/js/b2b.js" defer></script>' };
 };

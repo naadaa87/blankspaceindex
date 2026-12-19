@@ -286,6 +286,7 @@ module.exports = (entry) => {
   return {
     path: entry.path, title: entry.title, description: entry.desc, body,
     bodyClass: 'page-support',
+    ogImage: '/assets/img/og/share-support.jpg',
     docMeta: { id: 'BSI-DOC-SP', date: SITE.supportAsOf },
   };
 };

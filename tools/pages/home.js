@@ -483,6 +483,7 @@ module.exports = (entry) => {
     ogTitle: 'BLANK SPACE INDEX — 왜 그런지, 그래서 무엇을 해야 하는지',
     body,
     bodyClass: 'page-home',
+    ogImage: '/assets/img/og/share-home.jpg',
     // 사진도 검색 결과가 된다. 대표 사진과 사례 사진을 구조화 데이터로 함께 내보낸다.
     extraHead: `<script type="application/ld+json">${JSON.stringify({
       '@context': 'https://schema.org',

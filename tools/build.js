@@ -10,7 +10,7 @@
  */
 const fs = require('fs');
 const path = require('path');
-const { layout } = require('./partials/layout');
+const { layout, esc } = require('./partials/layout');
 const { SITE } = require('./data/site');
 const { INDEXES } = require('./data/registry');
 
@@ -227,8 +227,23 @@ function build() {
     JSON.stringify(Object.fromEntries(SITEMAP.map((e) => [e.path, String(e.title).replace(/\s*[|·—-]\s*BLANK SPACE INDEX.*$/, '').trim()])))
   );
 
-  const urls = SITEMAP.map((e) => `  <url><loc>${SITE.origin}${e.path}</loc><lastmod>${(lastmod[e.path] || {}).d || today}</lastmod></url>`).join('\n');
-  fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`);
+  // 사이트맵 — 화면에 실린 사진도 함께 알린다(이미지 검색 노출).
+  const { PHOTOS } = require('./data/photos');
+  const photoOf = (html) => {
+    const found = new Set();
+    for (const m of String(html).matchAll(/\/assets\/img\/photo\/([a-z0-9-]+)-\d+\.webp/g)) found.add(m[1]);
+    return [...found].filter((s) => PHOTOS[s]);
+  };
+  const imgTags = (p0) => {
+    const f = path.join(OUT, p0.replace(/^\//, ''), 'index.html');
+    if (!fs.existsSync(f)) return '';
+    return photoOf(fs.readFileSync(f, 'utf-8')).map((s) => {
+      const big = PHOTOS[s].sizes[PHOTOS[s].sizes.length - 1];
+      return `\n    <image:image><image:loc>${SITE.origin}/assets/img/photo/${s}-${big}.webp</image:loc><image:title>${esc(PHOTOS[s].alt)}</image:title></image:image>`;
+    }).join('');
+  };
+  const urls = SITEMAP.map((e) => `  <url><loc>${SITE.origin}${e.path}</loc><lastmod>${(lastmod[e.path] || {}).d || today}</lastmod>${imgTags(e.path)}</url>`).join('\n');
+  fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${urls}\n</urlset>\n`);
   
   // rss.xml — 자료실 피드
   const { ARTICLES } = require('./data/articles');
