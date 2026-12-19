@@ -201,6 +201,7 @@ ${SEO.ld(SEO.organization())}${SEO.ld(SEO.website())}
     <link rel="alternate" type="text/plain" title="llms.txt — AI 크롤러용 사이트 요약" href="/llms.txt">
     ${SITE.verify.google ? `<meta name="google-site-verification" content="${SITE.verify.google}">` : ''}
     ${SITE.verify.naver ? `<meta name="naver-site-verification" content="${SITE.verify.naver}">` : ''}
+    ${SITE.verify.bing ? `<meta name="msvalidate.01" content="${SITE.verify.bing}">` : ''}
     ${page.crumbs ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: page.crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.title, item: SITE.origin + c.path })) })}</script>` : ''}
     ${page.extraHead || ''}
 </head>

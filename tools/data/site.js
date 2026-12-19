@@ -22,6 +22,7 @@ const SITE = {
   verify: {
     google: 'BFFRm8qTCkfFCzNMSsWlwtTSMtULh06Sn-CLL7LxYBg',   // Google Search Console (2026-11-26 등록)
     naver: '98376f5c072aafe12306b54cbf875e82be1f957a',    // 네이버 서치어드바이저 (2026-11-26 등록)
+    bing: 'BB1935EA7E3DF89AE563A8741F8649C0',             // 빙 웹마스터 도구 (2026-12-20 등록)
   },
   biz: {
     company: '주식회사 블랭크',
