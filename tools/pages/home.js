@@ -6,6 +6,7 @@
 const { INDEXES, BADGES, PICTOGRAMS, JOURNEY } = require('../data/registry');
 const { TRACK, MARKET, ONSITE_ONLY } = require('../data/site');
 const { pipeline } = require('../partials/figures');
+const { photo, photoImg, imageLd } = require('../partials/photo');
 const { PRICING } = require('../data/pricing');
 const CREDIT = PRICING.credit.toProject;
 
@@ -91,19 +92,19 @@ const layerDiagram = `
 /* ---------- 사례 카드 ---------- */
 const CASES = [
   {
-    img: 'case-retail', no: '01', cat: 'RETAIL → PARTYROOM', icon: I.store,
+    img: 'unmanned-dessert-cafe', no: '01', cat: 'RETAIL → PARTYROOM', icon: I.store,
     title: '임대 문의가 끊긴 1층 근생, 모임 공간으로',
     desc: '오래 비어 있던 1층 구획의 원인을 진단해 용도를 바꾸고, 파티룸으로 기획·시공한 뒤 직접 운영 체계에 올렸습니다.',
     mNum: '약 120개 지점', mLbl: '쏘플파티룸 · 전국 직접 운영', brand: 'SSOFLE PARTYROOM',
   },
   {
-    img: 'case-asset', no: '02', cat: 'UPPER FLOOR → BOOKING', icon: I.floor,
+    img: 'remodeled-meeting-room', no: '02', cat: 'UPPER FLOOR → BOOKING', icon: I.floor,
     title: '쓰임이 애매했던 상층부, 예약 기반 공간으로',
     desc: '접근성이 약해 임대가 어려웠던 상층부를 수요가 확인된 모임·행사 용도로 재구성하고, 예약 기반 운영으로 전환했습니다.',
     mNum: '공실 → 예약제', mLbl: '임대 부담을 수익 구조로', brand: 'MINGLE',
   },
   {
-    img: 'case-office', no: '03', cat: 'DIAGNOSIS → EXECUTION', icon: I.insight,
+    img: 'rooftop-party-room', no: '03', cat: 'DIAGNOSIS → EXECUTION', icon: I.insight,
     title: '진단에서 멈추지 않고, 실행까지',
     desc: '원인을 짚는 데서 끝나지 않습니다. 개선·시공·오픈·운영까지 한 회사가 이어서 수행하는 것이 이 체계의 마지막 구간입니다.',
     mNum: '진단 → 실행', mLbl: '기획·시공·운영 일원화', brand: '공백 空白',
@@ -143,7 +144,7 @@ module.exports = (entry) => {
         </div>
         <div class="hero__visual">
           <div class="hero__map" aria-hidden="true"></div>
-          <figure class="hero__photo"><img src="/assets/img/photos/hero-tower.webp" alt="유리 커튼월의 오피스 타워와 저층 상업 시설이 있는 거리" width="464" height="729" fetchpriority="high"></figure>
+          <figure class="hero__photo">${photoImg('alley-building-record', { sizes: '(max-width: 980px) 60vw, 464px', eager: true })}</figure>
           <aside class="scorecard" role="img" aria-label="공간수익화 적합성 평가 결과 화면 예시. 종합 적합 점수와 영역별 점수, 판정이 표시됩니다.">
             <div class="scorecard__label"><span>공간수익화 적합 점수</span><span class="code-tag">SMFI 2.1</span></div>
             <div class="scorecard__value">
@@ -343,6 +344,12 @@ module.exports = (entry) => {
           .join('\n        ')}
       </div>
       <p class="metric-footnote reveal">${TRACK.perfFootnote}</p>
+      <div class="ph-strip reveal" style="margin-top:34px;">
+        ${photo('ground-floor-survey', { sizes: '(max-width: 760px) 50vw, 33vw', ratio: '4/3', className: 'ph--flat' })}
+        ${photo('plan-review-with-crew', { sizes: '(max-width: 760px) 50vw, 33vw', ratio: '4/3', className: 'ph--flat' })}
+        ${photo('owner-brand-meeting', { sizes: '33vw', ratio: '4/3', className: 'ph--flat' })}
+      </div>
+      <p class="metric-footnote reveal" style="margin-top:14px;">공실 답사부터 시공, 임대인과 브랜드를 잇는 자리까지 — 평가와 실행을 같은 팀이 맡습니다.</p>
     </div>
   </section>
 
@@ -361,7 +368,7 @@ module.exports = (entry) => {
         ${CASES.map(
           (c) => `<article class="case-card reveal">
           <div class="case-card__media">
-            <img src="/assets/img/photos/${c.img}.webp" alt="" loading="lazy" width="820" height="434">
+            ${photoImg(c.img, { sizes: '(max-width: 760px) 100vw, 380px' })}
             <span class="case-card__no num">${c.no}</span>
           </div>
           <div class="case-card__body">
@@ -396,7 +403,7 @@ module.exports = (entry) => {
           </ul>
           <p class="onsite-panel__foot">위 항목 외 <b>가시성·주차·주변 공실</b>까지 — 육안 관찰과 비파괴 측정 범위에서 확인하고, 은폐부·구조 안전은 전문 기관 검토를 안내해 드립니다.</p>
         </div>
-        <figure class="onsite-photo"><img src="/assets/img/photos/onsite.webp" alt="비어 있는 1층 상가 내부에서 태블릿을 들고 공간 상태를 확인하는 두 사람" loading="lazy" width="1200" height="941"></figure>
+        <figure class="onsite-photo">${photoImg('onsite-measurement', { sizes: '(max-width: 900px) 100vw, 560px' })}</figure>
       </div>
       <div class="btn-row reveal">
         <a class="btn btn--primary" href="/products/onsite/">현장 점검 알아보기</a>
@@ -476,5 +483,13 @@ module.exports = (entry) => {
     ogTitle: 'BLANK SPACE INDEX — 왜 그런지, 그래서 무엇을 해야 하는지',
     body,
     bodyClass: 'page-home',
+    // 사진도 검색 결과가 된다. 대표 사진과 사례 사진을 구조화 데이터로 함께 내보낸다.
+    extraHead: `<script type="application/ld+json">${JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'ImageGallery',
+      name: 'BLANK SPACE INDEX — 공실 진단과 실행 현장',
+      url: 'https://blankspaceindex.com/',
+      image: ['alley-building-record', 'ground-floor-survey', 'plan-review-with-crew', 'owner-brand-meeting', 'onsite-measurement', 'unmanned-dessert-cafe', 'remodeled-meeting-room', 'rooftop-party-room'].map((s) => imageLd(s)),
+    })}</script>`,
   };
 };

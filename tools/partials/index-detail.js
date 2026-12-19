@@ -6,6 +6,7 @@
  * 준비 중 4종: 히어로 → 답하게 될 질문 → 지금 단계 → 출시 알림 → 지금 이용 가능한 관련 지수
  */
 const { INDEXES, BADGES, PICTOGRAMS } = require('../data/registry');
+const { photo } = require('./photo');
 const { CONTENT, SOURCES } = require('../data/index-content');
 const { SITE, NOTICES } = require('../data/site');
 const { PRICING, label } = require('../data/pricing');
@@ -225,6 +226,32 @@ const tierLadder = (ix) => {
 };
 
 /* ── 메인 렌더 ── */
+
+/* 지수별 현장 사진 — 그 진단이 실제로 무엇을 보는 일인지 한 장으로 보여 준다 */
+const INDEX_PHOTO = {
+  vacancy: { slug: 'upper-floor-daylight', t: '비어 있는 층을 직접 봅니다', d: '채광과 기둥, 층고와 동선처럼 도면에 적히지 않는 조건이 그 층에 들어올 수 있는 업종의 범위를 정합니다. 원격 진단이 확인 필요로 남긴 항목은 현장에서 확정합니다.' },
+  rent: { slug: 'pedestrian-flow', t: '숫자 앞에 통행을 봅니다', d: '같은 거리에서도 건널목의 위치와 사람이 걷는 쪽에 따라 1층의 값이 달라집니다. 사례를 유효임대료로 환산해 같은 기준 위에 놓고 비교합니다.' },
+  business: { slug: 'basement-ceiling-check', t: '막히는 곳은 대개 설비입니다', d: '정화조 용량, 환기 경로, 급배수와 전기 용량 — 업종이 안 되는 이유는 상권보다 이쪽에서 나옵니다. 공부 기준으로 훑고 관할에 물을 문장까지 만들어 드립니다.' },
+  smfi: { slug: 'ground-floor-survey', t: '임대인과 같이 서서 봅니다', d: '본 평가는 하드게이트 12개를 전수로 확인하고, 그 공간에서 돌아갈 수 있는 수익모델을 순위로 내놓습니다. 그 전에 현장에서 서로 본 것을 맞춥니다.' },
+};
+const indexPhoto = (slug) => {
+  const p = INDEX_PHOTO[slug];
+  if (!p) return '';
+  return `
+  <section class="section">
+    <div class="container">
+      <div class="ph-split reveal">
+        ${photo(p.slug, { sizes: '(max-width: 820px) 100vw, 52vw', ratio: '4/3' })}
+        <div>
+          <p class="eyebrow">현장에서</p>
+          <h2 class="h2" style="margin-top:6px;">${p.t}</h2>
+          <p class="p">${p.d}</p>
+        </div>
+      </div>
+    </div>
+  </section>`;
+};
+
 module.exports = function renderIndexDetail(entry, slug) {
   const ix = INDEXES.find((i) => i.slug === slug);
   const c = CONTENT[slug];
@@ -266,6 +293,8 @@ module.exports = function renderIndexDetail(entry, slug) {
       </div>
     </div>
   </section>
+
+  ${indexPhoto(slug)}
 
   <!-- 2. 이런 분께 -->
   <section class="section section--alt">

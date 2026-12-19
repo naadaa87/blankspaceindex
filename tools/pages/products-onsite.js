@@ -3,6 +3,7 @@
  * 오픈 시점은 사전 신청 접수로 시작한다.
  */
 const { NOTICES, ONSITE_ONLY } = require('../data/site');
+const { photo, photoImg } = require('../partials/photo');
 
 module.exports = (entry) => {
   const body = `
@@ -19,7 +20,7 @@ module.exports = (entry) => {
           </div>
           <div class="dhero__meta"><span>방문 후 영업일 5일 발행</span><span>사진 증빙 리포트</span><span>육안·비파괴 측정 범위</span></div>
         </div>
-        <figure class="hero__photo" style="width:100%;aspect-ratio:16/11;max-height:460px;"><img src="/assets/img/photos/onsite.webp" alt="비어 있는 상가 내부에서 상태를 확인하는 두 점검원" width="1200" height="941"></figure>
+        <figure class="hero__photo" style="width:100%;aspect-ratio:16/11;max-height:460px;">${photoImg('onsite-measurement', { sizes: '(max-width: 900px) 100vw, 520px', eager: true })}</figure>
       </div>
     </div>
   </section>

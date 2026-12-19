@@ -3,6 +3,7 @@
  * 세 고객군을 절로 나눠 받고, 제안서 요청·미팅 신청으로 마무리한다.
  */
 const { SITE } = require('../data/site');
+const { photo, photoImg } = require('../partials/photo');
 
 /* 접수는 서버(/api/apply)로 간다. 각 절의 버튼은 아래 신청 폼으로 보내고 구분을 미리 골라 둔다. */
 const SEG = { '프랜차이즈': 'fr', '중개·자산관리': 'broker', '지자체·공공': 'public', '일반': '' };
@@ -42,6 +43,11 @@ module.exports = (entry) => {
         <a class="sit-btn" href="#franchise"><b>프랜차이즈 · 다점포</b><span>출점 검토의 표준화</span></a>
         <a class="sit-btn" href="#broker"><b>중개 · 자산관리</b><span>설득의 근거 공급</span></a>
         <a class="sit-btn" href="#public"><b>지자체 · 공공</b><span>상권 단위 공실 진단</span></a>
+      </div>
+      <div class="ph-strip" style="margin-top:38px;">
+        ${photo('trade-area-map', { sizes: '(max-width: 760px) 50vw, 33vw', ratio: '3/2', className: 'ph--flat' })}
+        ${photo('building-model-review', { sizes: '(max-width: 760px) 50vw, 33vw', ratio: '3/2', className: 'ph--flat' })}
+        ${photo('agreement-signing', { sizes: '33vw', ratio: '3/2', className: 'ph--flat' })}
       </div>
     </div>
   </section>

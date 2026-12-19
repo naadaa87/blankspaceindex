@@ -9,6 +9,7 @@
  * 금지 — 수급 가능 여부를 단정하지 않는다. 대행을 약속하지 않는다.
  */
 const { SITE } = require('../data/site');
+const { photo } = require('../partials/photo');
 
 /* 제도 갈래.
    amount 는 공고에 적힌 숫자를 그대로 옮기되 기준시점을 함께 적는다.
@@ -249,6 +250,21 @@ module.exports = (entry) => {
   </section>
 
   <section class="section">
+    <div class="container">
+      <div class="ph-split ph-split--flip reveal">
+        ${photo('evening-select-shop', { sizes: '(max-width: 820px) 100vw, 46vw', ratio: '1/1' })}
+        <div>
+          <p class="eyebrow">제도는 거들 뿐</p>
+          <h2 class="h2" style="margin-top:6px;">지원금이 공실을 채워 주지는 않습니다</h2>
+          <p class="p">제도는 조건을 바꾸는 비용을 덜어 주는 장치입니다. 들어올 업종이 정해지고 임대 조건이 맞게 잡힌 뒤라야 실익이 납니다. 순서를 뒤집으면 서류만 늘고 공실은 그대로입니다.</p>
+          <p class="p">저희는 상담 자리에서 쓸 수 있는 제도를 비용 계산의 한 항목으로 넣습니다. 수급 자격의 판단은 해당 기관에 있고, 저희가 하는 일은 그 제도를 포함했을 때 어느 조건 조합이 덜 손해인지를 보여 드리는 것입니다.</p>
+          <p class="btn-row"><a class="btn btn--ghost" href="/index/vacancy/">공실 수익화 평가 진단 보기</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
     <div class="container container--narrow">
       <div class="notice reveal">
         <p><b>이 화면의 기준시점</b> — 위 내용은 각 기관이 공고한 자료를 ${SITE.supportAsOf} 기준으로 정리한 것입니다.

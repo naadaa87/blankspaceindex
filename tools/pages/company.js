@@ -3,6 +3,7 @@
  * 평가하는 회사가 실행도 한다는 구조를 숨기지 않고 먼저 말한다.
  */
 const { SITE } = require('../data/site');
+const { photo, photoImg } = require('../partials/photo');
 const { loop } = require('../partials/figures');
 
 module.exports = (entry) => {
@@ -25,6 +26,15 @@ module.exports = (entry) => {
           <p class="lead">진단에서 발견한 문제를 개선·시공·운영으로 직접 해결하고, 실행의 결과가 다시 지수의 보정 데이터가 됩니다. 340여 개 공간의 수행 이력이 판단 기준의 원천이며, 거래 데이터만으로는 만들 수 없는 지식이 여기서 나옵니다. 다만 이 실적은 수행 역량의 증거일 뿐, 산식의 예측 정확성을 보증하지는 않습니다 — 그 검증은 별도의 절차로, 공개적으로 진행합니다.</p>
         </div>
         <figure class="layer-figure">${loop()}</figure>
+      </div>
+      <div class="ph-split reveal" style="margin-top:44px;">
+        ${photo('plan-review-with-crew', { sizes: '(max-width: 820px) 100vw, 52vw', ratio: '4/3' })}
+        <div>
+          <p class="eyebrow">같은 팀이 이어서 합니다</p>
+          <h3 class="h2" style="margin-top:6px;">판단한 사람이 현장에 갑니다</h3>
+          <p class="p">진단서를 쓴 사람과 공사 범위를 정하는 사람이 다르면, 리포트의 '확인 필요'는 현장에서 사라집니다. 저희는 실측과 시공, 오픈과 운영을 같은 팀이 이어서 맡습니다. 그래서 판정이 틀리면 저희 손해로 돌아옵니다.</p>
+          <p class="p">이 구조는 이해상충을 만듭니다. 숨기지 않고 아래에 적어 두었습니다.</p>
+        </div>
       </div>
     </div>
   </section>

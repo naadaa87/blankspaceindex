@@ -5,10 +5,12 @@
  */
 const { TRACK } = require('../data/site');
 
+const { photo, photoImg, imageLd } = require('../partials/photo');
+
 const CASES = [
-  { img: 'case-retail', no: '01', title: '임대 문의가 끊긴 1층 근생, 모임 공간으로', desc: '원인을 진단해 용도를 바꾸고 파티룸으로 기획·시공한 뒤 직접 운영에 올렸습니다. 전국 약 120개 지점으로 이어진 방식의 출발점입니다.', brand: 'SSOFLE PARTYROOM' },
-  { img: 'case-asset', no: '02', title: '쓰임이 애매했던 상층부, 예약 기반 공간으로', desc: '접근성이 약한 상층부를 수요가 확인된 모임·행사 용도로 재구성하고 예약 기반 운영으로 전환했습니다.', brand: 'MINGLE' },
-  { img: 'case-office', no: '03', title: '진단에서 실행까지, 한 회사가', desc: '개선·시공·오픈·운영을 같은 회사가 이어서 수행합니다. 진단이 정직해야 실행 의뢰가 온다는 것이 이 구조의 전제입니다.', brand: '공백 空白' },
+  { img: 'unmanned-dessert-cafe', no: '01', title: '임대 문의가 끊긴 1층 근생, 모임 공간으로', desc: '원인을 진단해 용도를 바꾸고 파티룸으로 기획·시공한 뒤 직접 운영에 올렸습니다. 전국 약 120개 지점으로 이어진 방식의 출발점입니다.', brand: 'SSOFLE PARTYROOM' },
+  { img: 'remodeled-meeting-room', no: '02', title: '쓰임이 애매했던 상층부, 예약 기반 공간으로', desc: '접근성이 약한 상층부를 수요가 확인된 모임·행사 용도로 재구성하고 예약 기반 운영으로 전환했습니다.', brand: 'MINGLE' },
+  { img: 'rooftop-party-room', no: '03', title: '진단에서 실행까지, 한 회사가', desc: '개선·시공·오픈·운영을 같은 회사가 이어서 수행합니다. 진단이 정직해야 실행 의뢰가 온다는 것이 이 구조의 전제입니다.', brand: '공백 空白' },
 ];
 
 module.exports = (entry) => {
@@ -40,7 +42,7 @@ module.exports = (entry) => {
       </div>
       <p class="metric-footnote reveal">${TRACK.perfFootnote}</p>
       <div class="case-grid reveal" style="margin-top:44px;">
-        ${CASES.map((c) => `<article class="case-card"><div class="case-card__media"><img src="/assets/img/photos/${c.img}.webp" alt="" loading="lazy" width="820" height="434"><span class="case-card__no num">${c.no}</span></div><div class="case-card__body"><h3>${c.title}</h3><p class="case-card__desc">${c.desc}</p><div class="case-card__foot"><span class="muted" style="font-size:12.5px;">익명 원칙 · 상세는 상담에서</span><span class="case-card__brand">${c.brand}</span></div></div></article>`).join('')}
+        ${CASES.map((c) => `<article class="case-card"><div class="case-card__media">${photoImg(c.img, { sizes: '(max-width: 760px) 100vw, 380px' })}<span class="case-card__no num">${c.no}</span></div><div class="case-card__body"><h3>${c.title}</h3><p class="case-card__desc">${c.desc}</p><div class="case-card__foot"><span class="muted" style="font-size:12.5px;">익명 원칙 · 상세는 상담에서</span><span class="case-card__brand">${c.brand}</span></div></div></article>`).join('')}
       </div>
     </div>
   </section>
