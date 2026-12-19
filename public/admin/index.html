@@ -15,37 +15,119 @@
 <div id="login" class="wrap login">
   <div class="card">
     <p class="brand">BLANK SPACE INDEX</p>
-    <p style="margin:8px 0 6px;font-size:21px;font-weight:700">관리자</p>
+    <p class="login__t">관리자</p>
     <p class="muted">관리자 열쇠를 넣어 주세요. 12시간 동안 유지됩니다.</p>
-    <form id="login-form" style="margin-top:16px">
+    <form id="login-form" class="login__form">
       <input type="password" id="key" placeholder="관리자 열쇠" autocomplete="current-password" required>
-      <button class="btn--p" type="submit" style="width:100%;margin-top:10px">들어가기</button>
+      <button class="btn--p" type="submit">들어가기</button>
       <p class="msg" id="login-msg"></p>
     </form>
+    <details class="setup">
+      <summary>열쇠를 아직 만들지 않았다면</summary>
+      <ol>
+        <li>Cloudflare 대시보드 → <b>Workers &amp; Pages</b> → <b>blankspaceindex</b> → <b>Settings</b></li>
+        <li><b>Variables and secrets</b> → <b>Add</b></li>
+        <li>Type을 <b>Secret</b>으로, 이름은 <code>ADMIN_KEY</code>, 값은 길고 불규칙한 문자열</li>
+        <li>저장한 뒤 <b>Deployments</b>에서 최근 배포의 <b>…</b> → <b>Retry deployment</b></li>
+      </ol>
+      <p class="muted">저장하고 나면 값을 다시 볼 수 없습니다. 비밀번호 관리 도구에 함께 적어 두세요.</p>
+    </details>
   </div>
 </div>
 
 <!-- 본문 -->
 <div id="app" class="hide">
   <header class="top"><div class="wrap top__in">
-    <span class="brand">BSI</span><h1>신청 관리</h1>
+    <span class="brand">BSI</span>
+    <nav class="tabs" id="tabs">
+      <button type="button" class="tab is-on" data-view="kpi">KPI</button>
+      <button type="button" class="tab" data-view="apply">신청 관리</button>
+    </nav>
     <span class="top__sp"></span>
     <button id="reload">새로고침</button>
-    <a class="btn" href="/api/admin/export">CSV 내려받기</a>
     <button id="logout">나가기</button>
   </div></header>
 
-  <main class="wrap" style="padding-top:20px;padding-bottom:60px">
-    <div class="kpis" id="kpis"></div>
+  <!-- KPI -->
+  <main class="wrap view" id="view-kpi">
+    <div class="vhead">
+      <div>
+        <h1>홈페이지 KPI</h1>
+        <p class="muted" id="kpi-range">방문·조회·신청을 한 화면에서 봅니다.</p>
+      </div>
+      <div class="seg" id="kpi-days" role="group" aria-label="기간 선택">
+        <button type="button" data-days="1">오늘</button>
+        <button type="button" data-days="7">7일</button>
+        <button type="button" class="is-on" data-days="30">30일</button>
+        <button type="button" data-days="90">90일</button>
+      </div>
+    </div>
+
+    <div class="tiles" id="kpi-tiles"></div>
+
+    <section class="card">
+      <div class="card__h"><h2>일별 방문</h2><span class="muted" id="chart-note"></span></div>
+      <div id="chart"></div>
+      <details class="tableview"><summary>표로 보기</summary><div id="chart-table"></div></details>
+    </section>
+
+    <section class="card">
+      <div class="card__h"><h2>고객 여정</h2><span class="muted">방문한 사람이 어디까지 갔는지 — 사람 수 기준</span></div>
+      <div id="funnel"></div>
+    </section>
+
+    <div class="cols">
+      <section class="card">
+        <div class="card__h"><h2>많이 본 화면</h2></div>
+        <div id="pages"></div>
+      </section>
+      <section class="card">
+        <div class="card__h"><h2>어디서 들어왔나</h2></div>
+        <div id="refs"></div>
+      </section>
+    </div>
+
+    <div class="cols">
+      <section class="card">
+        <div class="card__h"><h2>기기</h2></div>
+        <div id="devs"></div>
+      </section>
+      <section class="card">
+        <div class="card__h"><h2>시간대</h2><span class="muted">한국시간 기준 페이지뷰</span></div>
+        <div id="hours"></div>
+      </section>
+    </div>
+
+    <section class="card">
+      <div class="card__h"><h2>신청 현황</h2><span class="muted">유형·우선순위는 선택한 기간, 진행 단계는 전체</span></div>
+      <div class="cols3" id="applies"></div>
+    </section>
+
+    <section class="card">
+      <div class="card__h"><h2>검색엔진 알림</h2><span class="muted">IndexNow · 빙·네이버·얀덱스에 함께 전달됩니다</span></div>
+      <p class="muted" style="margin:0 0 12px">글을 새로 올리거나 내용을 크게 고친 날 한 번 누르면 됩니다. 사이트맵에 올라 있는 공개 주소 목록만 보냅니다.</p>
+      <p><button type="button" id="indexnow">지금 알리기</button> <span class="muted" id="indexnow-out"></span></p>
+    </section>
+
+    <p class="foot muted">방문 계측은 쿠키를 쓰지 않습니다. IP·브라우저 종류·검색어·주소의 물음표 뒤는 저장하지 않고,
+      유입은 도메인까지만, 기기는 화면 폭으로만 구분합니다. 기록은 180일 뒤 지워집니다.</p>
+  </main>
+
+  <!-- 신청 관리 -->
+  <main class="wrap view hide" id="view-apply">
+    <div class="vhead">
+      <div><h1>신청 관리</h1><p class="muted" id="count"></p></div>
+      <a class="btn" href="/api/admin/export">CSV 내려받기</a>
+    </div>
 
     <div class="filters">
       <select id="f-stage"><option value="">진행 — 전체</option></select>
       <select id="f-grade"><option value="">우선순위 — 전체</option><option value="A">A · 48시간 내</option><option value="B">B · 3영업일</option><option value="C">C · 자료 수령 후</option></select>
-      <input id="f-q" placeholder="이름 · 주소 · 접수번호 검색" style="min-width:220px">
+      <input id="f-q" class="wide" placeholder="이름 · 주소 · 접수번호 검색">
       <button id="f-go">찾기</button>
     </div>
 
-    <div style="overflow-x:auto">
+    <div class="scroll-x">
       <table>
         <thead><tr>
           <th>접수</th><th>우선</th><th>유형</th><th>신청자</th>
@@ -54,13 +136,6 @@
         <tbody id="rows"></tbody>
       </table>
     </div>
-    <p class="muted" id="count" style="margin-top:12px"></p>
-
-    <div class="card" style="margin-top:28px">
-      <h2>퍼널 — 최근 30일</h2>
-      <p class="muted">방문 수와 체류 시간은 최시준 전체 KPI가 모읍니다. 여기 숫자는 그쪽이 알 수 없는 ‘진단 어느 단계에서 멈췄는가’입니다.</p>
-      <div id="events" style="margin-top:14px"></div>
-    </div>
   </main>
 </div>
 
@@ -68,27 +143,27 @@
 <dialog id="dlg"><div class="dlg">
   <div class="dlg__h">
     <span class="g" id="d-grade"></span>
-    <h2 id="d-title" style="margin:0"></h2>
+    <h2 id="d-title"></h2>
     <span class="top__sp"></span>
     <button type="button" id="d-close">닫기</button>
   </div>
   <div class="rows" id="d-rows"></div>
 
   <div class="acts">
-    <select id="d-stage" style="width:auto;min-width:130px"></select>
-    <select id="d-grade-sel" style="width:auto;min-width:110px">
+    <select id="d-stage"></select>
+    <select id="d-grade-sel">
       <option value="A">A · 48시간</option><option value="B">B · 3영업일</option><option value="C">C · 자료 후</option>
     </select>
-    <input id="d-case" placeholder="GB-2026-005" style="width:auto;min-width:150px">
+    <input id="d-case" placeholder="GB-2026-005">
     <button class="btn--p" id="d-save">저장</button>
     <a class="btn" id="d-mail" href="#">메일로 회신</a>
     <a class="btn" id="d-tel" href="#">전화</a>
   </div>
-  <div style="margin-top:14px">
+  <div class="note-wrap">
     <h3>담당자 메모</h3>
     <textarea id="d-note" rows="4" placeholder="통화 내용, 다음 할 일, 보낸 자료 등"></textarea>
   </div>
-  <p class="muted" id="d-msg" style="margin-top:10px"></p>
+  <p class="muted" id="d-msg"></p>
 </div></dialog>
 
 <script src="/admin/admin.js" defer></script>

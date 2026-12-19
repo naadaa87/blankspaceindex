@@ -152,7 +152,7 @@
   "d": "2026-11-26"
  },
  "/insights/": {
-  "h": "f0799406f979e85b",
+  "h": "c11bd1245aacb3b9",
   "d": "2026-12-19"
  },
  "/insights/average-illusion/": {
@@ -273,6 +273,18 @@
  },
  "/insights/closure-data/": {
   "h": "b09e2cecae1382df",
+  "d": "2026-12-19"
+ },
+ "/support/": {
+  "h": "c48cf2367c3a7dae",
+  "d": "2026-12-19"
+ },
+ "/search/": {
+  "h": "20b1d459ee6fd2e9",
+  "d": "2026-12-19"
+ },
+ "/insights/good-landlord-credit/": {
+  "h": "2e7191aa5fb78d13",
   "d": "2026-12-19"
  }
 }

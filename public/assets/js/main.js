@@ -3,6 +3,52 @@
 (function () {
   'use strict';
 
+  /* ---------- 계측 ----------
+     쿠키를 쓰지 않습니다. 방문 구분은 탭이 열려 있는 동안만 남는 임시 번호로 하고,
+     보내는 것은 화면 경로·유입 도메인·화면 폭까지입니다.
+     검색어, 주소의 물음표 뒤, 이름·연락처는 보내지 않습니다. */
+  var SID = (function () {
+    try {
+      var k = sessionStorage.getItem('bsi_sid');
+      if (!k) {
+        var a = new Uint8Array(8);
+        crypto.getRandomValues(a);
+        k = Array.from(a, function (b) { return b.toString(16).padStart(2, '0'); }).join('');
+        sessionStorage.setItem('bsi_sid', k);
+      }
+      return k;
+    } catch (_) { return null; }
+  })();
+
+  function send(payload) {
+    try {
+      var body = JSON.stringify(payload);
+      if (navigator.sendBeacon) navigator.sendBeacon('/api/track', new Blob([body], { type: 'application/json' }));
+      else fetch('/api/track', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: body, keepalive: true });
+    } catch (_) { /* 계측 실패는 화면에 영향을 주지 않는다 */ }
+  }
+  // 다른 화면 스크립트(진단·신청서)도 같은 통로를 씁니다
+  window.bsiTrack = function (name, extra) {
+    send(Object.assign({ e: name, s: SID, p: location.pathname }, extra || {}));
+  };
+
+  (function pageview() {
+    if (navigator.webdriver) return;
+    var first = 0;
+    try {
+      if (!localStorage.getItem('bsi_seen')) { first = 1; localStorage.setItem('bsi_seen', '1'); }
+    } catch (_) {}
+    send({
+      e: 'pv', s: SID, p: location.pathname,
+      r: document.referrer || '', w: window.innerWidth || 0, f: first,
+    });
+    // 어느 갈래의 글을 읽는지까지만 따로 센다
+    var path = location.pathname;
+    if (/^\/insights\/.+/.test(path)) window.bsiTrack('insight_view');
+    else if (/^\/trust\//.test(path)) window.bsiTrack('trust_view');
+    else if (/^\/support\//.test(path)) window.bsiTrack('support_view');
+  })();
+
   /* 모바일 메뉴 */
   var burger = document.querySelector('.nav-burger');
   var menu = document.getElementById('mobile-menu');

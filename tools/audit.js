@@ -60,9 +60,10 @@ for (const p of pages) {
       issues.push(['앵커', rel, m[1] + '#' + m[2]]);
   }
   for (const m of h.matchAll(/href="(\/[^"#]+?)\/?"/g)) {
-    const x = m[1];
+    // 쿼리나 조각이 붙은 내부 링크는 경로만 본다 (/apply/?kind=consult → /apply/)
+    const x = m[1].split('?')[0].split('#')[0];
     // /api 는 서버 함수, /admin 은 검색에서 빼는 관리자 화면 — 정적 링크 검사 대상이 아니다
-    if (x.startsWith('/assets') || x.startsWith('/api/') || x.startsWith('/admin') || x === '/favicon.ico') continue;
+    if (!x || x.startsWith('/assets') || x.startsWith('/api/') || x.startsWith('/admin') || x === '/favicon.ico') continue;
     const tf = ROOT + x + (/\.(xml|txt|png|svg|ico)$/.test(x) ? '' : '/index.html');
     if (!fs.existsSync(tf)) issues.push(['링크', rel, x]);
   }

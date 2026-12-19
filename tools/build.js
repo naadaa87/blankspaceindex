@@ -59,6 +59,7 @@ const SITEMAP = [
   { path: '/insights/use-change-basics/', title: "용도변경, 가능 여부보다 먼저 확인할 네 가지", desc: "용도변경에서 실제로 검토가 멈추는 곳은 용도지역이 아니라 주차 대수와 소방 기준입니다. 가능한지를 묻기 전에 무엇이 추가로 요구되는지를 먼저 물어보면, 비용이 드러나는 시점이 공사 직전에서 계약 전으로 옮겨집니다." },
   { path: '/insights/septic-capacity/', title: "음식점이 가장 자주 막히는 자리, 정화조 용량", desc: "음식점 계약이 정화조에서 막히는 것은 임대료처럼 협상해서 바꿀 수 있는 문제가 아닙니다. 건물의 오수 처리 용량은 이미 정해져 있고 입주한 호실들이 나눠 쓰고 있어서, 내 몫이 남아 있는지는 계약 전에 관할에 물어봐야 알 수 있습니다." },
   { path: '/insights/restoration-clause/', title: "원상복구 범위가 회수 기간을 바꾸는 이유", desc: "원상복구는 계약서 마지막에 한 줄로 지나가지만 임차인에게는 퇴거 시점에 실제로 나가는 비용입니다. 그 금액을 계약 기간으로 나누면 월 부담이 되고, 범위가 넓은 자리는 임대료를 내려도 임차인의 셈이 움직이지 않습니다." },
+  { path: '/insights/good-landlord-credit/', title: "임대료를 깎아 주면 세금에서 얼마가 돌아오나", desc: "인하액의 70%를 소득세·법인세에서 공제합니다. 공제기간은 2028년 12월 31일까지입니다. 다만 과세연도가 끝나고 6개월이 되는 날까지 임대료나 보증금을 다시 올리면 공제가 배제됩니다. 깎는 결정보다 되돌리지 않을 수 있는지가 먼저입니다." },
   { path: '/insights/rent-free-trap/', title: "렌트프리 3개월이 실제로 깎는 금액", desc: "렌트프리는 명목 임대료를 지키는 장치지 공짜가 아닙니다. 면제한 달을 계약 기간으로 나누면 인하와 같은 숫자가 나오고, 그 숫자는 계약 기간이 몇 개월인지에 따라 두 배 이상 벌어집니다." },
   { path: '/insights/deposit-structure/', title: "보증금을 낮추고 월세를 올리는 게 유리한 경우", desc: "보증금과 월세의 조합을 바꾸는 일은 누가 유리한지를 가리는 문제가 아닙니다. 임대인이 받는 금액은 같게 두고 임차인의 사정에 맞는 구조를 고르는 일이고, 같은 금액이 되는 조합을 미리 여러 개 쥐고 있으면 협상의 성격 자체가 바뀝니다." },
   { path: '/insights/management-fee/', title: "관리비에 무엇이 들어 있는지가 임대료보다 중요할 때", desc: "임대료는 협상하지만 관리비는 대개 그냥 받아들입니다. 그런데 관리비에 무엇이 들어 있는지 모르면 이 자리가 실제로 얼마인지를 계산할 수 없고, 계산하지 못하면 다른 자리와의 비교도 협상도 감으로 하게 됩니다." },
@@ -79,6 +80,8 @@ const SITEMAP = [
   { path: '/samples/rent/', title: '샘플 — 적정임대료 진단 결과지', desc: '적정임대료 진단 Standard 결과지 5면 전체 샘플. 시장 밴드, 유효임대료 환산, 등가 조합, 시나리오, 신뢰도와 한계까지 실제 지면 그대로.' },
   { path: '/status/', title: '진행 상태 조회', desc: '접수번호와 접수 시 적으신 이메일로 내 신청이 지금 어느 단계인지 확인합니다. 계정을 만들지 않아도 되고, 번호 하나만으로는 열람되지 않습니다.' },
   { path: '/verify/', title: '리포트 진위 확인', desc: '발행 번호 규격과 진위 확인 절차 — 제3자에게 전달받은 결과지가 발행된 그대로인지 확인하는 자리입니다.' },
+  { path: '/support/', title: '지원사업·지원금 안내', desc: '상가 공실과 창업·폐업에 쓸 수 있는 지원제도를 임대인·임차인·폐업 세 갈래로 정리했습니다. 임대료 인하 세액공제, 지자체 빈 점포 지원, 희망리턴패키지 점포 철거비 — 금액보다 요건에서 걸리는 지점과 확인 창구를 먼저 짚습니다.' },
+  { path: '/search/', title: '사이트 검색', desc: '글·지수·용어·지원제도를 한 입력창에서 찾습니다. 렌트프리, 유효임대료, 정화조, 공실률, 원상복구 같은 말을 그대로 넣으면 됩니다. 검색어는 서버로 보내지 않습니다.' },
   { path: '/glossary/', title: '용어집', desc: '유효임대료, 신뢰도 C, 하드게이트, 캘리브레이션 배지 — 화면과 결과지 전체에서 같은 뜻으로 쓰이는 용어의 정의.' },
   { path: '/trust/calibration/', title: '보정과 교정', desc: '소급 채점과 예측-실적 대장, 연 1회 재검토 — 틀릴 수 있다는 전제로 운영하는 절차와 실패가 만든 지표들.' },
   { path: '/trust/data/', title: '데이터와 출처', desc: '여덟 개 공공 데이터의 역할과 사용하는 지수, 기준시점 병기·시차 고지·역할 한정의 취급 규칙을 밝힙니다.' },
@@ -216,6 +219,14 @@ function build() {
 
   // sitemap.xml — 색인 정책: 진단 진행 화면(/check 내부 단계)은 단일 URL이므로 그대로 두고, 스텁 포함 공개 페이지를 나열
   fs.writeFileSync(LASTMOD_FILE, JSON.stringify(lastmod, null, 1) + '\n');
+  // 관리자 KPI 가 경로 대신 화면 이름을 보여 줄 수 있도록 대조표를 내보낸다.
+  // 글이 늘어도 따로 손댈 것이 없다. 검색엔진에는 /admin 과 함께 빠진다.
+  fs.mkdirSync(path.join(OUT, 'admin'), { recursive: true });
+  fs.writeFileSync(
+    path.join(OUT, 'admin', 'pages.json'),
+    JSON.stringify(Object.fromEntries(SITEMAP.map((e) => [e.path, String(e.title).replace(/\s*[|·—-]\s*BLANK SPACE INDEX.*$/, '').trim()])))
+  );
+
   const urls = SITEMAP.map((e) => `  <url><loc>${SITE.origin}${e.path}</loc><lastmod>${(lastmod[e.path] || {}).d || today}</lastmod></url>`).join('\n');
   fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`);
   
@@ -246,6 +257,10 @@ function build() {
     '# 근거와 한계를 함께 적은 문서가 그대로 인용되는 편이 낫다고 판단했습니다.',
     ...AI_BOTS.flatMap((b) => [`User-agent: ${b}`, 'Allow: /', '']),
     `Sitemap: ${SITE.origin}/sitemap.xml`,
+    '',
+    '# 생성형 검색을 위한 요약·전문 파일',
+    `# ${SITE.origin}/llms.txt`,
+    `# ${SITE.origin}/llms-full.txt`,
   ].join('\n');
   fs.writeFileSync(path.join(OUT, 'robots.txt'), robots + '\n');
 
@@ -285,6 +300,9 @@ ${openIdx.map((i) => `- [${i.name}](${SITE.origin}/index/${i.slug}/) (${i.code} 
 - [Model Card](${SITE.origin}/trust/model-cards/) — 지수별 목적·범위·데이터·한계·버전
 - [데이터와 출처](${SITE.origin}/trust/data/) — 사용하는 공공 데이터 8종과 취급 규칙
 - [용어집](${SITE.origin}/glossary/) — 이 체계가 쓰는 용어의 정의
+- [지원사업·지원금 안내](${SITE.origin}/support/) — 상가 공실과 창업·폐업에 쓸 수 있는 제도를 임대인·임차인·폐업 세 갈래로 정리. 금액보다 요건에서 걸리는 지점과 확인 창구 중심. 기준시점 ${SITE.supportAsOf}
+- [사이트 검색](${SITE.origin}/search/) — 글·지수·용어·지원제도를 한 입력창에서 찾는 화면
+- [전문(全文) 파일](${SITE.origin}/llms-full.txt) — 이 사이트 공개 페이지의 본문을 한곳에 모은 파일
 - [진행 상태 조회](${SITE.origin}/status/) — 접수번호와 접수 시 이메일로 신청이 어느 단계인지 확인
 
 ## 자료실
@@ -295,6 +313,81 @@ ${ARTICLES.map((a) => `- [${a.title}](${SITE.origin}/insights/${a.slug}/) — ${
 평가와 실행(시공·운영)을 같은 회사가 수행합니다. 이해상충을 숨기지 않고 [통제 장치](${SITE.origin}/company/)를 공개합니다 — 판정 불변, 산출과 해석의 분리, 판정 분포 공시, 근거 열람권.
 `;
   fs.writeFileSync(path.join(OUT, 'llms.txt'), llms);
+
+  // llms-full.txt — 사이트 전문(全文)을 한 파일에 담는다.
+  // llms.txt 가 목차라면 이쪽은 본문이다. 생성형 검색이 요약 대신 원문을 인용하게 하려는 목적이다.
+  const stripTags = (html) =>
+    String(html)
+      .replace(/<script[\s\S]*?<\/script>/gi, '')
+      .replace(/<style[\s\S]*?<\/style>/gi, '')
+      .replace(/<svg[\s\S]*?<\/svg>/gi, '')
+      .replace(/<\/(p|li|h1|h2|h3|h4|tr|section|div|dd|dt|blockquote)>/gi, '\n')
+      .replace(/<br\s*\/?>/gi, '\n')
+      .replace(/<[^>]+>/g, '')
+      .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<')
+      .replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'")
+      .replace(/[ \t]+/g, ' ')
+      .replace(/\n{3,}/g, '\n\n')
+      .split('\n').map((l) => l.trim()).join('\n')
+      .trim();
+
+  const fullParts = [
+    `# BLANK SPACE INDEX — 전문`,
+    ``,
+    `> 이 파일은 ${SITE.origin} 의 공개 페이지 본문을 한곳에 모은 것입니다. 기준일 ${today}. 목차와 인용 주의사항은 ${SITE.origin}/llms.txt 를 보십시오.`,
+    `> 인용할 때: 저희 진단은 감정평가가 아니며, 공개 지수는 모두 전문가 설계 단계입니다. 수치는 범위와 판정으로 제시되며 수익·인허가를 보장하지 않습니다.`,
+    ``,
+  ];
+  for (const e of SITEMAP) {
+    const file = path.join(OUT, e.path.replace(/^\//, ''), 'index.html');
+    if (!fs.existsSync(file)) continue;
+    const raw = fs.readFileSync(file, 'utf-8');
+    const main = (raw.match(/<main id="main">([\s\S]*?)<\/main>/) || [])[1];
+    if (!main) continue;
+    const text = stripTags(main);
+    if (text.length < 120) continue;
+    fullParts.push(`\n---\n\n## ${e.title}`, `URL: ${SITE.origin}${e.path}`, e.desc ? `요약: ${e.desc}` : '', '', text);
+  }
+  fs.writeFileSync(path.join(OUT, 'llms-full.txt'), fullParts.join('\n') + '\n');
+
+  // search-index.json — 사이트 검색이 쓰는 색인. 가중치(w)로 중요한 화면을 위로 올린다.
+  const WEIGHT = (p0) =>
+    p0 === '/' ? 40 :
+    p0.startsWith('/index/') ? 30 :
+    p0 === '/products/' || p0 === '/apply/' || p0 === '/check/' ? 28 :
+    p0 === '/support/' || p0 === '/glossary/' || p0 === '/faq/' ? 22 :
+    p0.startsWith('/insights/') ? 18 :
+    p0.startsWith('/trust/') ? 14 : 8;
+  const SECTION = (p0) =>
+    p0 === '/' ? '홈' :
+    p0.startsWith('/insights/') && p0 !== '/insights/' ? '자료실' :
+    p0.startsWith('/index/') ? '지수' :
+    p0.startsWith('/trust/') ? '신뢰와 검증' :
+    p0.startsWith('/products/') ? '상품·가격' :
+    p0 === '/support/' ? '지원제도' :
+    p0.startsWith('/legal/') ? '약관·정책' : '안내';
+  const byArticle = Object.fromEntries(ARTICLES.map((a) => ['/insights/' + a.slug + '/', a]));
+  const searchIndex = SITEMAP
+    .filter((e) => e.path !== '/search/' && !e.path.startsWith('/legal/'))
+    .map((e) => {
+      const a = byArticle[e.path];
+      const item = { u: e.path, t: String(e.title).replace(/\s*[|·—-]\s*BLANK SPACE INDEX.*$/, '').trim(), s: (a ? a.summary : e.desc) || '', sec: a ? a.section : SECTION(e.path), w: WEIGHT(e.path) };
+      const kw = a ? a.keywords : null;
+      if (kw && kw.length) item.k = kw;
+      return item;
+    });
+  // 용어집의 낱말도 검색에 걸리게 한다 — 용어 하나하나가 긴꼬리 검색어다.
+  try {
+    const gl = fs.readFileSync(path.join(OUT, 'glossary', 'index.html'), 'utf-8');
+    const terms = [...gl.matchAll(/<dt[^>]*>([\s\S]*?)<\/dt>/g)].map((m) => stripTags(m[1])).filter(Boolean);
+    const gi = searchIndex.find((x) => x.u === '/glossary/');
+    if (gi && terms.length) gi.k = terms;
+  } catch (_) { /* 용어집 구조가 바뀌면 조용히 건너뛴다 */ }
+  fs.writeFileSync(path.join(OUT, 'search-index.json'), JSON.stringify(searchIndex));
+
+  // IndexNow — 새 글·수정 사실을 빙·네이버 등에 바로 알리는 열쇠 파일.
+  // 키는 저장소에 고정해 둔다(이 파일이 그대로 응답돼야 제출이 인정된다).
+  fs.writeFileSync(path.join(OUT, SITE.indexNowKey + '.txt'), SITE.indexNowKey + '\n');
 
   console.log(`빌드 완료 — 페이지 ${built}면 생성, 스텁 ${stubbed}면, 404·sitemap·robots 포함`);
 }

@@ -119,6 +119,8 @@ const footer = () => {
             <li><a href="/verify/">리포트 진위 확인</a></li>
             <li><a href="/status/">진행 상태 조회</a></li>
             <li><a href="/glossary/">용어집</a></li>
+            <li><a href="/support/">지원사업·지원금 안내</a></li>
+            <li><a href="/search/">사이트 검색</a></li>
           </ul>
         </div>
       </div>

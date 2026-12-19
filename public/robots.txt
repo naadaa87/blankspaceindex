@@ -46,3 +46,7 @@ User-agent: Yeti
 Allow: /
 
 Sitemap: https://blankspaceindex.com/sitemap.xml
+
+# 생성형 검색을 위한 요약·전문 파일
+# https://blankspaceindex.com/llms.txt
+# https://blankspaceindex.com/llms-full.txt

@@ -113,6 +113,24 @@ const SCHEMA = [
    )`,
   `CREATE INDEX IF NOT EXISTS idx_bsi_event_day ON bsi_event (day, name)`,
 
+  // 방문 — 쿠키를 쓰지 않습니다. 방문 구분은 브라우저가 그때 만든 임시 번호(sid)로만 하고,
+  // IP·브라우저 문자열·검색어·주소창 뒤의 물음표 뒤는 저장하지 않습니다.
+  // 유입은 도메인까지만 남깁니다(naver.com · google.com 처럼).
+  `CREATE TABLE IF NOT EXISTS bsi_pv (
+     id INTEGER PRIMARY KEY AUTOINCREMENT,
+     ts INTEGER NOT NULL,
+     day TEXT NOT NULL,
+     hour INTEGER,
+     sid TEXT,
+     path TEXT NOT NULL,
+     ref TEXT,
+     dev TEXT,
+     first INTEGER DEFAULT 0
+   )`,
+  `CREATE INDEX IF NOT EXISTS idx_bsi_pv_day ON bsi_pv (day)`,
+  `CREATE INDEX IF NOT EXISTS idx_bsi_pv_path ON bsi_pv (day, path)`,
+  `CREATE INDEX IF NOT EXISTS idx_bsi_pv_sid ON bsi_pv (day, sid)`,
+
   // 발행한 결과지 — 진위 확인(/verify)이 조회하는 대장
   `CREATE TABLE IF NOT EXISTS bsi_report (
      no TEXT PRIMARY KEY,

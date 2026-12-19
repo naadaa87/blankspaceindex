@@ -75,7 +75,9 @@ body {
   line-height: 1.65;
   color: var(--ink);
   background: var(--surface);
-  font-feature-settings: 'ss05';
+  /* 숫자는 기본 글자꼴 그대로. 'ss05'를 켜면 Pretendard가 모든 숫자를 원문자(①②③)로 바꿉니다. */
+  font-feature-settings: normal;
+  font-variant-numeric: tabular-nums;
   -webkit-font-smoothing: antialiased;
   word-break: keep-all;
   overflow-wrap: break-word;
@@ -1699,3 +1701,74 @@ textarea.wiz__input { resize: vertical; min-height: 110px; line-height: 1.7; }
 .status-steps li.is-done { border-top-color: var(--teal-line); color: var(--slate-deep); }
 .status-steps li.is-now { border-top-color: var(--teal); color: var(--teal-deep); font-weight: 700; }
 @media (max-width: 600px) { .status-steps { grid-template-columns: repeat(2, 1fr); } }
+
+/* ---------- 41. 지원사업 안내 ---------- */
+.sup-order { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; counter-reset: s; }
+.sup-order li { display: grid; grid-template-columns: 58px 1fr; gap: 14px; align-items: start; padding: 17px 20px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.sup-order li + li { margin-top: 6px; }
+.sup-order .num { font-family: var(--font-label); font-size: 13px; font-weight: 700; color: var(--teal); letter-spacing: .06em; padding-top: 2px; }
+.sup-order b { display: block; font-size: 16px; }
+.sup-order p { margin-top: 4px; font-size: 14px; line-height: 1.7; color: var(--slate-deep); }
+
+.sup-grid { display: grid; gap: 16px; }
+.sup { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 26px 28px; box-shadow: var(--shadow-sm); }
+.sup__h { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+.sup__h h3 { font-size: 19px; letter-spacing: -.01em; }
+.sup__d { font-size: 15.5px; line-height: 1.8; }
+.sup__amt, .sup__where { margin-top: 14px; font-size: 14.5px; line-height: 1.75; color: var(--slate-deep); }
+.sup__amt .lbl, .sup__where .lbl, .sup__watch .lbl {
+  display: block; font-family: var(--font-label); font-size: 10.5px; font-weight: 600;
+  letter-spacing: .1em; text-transform: uppercase; color: var(--teal); margin-bottom: 4px;
+}
+.sup__amt { background: var(--off-white); border-radius: var(--radius); padding: 13px 16px; }
+.sup__watch { margin-top: 16px; }
+.sup__watch ul { margin: 0; padding-left: 18px; }
+.sup__watch li { font-size: 14.5px; line-height: 1.75; color: var(--slate-deep); margin-top: 5px; }
+.sup__tie { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line-soft); font-size: 14px; line-height: 1.75; color: var(--slate-deep); }
+.sup__tie .link-arrow { margin-top: 6px; }
+@media (max-width: 700px) {
+  .sup { padding: 22px 19px; }
+  .sup-order li { grid-template-columns: 1fr; gap: 4px; padding: 16px 18px; }
+}
+
+/* ---------- 42. 사이트 검색 ---------- */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.srch { display: flex; gap: 10px; align-items: stretch; }
+.srch__in {
+  flex: 1 1 auto; min-width: 0; padding: 15px 18px; font: inherit; font-size: 17px;
+  color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  -webkit-appearance: none; appearance: none;
+}
+.srch__in:focus { outline: none; border-color: var(--teal); box-shadow: 0 0 0 3px rgba(15,107,99,.14); }
+.srch__in::placeholder { color: var(--slate); }
+.srch .btn { flex: 0 0 auto; }
+.srch__hint { margin-top: 10px; font-size: 13.5px; color: var(--slate); }
+.srch__chips { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+.srch__chips-l { font-family: var(--font-label); font-size: 11px; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; color: var(--slate); margin-right: 3px; }
+.chip {
+  font: inherit; font-size: 13.5px; color: var(--slate-deep); cursor: pointer;
+  padding: 6px 13px; background: var(--off-white); border: 1px solid var(--line); border-radius: 999px;
+}
+.chip:hover { border-color: var(--teal); color: var(--teal-deep); background: var(--surface); }
+.srch__out { margin-top: 26px; }
+.srch__st { font-size: 14px; color: var(--slate); margin-bottom: 12px; }
+.srch__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.srch__item + .srch__item { margin-top: 6px; }
+.srch__item a { display: block; padding: 16px 19px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); text-decoration: none; color: inherit; }
+.srch__item a:hover { border-color: var(--teal); box-shadow: var(--shadow-sm); }
+.srch__sec { display: block; font-family: var(--font-label); font-size: 10.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--teal); margin-bottom: 5px; }
+.srch__t { display: block; font-size: 17px; font-weight: 600; letter-spacing: -.01em; line-height: 1.45; }
+.srch__s { display: block; margin-top: 5px; font-size: 14.5px; line-height: 1.7; color: var(--slate-deep); }
+.srch__out mark { background: rgba(15,107,99,.13); color: var(--teal-deep); padding: 0 2px; border-radius: 2px; }
+@media (max-width: 560px) {
+  .srch { flex-wrap: wrap; }
+  .srch__in { flex: 1 1 100%; font-size: 16px; }
+  .srch .btn { width: 100%; }
+}
+
+/* ---------- 43. 근거 자료 상자 ---------- */
+.srcbox { margin-top: 20px; padding: 22px 24px; background: var(--off-white); border: 1px solid var(--line); border-radius: var(--radius); }
+.srcbox__h { font-family: var(--font-label); font-size: 10.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--teal); margin: 0 0 10px; }
+.srcbox ul { margin: 0; padding-left: 17px; }
+.srcbox li { font-size: 13.5px; line-height: 1.75; color: var(--slate-deep); }
+.srcbox li + li { margin-top: 8px; }

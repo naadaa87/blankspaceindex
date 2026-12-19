@@ -5,6 +5,10 @@
 
 const SITE = {
   version: '1.1',
+  supportAsOf: '2026-12',
+  // IndexNow 열쇠 — 새 글·수정 사실을 빙·네이버 등에 즉시 알릴 때 쓴다.
+  // 이 값이 /<키>.txt 로 그대로 응답돼야 제출이 인정되므로 바꾸지 않는다.
+  indexNowKey: 'b32a0c713f8157cb11ebaa1f56c30a1a',
   name: 'BLANK SPACE INDEX',
   shortName: 'BSI',
   tagline: '공간의 가치를, 데이터로 진단합니다.',
@@ -104,13 +108,14 @@ const NAV = [
   {
     label: '실적·자료',
     href: '/works/',
-    match: ['/works/', '/insights/', '/faq/', '/glossary/'],
+    match: ['/works/', '/insights/', '/faq/', '/glossary/', '/support/'],
     children: [
       {
         label: '',
         links: [
           { label: '실적·레퍼런스', href: '/works/' },
           { label: '자료실', href: '/insights/' },
+          { label: '지원사업·지원금 안내', href: '/support/' },
           { label: '자주 묻는 질문', href: '/faq/' },
           { label: '용어집', href: '/glossary/' },
         ],
