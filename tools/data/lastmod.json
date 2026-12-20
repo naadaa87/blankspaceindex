@@ -152,8 +152,8 @@
   "d": "2026-11-26"
  },
  "/insights/": {
-  "h": "c11bd1245aacb3b9",
-  "d": "2026-12-19"
+  "h": "1f58395493329b85",
+  "d": "2026-12-20"
  },
  "/insights/average-illusion/": {
   "h": "74126adc4665c672",
@@ -286,5 +286,9 @@
  "/insights/good-landlord-credit/": {
   "h": "2e7191aa5fb78d13",
   "d": "2026-12-19"
+ },
+ "/insights/interest-rate-rent/": {
+  "h": "4e6342b6bd386147",
+  "d": "2026-12-20"
  }
 }
