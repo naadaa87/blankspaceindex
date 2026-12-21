@@ -152,8 +152,8 @@
   "d": "2026-11-26"
  },
  "/insights/": {
-  "h": "1f58395493329b85",
-  "d": "2026-12-20"
+  "h": "a743443de3ce5e6d",
+  "d": "2026-12-21"
  },
  "/insights/average-illusion/": {
   "h": "74126adc4665c672",
@@ -290,5 +290,9 @@
  "/insights/interest-rate-rent/": {
   "h": "4e6342b6bd386147",
   "d": "2026-12-20"
+ },
+ "/insights/electric-capacity/": {
+  "h": "a61cfa6065641aaa",
+  "d": "2026-12-21"
  }
 }
