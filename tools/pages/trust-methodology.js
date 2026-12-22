@@ -122,7 +122,7 @@ module.exports = (entry) => {
           <span><b>E<sub>j</sub></b> 임대 조건·면적·층 기준의 경제성 점수</span>
           <span><b>P<sub>j</sub></b> 조건게이트 미해소에 따른 감점항</span>
         </div>
-        <p class="formula-note">각 항은 100점 만점으로 환산합니다. 이 산식은 설명이 아니라 실제로 실행되는 코드이며, <a href="/index/smfi/check/">예비 진단</a>이 같은 엔진으로 계산합니다.</p>
+        <p class="formula-note">B·M·E는 100점 만점이고 P는 감점입니다. 아래 판정 구간은 본 평가의 해석 기준입니다. <a href="/index/smfi/check/">예비 진단</a>은 6관문·20문항을 사용하며, 확인되지 않은 용도나 권리가 있으면 점수 표시를 보류합니다. 모델별 면적 계수 검토 중에는 두 단위 가정을 함께 보여주며 실행을 추천하지 않습니다. <a href="/trust/revisions/#preview-r2">예비 진단의 판정 기준 보기</a></p>
       </div>
       <div class="section-head reveal" style="margin-top:64px;"><p class="eyebrow">판정</p><h2 class="h1">판정 밴드와 다음 행동</h2></div>
       <div class="sp-wrap reveal">
@@ -171,7 +171,7 @@ module.exports = (entry) => {
       </div>
       <div class="notice reveal" style="margin-top:26px;"><p><strong>감정평가와의 구분</strong> — 감정평가 기준의 용어와 논리 구조를 “참조”하는 것과 감정평가를 “수행”하는 것은 다릅니다. 모든 문서와 화면에서 이 구분을 유지합니다. ${NOTICES.appraisal}</p></div>
       <div class="btn-row reveal">
-        <a class="btn btn--primary" href="/index/smfi/check/">같은 산식으로 내 공간 계산해 보기</a>
+        <a class="btn btn--primary" href="/index/smfi/check/">내 공간의 예비 수지 비교하기</a>
         <a class="btn btn--ghost" href="/trust/calibration/">보정과 교정 절차 보기</a>
         <a class="btn btn--ghost" href="/trust/model-cards/">지수별 Model Card</a>
       </div>

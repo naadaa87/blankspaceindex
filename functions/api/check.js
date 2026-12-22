@@ -3,7 +3,7 @@
  *
  * 무저장 원칙은 "서버에 두지 않는다"가 아니라 "동의 없이 두지 않는다"입니다.
  * 저장은 이용자가 결과 코드 발급이나 이메일 받기를 직접 눌렀을 때만 일어나고,
- * 보관 기간은 90일입니다. 주소는 시·구 단위까지만 남기고 상세 주소는 저장하지 않습니다.
+ * 보관 기간은 90일입니다. 공간 별칭이나 주소는 저장하지 않습니다.
  *
  *  POST /api/check            결과 저장 → 결과 코드 발급 (+ 요청 시 이메일 발송)
  *  GET  /api/check?code=...   결과 코드로 다시 열기
@@ -15,15 +15,47 @@ import {
 
 const KEEP_DAYS = 90;
 
-/* 저장 전에 상세 주소를 지운다 — 시·도 + 시·군·구 까지만 남긴다 */
-function coarseAddress(s) {
-  const t = String(s || '').trim();
-  if (!t) return '';
-  const m = t.match(/^(\S*(?:특별시|광역시|특별자치시|특별자치도|도))?\s*(\S*(?:시|군|구))?/);
-  const out = [m && m[1], m && m[2]].filter(Boolean).join(' ').trim();
-  return (out || t.split(/\s+/).slice(0, 2).join(' ')).slice(0, 40);
+/* 저장과 복원 양쪽에서 문항 코드만 통과시킨다. 구버전의 상세 주소, 별칭,
+ * DOM, 자유 텍스트는 보관하거나 열람자에게 반환하지 않는다. */
+const groups = {
+  vacant: {period:'lt3 m3 m6 y1', inquiry:'none few some', visit:'none no_deal visited', cut:'no once multi'},
+  leased: {renew:'in6 in12 later', feel:'low mid high', free:'no yes', issue:'no some often'},
+  startup: {biz:'food retail service tbd', stage:'look target sign', history:'same diff new', permit:'done part no'},
+  trade: {dir:'buy sell', stage:'look target nego', occupy:'vacant full', plan:'keep convert tbd'}
+};
+function cleanResult(raw) {
+  let r = raw;
+  if (typeof raw === 'string' && raw.length <= 8000) {
+    try { r = JSON.parse(raw); } catch { return null; }
+  }
+  if (!r || typeof r.situation !== 'string' || !Object.hasOwn(groups, r.situation) || !r.answers) return null;
+  const answers = {}, counts = {};
+  const keys = {floor:'b 1 up whole', size:'s m l xl', ...groups[r.situation]};
+  for (const [key, allowed] of Object.entries(keys)) {
+    const v = r.answers[key];
+    if (v !== 'unknown' && !allowed.split(' ').includes(v)) return null;
+    answers[key] = v;
+  }
+  if (r.situation === 'vacant' && r.counts) {
+    let limit = 9999999;
+    for (const key of ['exposure','inquiry','visit','negotiation','contract']) {
+      const n = r.counts[key];
+      if (n == null) continue;
+      if (!Number.isInteger(n) || n < 0 || n > limit) return null;
+      counts[key] = n;
+      limit = n;
+    }
+    const min = Math.max(answers.inquiry === 'some' ? 3 : answers.inquiry === 'few' ? 1 : 0,
+      ['visited','no_deal'].includes(answers.visit) ? 1 : 0);
+    const max = answers.inquiry === 'none' ? 0 : answers.inquiry === 'few' ? 2 : Infinity;
+    if (min > max || counts.exposure < min || counts.inquiry < min || counts.inquiry > max ||
+        (['visited','no_deal'].includes(answers.visit) && counts.visit === 0) ||
+        (answers.visit === 'no_deal' && counts.contract > 0) ||
+        ['visit','negotiation','contract'].some(key=>counts[key] > (answers.visit === 'none' ? 0 : max))) return null;
+  }
+  const asOf = typeof r.asOf === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(r.asOf) ? r.asOf : '';
+  return {situation:r.situation, answers, counts, asOf};
 }
-
 export async function onRequestPost({ request, env }) {
   if (!sameSite(request)) return fail('forbidden', 403);
   if (!hasDb(env)) return fail('not_configured', 503);
@@ -31,25 +63,13 @@ export async function onRequestPost({ request, env }) {
   let body;
   try { body = await readBody(request); } catch { return fail('bad_request', 400); }
 
-  const raw = body.result;
-  const result = typeof raw === 'string' ? raw : JSON.stringify(raw || {});
-  if (!result || result.length > 8000) return fail('validation', 422, { fields: ['result'] });
-
+  if (!body || body.agree !== 'yes') return fail('validation', 422, {fields:['agree']});
+  const result = cleanResult(body.result);
+  if (!result) return fail('validation', 422, {fields:['result']});
+  const payload = JSON.stringify(result);
   const email = clip(body.email, 120);
   const wantsMail = !!email;
   if (wantsMail && !isEmail(email)) return fail('validation', 422, { fields: ['email'] });
-  if (wantsMail && clip(body.agree, 5) !== 'yes') return fail('validation', 422, { fields: ['agree'] });
-
-  // 저장하는 몸통에서 상세 주소를 지운다
-  let payload = result;
-  try {
-    const o = JSON.parse(result);
-    if (o && typeof o === 'object') {
-      if (o.address) o.address = coarseAddress(o.address);
-      if (o.addr) o.addr = coarseAddress(o.addr);
-      payload = JSON.stringify(o);
-    }
-  } catch (_) { /* 문자열 그대로 보관 */ }
 
   const code = checkCode();
   const now = nowIso();
@@ -97,8 +117,10 @@ export async function onRequestGet({ request, env }) {
     const row = await DB.prepare(`SELECT code, created_at, payload, expires_at FROM bsi_check WHERE code = ?1`).bind(code).first();
     if (!row) return fail('not_found', 404);
     if (row.expires_at && row.expires_at < nowIso()) return fail('expired', 410);
+    const result = cleanResult(row.payload);
+    if (!result) return fail('invalid_result', 422);
     await DB.prepare(`UPDATE bsi_check SET opens = opens + 1 WHERE code = ?1`).bind(code).run();
-    return json({ ok: true, code: row.code, created_at: row.created_at, result: JSON.parse(row.payload) });
+    return json({ ok: true, code: row.code, created_at: row.created_at, result });
   } catch (e) {
     console.error('check get', e);
     return fail('server_error', 500);

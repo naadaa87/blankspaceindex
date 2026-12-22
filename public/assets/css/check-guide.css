@@ -1,0 +1,10 @@
+.mobile-guidance { display:none }
+@media screen and (max-width: 960px) {
+  .page-check .check-side .check-rules {display:none}
+  .page-check .check-side h1 br {display:block}
+  .mobile-guidance {display:block; margin:12px 0; color:#234553; font-size:14px}
+  .mobile-guidance summary {font-weight:650;color:var(--teal);cursor:pointer;padding:6px 0}
+  .mobile-guidance li {margin-bottom:7px}
+  .mobile-guidance b {display:block}
+  .mobile-guidance a {color:var(--teal);text-decoration:underline}
+}

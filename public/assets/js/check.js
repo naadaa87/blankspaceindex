@@ -1,8 +1,6 @@
-/* BLANK SPACE INDEX — 3분 무료 진단 (P0)
-   원칙(제작지시서 7.1):
-   · 응답은 서버로 전송·저장되지 않는다 — 계산은 전부 이 브라우저 안에서 끝난다
-   · 전 문항 "모름" 허용 · 결과에는 점수·금액·기간을 표시하지 않는다
-   · 결과 = 방향 한 문장 + 위험 신호 최대 2 + 확인되지 않은 항목 + Standard 추천 1~2 */
+/* BLANK SPACE INDEX — 무료 방향 진단
+   답변은 보관 동의 후 직접 결과를 요청할 때만 전송한다. 화면 별칭은 제외한다.
+   유료 지수 점수와 별도로 사용자 응답 및 단계별 기록에 한해 안내한다. */
 (function () {
   'use strict';
   var app = document.getElementById('check-app');
@@ -31,12 +29,11 @@
     {
       id: 'size', q: '전용 면적은 어느 정도인가요?',
       opts: [
-        { v: 's', label: '33㎡(10평) 미만' },
-        { v: 'm', label: '33~66㎡' },
-        { v: 'l', label: '66~165㎡' },
+        { v: 's', label: '33㎡ 미만' },
+        { v: 'm', label: '33㎡ 이상 66㎡ 미만' },
+        { v: 'l', label: '66㎡ 이상 165㎡ 미만' },
         { v: 'xl', label: '165㎡ 이상' },
       ],
-      unknown: true,
     },
   ];
 
@@ -46,36 +43,34 @@
         id: 'period', q: '공실이 얼마나 이어졌나요?',
         opts: [
           { v: 'lt3', label: '3개월 미만' },
-          { v: 'm3', label: '3~6개월' },
-          { v: 'm6', label: '6~12개월' },
+          { v: 'm3', label: '3개월 이상 6개월 미만' },
+          { v: 'm6', label: '6개월 이상 12개월 미만' },
           { v: 'y1', label: '12개월 이상' },
         ],
       },
       {
-        id: 'inquiry', q: '최근 한 달, 임대 문의가 있었나요?',
+        id: 'inquiry', q: '최근 30일에 처음 본 팀 중 몇 팀이 문의했나요?',
         opts: [
           { v: 'none', label: '없었습니다' },
-          { v: 'few', label: '1~2건' },
-          { v: 'some', label: '3건 이상' },
+          { v: 'few', label: '1~2팀' },
+          { v: 'some', label: '3팀 이상' },
         ],
-        unknown: true,
       },
       {
-        id: 'visit', q: '보러 온 사람은 있었나요?',
+        id: 'visit', q: '그중 현장을 방문한 팀이 있었나요?',
         opts: [
           { v: 'none', label: '없었습니다' },
           { v: 'no_deal', label: '있었지만 계약은 안 됐습니다' },
+          { v: 'visited', label: '있었습니다 · 계약 성사 또는 결과 미확인' },
         ],
-        unknown: true,
       },
       {
-        id: 'cut', q: '임대 조건을 조정한 적이 있나요?',
+        id: 'cut', q: '임대료를 내린 적이 있나요?',
         opts: [
           { v: 'no', label: '없습니다' },
           { v: 'once', label: '한 번 내렸습니다' },
           { v: 'multi', label: '두 번 이상 내렸습니다' },
         ],
-        unknown: true,
       },
     ],
     leased: [
@@ -83,10 +78,9 @@
         id: 'renew', q: '재계약 시점이 언제쯤인가요?',
         opts: [
           { v: 'in6', label: '6개월 안' },
-          { v: 'in12', label: '1년 안' },
+          { v: 'in12', label: '6개월 초과 1년 이내' },
           { v: 'later', label: '그 이후' },
         ],
-        unknown: true,
       },
       {
         id: 'feel', q: '지금 임대료, 시장 대비 어떤 느낌인가요?',
@@ -95,7 +89,6 @@
           { v: 'mid', label: '비슷한 것 같습니다' },
           { v: 'high', label: '높은 것 같습니다' },
         ],
-        unknown: true,
       },
       {
         id: 'free', q: '렌트프리 등 조건을 제공하고 있나요?',
@@ -103,7 +96,6 @@
           { v: 'no', label: '아니요' },
           { v: 'yes', label: '네, 제공 중입니다' },
         ],
-        unknown: true,
       },
       {
         id: 'issue', q: '임차인의 연체나 이슈가 있나요?',
@@ -112,7 +104,6 @@
           { v: 'some', label: '가끔 있습니다' },
           { v: 'often', label: '잦습니다' },
         ],
-        unknown: true,
       },
     ],
     startup: [
@@ -140,7 +131,6 @@
           { v: 'diff', label: '다른 업종이 있었습니다' },
           { v: 'new', label: '신축이거나 오래 비어 있었습니다' },
         ],
-        unknown: true,
       },
       {
         id: 'permit', q: '용도·인허가 관련 확인은 하셨나요?',
@@ -149,7 +139,6 @@
           { v: 'part', label: '일부만 확인했습니다' },
           { v: 'no', label: '아직 안 했습니다' },
         ],
-        unknown: true,
       },
     ],
     trade: [
@@ -174,10 +163,9 @@
           { v: 'vacant', label: '공실이 있습니다' },
           { v: 'full', label: '전부 임대 중입니다' },
         ],
-        unknown: true,
       },
       {
-        id: 'plan', q: '취득·보유 후 계획은요?',
+        id: 'plan', q: '직접 운영·용도 전환도 검토하시나요?',
         opts: [
           { v: 'keep', label: '임대를 유지할 생각입니다' },
           { v: 'convert', label: '직접 운영·용도 전환을 봅니다' },
@@ -195,121 +183,70 @@
     trade: { href: '/insights/average-illusion/', t: '평균 공실률의 착시' },
   };
 
-  /* 결과 규칙 — 신호는 우선순위 순, 최대 2개만 표시 */
+  /* 방향 안내는 입력 사실·확인 가설·다음 행동으로 구분한다. 유료 채점과 분리한다. */
   var RULES = {
     vacant: {
-      direction: function (a) {
-        if (a.cut === 'multi')
-          return '입력하신 값이 맞다면, 조건을 더 내리기 전에 원인의 자리를 먼저 갈라야 하는 상황입니다. 가격이 원인이 아니라면 인하는 손실만 확정합니다.';
-        if (a.inquiry === 'none' && (a.period === 'm6' || a.period === 'y1'))
-          return '입력하신 값이 맞다면, 조건 이전에 매물이 시장에 닿고 있는지부터 확인해야 하는 상황입니다.';
-        if (a.visit === 'no_deal')
-          return '입력하신 값이 맞다면, 관심은 닿고 있는데 마지막 단계에서 끊기고 있습니다. 그 끊긴 지점을 좁히는 것이 먼저입니다.';
-        return '입력하신 값이 맞다면, 감으로 조건을 만지기 전에 원인을 여덟 갈래로 나눠 볼 시점입니다.';
-      },
+      finding: vacancyFinding,
       signals: [
-        { when: function (a) { return a.period === 'y1' && a.inquiry === 'none'; }, t: '노출 축 적신호', d: '12개월 이상 공실인데 문의가 없다면, 조건 문제이기 전에 매물이 알려지는 방식의 문제일 수 있습니다.' },
-        { when: function (a) { return a.cut === 'multi'; }, t: '가격 축만 반복 조정', d: '두 번 이상 인하에도 반응이 없다면, 원인이 가격 축 밖에 있을 가능성을 확인해야 합니다.' },
-        { when: function (a) { return a.visit === 'no_deal'; }, t: '방문 후 이탈', d: '보러 온 뒤 계약이 안 되는 흐름은 물리·설비·조건 어딘가의 신호입니다. 어느 단계에서 끊기는지가 단서입니다.' },
-        { when: function (a) { return a.period === 'm6' || a.period === 'y1'; }, t: '공실 장기화 구간', d: '6개월을 넘긴 공실은 기다림보다 구조적 점검이 필요한 구간에 들어와 있습니다.' },
-        { when: function (a) { return a.floor === 'b'; }, t: '지하층 조건', d: '지하는 노출·환기·용도 제약이 겹치기 쉬워, 층 특성을 반영한 원인 확인이 필요합니다.' },
+        { when: function (a) { return a.cut === 'multi'; }, t: '반복된 임대료 인하', d: '두 번 이상 인하했습니다. 인하 전후의 같은 기간에 문의와 방문이 각각 얼마나 달라졌는지 비교하세요.' },
+        { when: function (a) { return a.period === 'm6' || a.period === 'y1'; }, t: '6개월 이상 공실', d: '모집을 중단한 기간과 실제 매물을 내놓은 기간을 나눠 경과를 살펴보세요.' },
+        { when: function (a) { return a.floor === 'b'; }, t: '지하층', d: '거리에서 보이는 출입구와 간판, 환기 시설을 방문자의 동선에 맞춰 확인하세요.' }
       ],
-      unresolved: function (a) {
-        var u = ['설비 상태(배기·급배수·전기 용량) — 현장 확인 필요', '건축물대장과 현장의 일치 여부 — 정식 진단에서 자동 대조', '가시성·정면성 — 현장 확인 필요'];
-        if (a.inquiry === 'unknown') u.push('문의·방문 흐름 — 기록 확인 필요');
-        if (a.cut === 'unknown') u.push('조건 조정 이력 — 계약 기록 확인 필요');
-        return u;
-      },
-      reco: function (a) {
-        var r = [{ slug: 'vacancy', why: '원인 후보를 최대 두 개로 좁히고, 무엇부터 확인할지 순서를 드립니다.' }];
-        if (a.cut === 'once' || a.cut === 'multi') r.push({ slug: 'rent', why: '이미 조건을 만지셨다면, 유효임대료 기준으로 시장과의 간극부터 확인하세요.' });
-        else r.push({ slug: 'rent', why: '조건 조정을 검토 중이라면, 감이 아니라 시장 범위 위에서 판단하세요.' });
-        return r;
-      },
+      unresolved: function () { return ['채널별 게시 이력과 문의·방문·철회 사유', '건축물대장상 용도와 실제 배기·급배수·전기 조건', '비슷한 층·면적의 실질 임대 조건']; },
+      reco: function () { return [
+        { slug: 'vacancy', why: '가격, 시설, 접근성 등 여덟 가지 원인을 비교합니다.' },
+        { slug: 'rent', why: '임대료를 바꾸기 전에 보증금과 무상 기간까지 같은 기준으로 맞춰 봅니다.' }
+      ]; }
     },
     leased: {
-      direction: function (a) {
-        if (a.renew === 'in6' && (a.feel === 'unknown' || !a.feel))
-          return '입력하신 값이 맞다면, 재계약 협상까지 시간이 많지 않은데 부를 숫자의 근거가 아직 없습니다. 근거를 먼저 만드는 순서입니다.';
-        if (a.feel === 'low')
-          return '입력하신 값이 맞다면, 인상 여지를 확인할 근거를 갖출 시점입니다. 다만 감의 확인이 먼저입니다 — 낮다는 느낌과 시장의 실제는 다를 수 있습니다.';
-        if (a.feel === 'high')
-          return '입력하신 값이 맞다면, 다음 재계약에서 조건 방어가 과제가 됩니다. 지금 조건이 범위의 어디인지부터 확인하세요.';
-        return '입력하신 값이 맞다면, 지금은 문제가 없어 보여도 재계약 국면 전에 조건의 위치를 확인해 둘 시점입니다.';
+      finding: function (_, a) {
+        if (a.issue === 'often') return ['입금 내역부터 대조하세요', '연체 등 임차인 관련 문제가 잦다고 답했습니다.', '계약상 납입일과 실제 입금일을 대조하고 미수금과 해결된 건을 나누세요.'];
+        if (a.renew === 'in6') return ['재계약 전에 비교 조건을 맞추세요', '재계약까지 6개월 이내라고 답했습니다.', '계약서의 보증금, 임대료, 무상 기간을 정리하고 같은 층·면적의 계약과 비교하세요.'];
+        return ['실질 임대료를 비교하세요', '시장과의 차이는 계약 조건을 확인해야 판단할 수 있습니다.', '현재 계약과 주변 사례의 부가세·관리비 포함 여부를 통일하고 보증금과 무상 기간을 반영하세요.'];
       },
       signals: [
-        { when: function (a) { return a.renew === 'in6'; }, t: '재계약 6개월 전 구간', d: '협상은 근거 준비에서 갈립니다. 시점이 가까울수록 선택지가 줄어듭니다.' },
-        { when: function (a) { return a.issue === 'often'; }, t: '임차인 리스크 신호', d: '연체가 잦다면 조건 논의 이전에 계약 안정성의 점검이 필요합니다.' },
-        { when: function (a) { return a.free === 'yes'; }, t: '명목과 실질의 간극', d: '렌트프리를 제공 중이라면 명목 임대료와 실질 수취액이 다릅니다. 비교는 유효임대료 기준이어야 합니다.' },
-        { when: function (a) { return a.feel === 'unknown'; }, t: '근거 없는 협상 위험', d: '시장 대비 위치를 모른 채 협상에 들어가면, 기준을 상대가 정하게 됩니다.' },
+        { when: function (a) { return a.free === 'yes'; }, t: '무상 기간 적용', d: '임대료를 받지 않는 개월 수를 계약 기간에 나눠 월평균 수취액을 확인하세요.' },
+        { when: function (a) { return a.issue === 'some'; }, t: '간헐적인 임차인 이슈', d: '계약상 납입일과 입금 내역을 확인해 일회성인지 반복되는지 구분하세요.' },
+        { when: function (a) { return a.feel === 'high' || a.feel === 'low'; }, t: '체감 임대료 차이', d: '등록된 호가와 최근 성사된 계약을 구분해야 실제 차이를 판단할 수 있습니다.' }
       ],
-      unresolved: function (a) {
-        var u = ['시장 대비 실제 위치 — 유효임대료 환산 비교 필요', '유사 계약 사례와의 간극 — 정식 진단에서 확인', '건축물대장 대조 — 정식 진단에서 자동'];
-        if (a.issue !== 'no') u.push('임차인 안정성 — 별도 확인 필요');
-        return u;
-      },
-      reco: function () {
-        return [{ slug: 'rent', why: '보증금·렌트프리까지 환산한 실질 조건이 시장 범위의 어디인지, 판정과 함께 확인합니다.' }];
-      },
+      unresolved: function () { return ['현 계약서와 부속 합의서', '관리비 중 실비에 해당하는 항목', '유사 면적의 최근 계약 사례']; },
+      reco: function () { return [{ slug: 'rent', why: '보증금과 무상 기간을 반영한 임대 조건을 비교합니다.' }]; }
     },
     startup: {
-      direction: function (a) {
-        if (a.stage === 'sign' && a.permit !== 'done')
-          return '입력하신 값이 맞다면, 도장을 찍기 전에 확인해야 할 관문이 남아 있습니다. 계약 후에 아는 것과 전에 아는 것의 차이는 권리금 전액입니다.';
-        if (a.biz === 'tbd')
-          return '입력하신 값이 맞다면, 업종을 정하기 전에 이 공간에 무엇이 되는지부터 보는 순서가 유리합니다. 공간이 업종을 골라 줄 때도 있습니다.';
-        return '입력하신 값이 맞다면, 이 자리에서 그 업종이 법적으로 가능한지 — 관문 확인이 다음 순서입니다.';
+      finding: function (_, a) {
+        if (a.stage === 'sign' && a.permit !== 'done') return ['계약 전에 인허가를 확인하세요', '계약 직전이지만 용도와 인허가 확인이 남아 있습니다.', '해당 층의 건축물대장과 예정 영업 내용을 준비해 관할 부서에 가능 여부와 추가 요건을 문의하세요.'];
+        if (a.biz === 'tbd' || a.biz === 'unknown') return ['업종 후보를 먼저 좁히세요', '검토할 업종이 아직 정해지지 않았습니다.', '후보별로 필요한 전력·배기·동선을 적고 실제 공간에 갖춰진 조건과 대조하세요.'];
+        return ['계획한 영업 범위를 대조하세요', '이전 업종과 같아도 영업 방식에 따라 확인할 항목이 달라집니다.', '도면과 영업 계획을 준비하고 관할 부서의 안내와 현장 설비가 일치하는지 확인하세요.'];
       },
       signals: [
-        { when: function (a) { return a.stage === 'sign' && a.permit !== 'done'; }, t: '계약 직전, 관문 미확인', d: '용도·정화조·소방·학교 제한 같은 관문은 계약 뒤에는 되돌릴 수 없습니다.' },
-        { when: function (a) { return a.biz === 'food' && a.permit !== 'done'; }, t: '음식업 설비 관문', d: '음식점·카페는 정화조 용량과 배기 경로에서 막히는 경우가 가장 잦습니다.' },
-        { when: function (a) { return a.history === 'diff' || a.history === 'new'; }, t: '용도 이력의 공백', d: '같은 업종의 이력이 없는 자리는 인허가 관문을 처음부터 통과해야 합니다.' },
-        { when: function (a) { return a.floor === 'b' && a.biz === 'food'; }, t: '지하 + 음식업 조합', d: '지하층 음식업은 환기·피난 요건이 겹쳐 확인 항목이 늘어납니다.' },
+        { when: function (a) { return a.biz === 'food'; }, t: '음식점·카페 설비', d: '조리 방식에 필요한 배기 경로와 급배수, 전력 용량을 확인하세요.' },
+        { when: function (a) { return a.history === 'diff' || a.history === 'new'; }, t: '이전 영업 조건 확인 필요', d: '현재 대장상 용도와 실제 공간의 변경 이력을 확인하세요.' },
+        { when: function (a) { return a.floor === 'b'; }, t: '지하층', d: '도면에서 피난 동선과 환기 경로를 먼저 살펴보세요.' }
       ],
-      unresolved: function (a) {
-        var u = ['여덟 관문의 실제 판정 — 정식 확인 필요', '정화조·오수 용량 — 공부 대조 필요', '소방·피난 여건 — 현장 확인 필요'];
-        if (a.biz === 'tbd') u.push('이 공간에 맞는 수익 모델 — 적합성 평가 영역');
-        return u;
-      },
+      unresolved: function () { return ['건축물대장과 해당 층 도면', '예정 업종의 영업 범위와 관할 부서의 안내', '현장 소방·피난·설비 상태']; },
       reco: function (a) {
-        if (a.biz === 'tbd')
-          return [
-            { slug: 'smfi', why: '업종이 미정이라면, 열네 가지 모델 중 이 공간에 맞는 것부터 좁히세요.' },
-            { slug: 'business', why: '후보 업종이 잡히면 관문 확인으로 이어집니다.' },
-          ];
-        return [
-          { slug: 'business', why: '목표 업종의 여덟 관문을 3분 응답으로 확인하고, 관할에 물을 질문까지 받아 가세요.' },
-        ];
-      },
+        var list = [{ slug: 'business', why: '예정 업종에 맞는 여덟 가지 확인 항목을 살펴봅니다.' }];
+        if (a.biz === 'tbd' || a.biz === 'unknown') list.unshift({ slug: 'smfi', why: '14가지 수익 모델과 경제성을 검토합니다.' });
+        return list;
+      }
     },
     trade: {
-      direction: function (a) {
-        if (a.dir === 'buy' && a.plan === 'convert')
-          return '입력하신 값이 맞다면, 가격보다 먼저 볼 것은 전환 계획의 성립 여부입니다. 계획이 안 되는 건물의 가격은 의미가 없습니다.';
-        if (a.dir === 'buy')
-          return '입력하신 값이 맞다면, 제시가를 판단할 기준 — 임대 가정과 수익 구조의 점검이 다음 순서입니다.';
-        return '입력하신 값이 맞다면, 매도 조건을 잡기 전에 이 자산의 임대 조건이 시장 어디에 있는지부터 확인해 둘 시점입니다.';
+      finding: function (_, a) {
+        if (a.dir === 'buy' && a.plan === 'convert') return ['전환 비용과 운영 조건을 확인하세요', '직접 운영이나 용도 전환을 전제로 매입을 검토하고 있습니다.', '관할 부서에 용도 조건을 확인하고 공사비·영업 준비 기간을 임대 유지안과 비교하세요.'];
+        if (a.dir === 'sell') return ['임대 현황과 수취액을 정리하세요', '매도 협의에는 실제 수취액과 향후 지출 근거가 필요합니다.', '호실별 임대차 내역과 입금 기록을 대조하고 남은 무상 기간과 예정 수선비를 적으세요.'];
+        return ['임대수입의 근거를 확인하세요', '제시된 가격을 검토하려면 실제 임대 현황과 운영비를 알아야 합니다.', '호실별 월세와 실제 입금액을 비교하고 공실과 수선비를 따로 반영하세요.'];
       },
       signals: [
-        { when: function (a) { return a.dir === 'buy' && a.stage === 'nego' && a.plan === 'tbd'; }, t: '계획 없는 협상', d: '활용 계획이 서기 전의 협상은 상한선 없는 협상이 되기 쉽습니다.' },
-        { when: function (a) { return a.occupy === 'vacant'; }, t: '공실 포함 자산', d: '공실의 원인이 해소 가능한 것인지, 구조적인 것인지에 따라 같은 가격도 의미가 달라집니다.' },
-        { when: function (a) { return a.dir === 'buy' && a.plan === 'convert'; }, t: '전환 전제의 매입', d: '전환은 법규·물리·경제성의 세 관문을 모두 통과해야 성립합니다. 계약 전에 확인할 수 있습니다.' },
+        { when: function (a) { return a.dir === 'buy' && a.stage === 'nego' && a.plan === 'tbd'; }, t: '활용 계획 미정', d: '임대 유지와 전환 시나리오의 비용을 같은 기간으로 맞춰 비교하세요.' },
+        { when: function (a) { return a.occupy === 'vacant'; }, t: '공실 포함', d: '공실 호실의 예상 임대료는 현재 들어오는 수입과 구분해야 합니다.' }
       ],
-      unresolved: function () {
-        return ['임대료 가정의 시장 정합 — 정식 진단 필요', '시설 상태와 향후 지출 — 현장 확인 필요', '법규·용도 관문 — 공부 대조 필요'];
-      },
+      unresolved: function () { return ['호실별 임대차 내역과 실제 입금액', '시설 점검 이력과 향후 수선비', '대장상 용도와 실제 운영 상태']; },
       reco: function (a) {
-        if (a.plan === 'convert' || a.plan === 'tbd')
-          return [
-            { slug: 'smfi', why: '이 공간으로 무엇이 되는지 — 모델 적합도와 경제성까지 본 평가로 확인하세요.' },
-            { slug: 'rent', why: '수익률 계산의 출발점인 임대료 가정부터 점검하세요.' },
-          ];
-        return [
-          { slug: 'rent', why: '수익률의 뿌리인 임대료 가정을 유효임대료 기준으로 점검하세요.' },
-          { slug: 'business', why: '목표 임차 업종이 있다면 법규 관문을 미리 확인해 두세요.' },
-        ];
-      },
-    },
+        var rent = { slug: 'rent', why: '현재 임대료와 향후 수입 가정의 기준을 맞춥니다.' };
+        if (a.dir !== 'sell' && (a.plan === 'convert' || a.plan === 'tbd')) return [{ slug: 'smfi', why: '운영안별 수익성과 필요한 조건을 확인합니다.' }, rent];
+        return [rent, { slug: 'business', why: '목표 임차 업종이 있다면 관련 조건을 확인합니다.' }];
+      }
+    }
   };
 
   var INDEX_META = {
@@ -320,7 +257,8 @@
   };
 
   /* ───────── 상태 ───────── */
-  var state = { addr: '', situation: null, answers: {}, step: 0 };
+  var state = emptyState();
+  function emptyState() { return { addr: '', situation: null, answers: {}, counts: {}, asOf: '', step: 0 }; }
 
   /* 계측 — 이벤트 이름과 단계 번호까지만 보낸다. 응답 내용·주소는 싣지 않는다. */
   var SID = (function () {
@@ -343,6 +281,7 @@
     flow = [{ type: 'addr' }, { type: 'situation' }];
     COMMON_Q.forEach(function (q) { flow.push({ type: 'q', q: q }); });
     (BRANCH_Q[state.situation] || []).forEach(function (q) { flow.push({ type: 'q', q: q }); });
+    if (state.situation === 'vacant') flow.push({ type: 'counts' });
     flow.push({ type: 'calc' });
     flow.push({ type: 'result' });
   }
@@ -367,7 +306,7 @@
     if (showProgress) {
       var t = qTotal();
       var i = Math.min(qIndex() + 1, t);
-      pct = Math.round((qIndex() / t) * 100);
+      pct = Math.round(i * 100 / t);
       label = '문항 ' + i + ' / ' + t;
     }
     return (
@@ -378,7 +317,7 @@
       (state.addr ? '<span class="wiz__addr" title="' + esc(state.addr) + '">' + esc(state.addr) + '</span>' : '<span></span>') +
       '</div>' +
       (showProgress
-        ? '<div class="wiz__meta"><span class="lbl">' + label + '</span><span class="lbl" style="color:var(--slate);">전 문항 · 모름 선택 가능</span></div><div class="wiz__bar" aria-hidden="true"><span style="width:' + pct + '%"></span></div>'
+        ? '<div class="wiz__meta"><span class="lbl">' + label + '</span><span class="lbl" style="color:var(--slate);">숫자 키로 선택 가능</span></div><div class="wiz__bar" aria-hidden="true"><span style="width:' + pct + '%"></span></div>'
         : '')
     );
   }
@@ -386,13 +325,13 @@
   function screenAddr() {
     return el(
       '<div class="wiz__screen">' + header(false) +
-        '<h2 class="wiz__q">어느 공간이 궁금하신가요?</h2>' +
-        '<p class="wiz__hint">주소나 건물 이름을 적어 주세요. 결과 화면의 표시에만 쓰이며, 어디로도 전송·저장되지 않습니다.</p>' +
+        '<p class="vc-tag">01　/　공간 선택</p><h2 class="wiz__q">어디를 살펴볼까요?</h2>' +
+        '<p class="wiz__hint">비워 두고 바로 시작해도 됩니다. 별칭은 이 화면에만 표시합니다.</p>' +
         '<form class="wiz__addrform" data-addrform>' +
-          '<input class="wiz__input" type="text" name="addr" autocomplete="off" placeholder="예) 서울 ○○구 ○○로 12, 1층" value="' + esc(state.addr) + '" aria-label="주소 또는 건물 이름">' +
-          '<button class="btn btn--primary" type="submit">다음</button>' +
+          '<input class="wiz__input" type="text" name="addr" maxlength="60" autocomplete="off" placeholder="예시　건대 2층 상가 (선택)" value="' + esc(state.addr) + '" aria-label="공간 별칭 (선택)">' +
+          '<button class="btn btn--primary" type="submit">진단 시작</button>' +
         '</form>' +
-        '<p class="wiz__note">정식 진단에서는 이 단계에서 건축물대장이 자동으로 조회되어 확인만 하시면 됩니다.</p>' +
+        '<p class="wiz__note">주소 검색이나 건축물대장 조회는 하지 않습니다. 상세 주소나 연락처는 적지 마세요.</p>' +
       '</div>'
     );
   }
@@ -414,14 +353,15 @@
 
   function screenQuestion(q) {
     var opts = q.opts.slice();
-    if (q.unknown) opts.push({ v: 'unknown', label: '모르겠습니다', muted: true });
+    if (q.id === 'visit' && state.answers.inquiry === 'none') opts = opts.slice(0, 1);
+    opts.push({ v: 'unknown', label: '모르겠습니다', muted: true });
     return el(
       '<div class="wiz__screen">' + header(true) +
         '<h2 class="wiz__q">' + esc(q.q) + '</h2>' +
-        '<div class="opts" role="group">' +
+        '<div class="opts" role="group" aria-label="' + esc(q.q) + '">' +
           opts.map(function (o, i) {
             return (
-              '<button type="button" class="opt' + (o.muted ? ' opt--muted' : '') + '" data-q="' + q.id + '" data-v="' + o.v + '"><i class="opt__key num">' + (i + 1) + '</i><span><b>' + esc(o.label) + '</b></span></button>'
+              '<button type="button" aria-pressed="' + (state.answers[q.id] === o.v) + '" class="opt' + (o.muted ? ' opt--muted' : '') + '" data-q="' + q.id + '" data-v="' + o.v + '"><i class="opt__key num">' + (i + 1) + '</i><span><b>' + esc(o.label) + '</b></span></button>'
             );
           }).join('') +
         '</div>' +
@@ -441,75 +381,232 @@
     );
   }
 
+  // 30일 동안 동일한 모집단을 추적한 기록만 사용한다. 누락과 실제 0을 구별한다.
+  var STAGES = [
+    ['exposure', '노출'], ['inquiry', '문의'], ['visit', '방문'], ['negotiation', '협상'], ['contract', '계약']
+  ];
+  function today() {
+    var date = new Date();
+    return new Date(date.getTime() - date.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  }
+  function screenCounts() {
+    return el(
+      '<div class="wiz__screen">' + header(false) +
+      '<p class="vc-tag">선택 입력 · 공실</p><h2 class="wiz__q">최근 30일간 몇 팀이 다녀갔나요?</h2>' +
+      '<p class="wiz__hint">같은 기간에 이 매물을 처음 본 팀만 따라가며 각 단계에 도달한 팀 수를 적으세요. 한 팀은 단계마다 한 번만 셉니다.</p>' +
+      '<form data-vc-form novalidate>' +
+      '<p class="vc-tip">모르는 칸은 비워 두세요. 노출은 중복 조회를 뺀 팀 수가 있을 때만 적습니다. 실제로 없었다면 0을 입력하세요.</p>' +
+      STAGES.map(function (s, i) {
+        var num = state.counts[s[0]];
+        return '<label class="vc-field"><span><i>0' + (i + 1) + '</i>' + s[1] + '</span>' +
+          '<input aria-describedby="vc-error" aria-label="' + s[1] + ' 팀 수" type="text" inputmode="numeric" autocomplete="off" name="' + s[0] +
+          '" placeholder="미확인" value="' + (num == null ? '' : num) + '">팀</label>';
+      }).join('') +
+      '<p id="vc-error" role="alert"></p><div class="vc-actions">' +
+      '<button class="btn btn--primary" type="submit">결과 확인하기</button>' +
+      '<button class="btn btn--ghost" type="button" data-vc-skip>기록 없이 보기</button></div></form></div>'
+    );
+  }
+
+  function countError(c, a) {
+    var last;
+    for (var i = 0; i < STAGES.length; i++) {
+      var s = STAGES[i], v = c[s[0]];
+      if (v == null) continue;
+      if (!Number.isInteger(v) || v < 0 || v > 9999999) return [s[0], s[1] + ' 수는 0~9,999,999 사이의 정수로 적어 주세요.'];
+      if (last && c[last[0]] < v) return [s[0], s[1] + ' 팀이 ' + last[1] + ' 팀보다 많습니다. 같은 기간과 대상인지 확인해 주세요.'];
+      last = s;
+    }
+    if ((a.inquiry === 'none' && c.inquiry > 0) ||
+        (a.inquiry === 'few' && c.inquiry != null && (c.inquiry < 1 || c.inquiry > 2)) ||
+        (a.inquiry === 'some' && c.inquiry != null && c.inquiry < 3))
+      return ['inquiry', '문의를 선택한 구간과 팀 수가 다릅니다. 기록을 고치거나 이전 문항에서 답을 바꿔 주세요.'];
+    if ((a.visit === 'none' && c.visit > 0) || ((a.visit === 'no_deal' || a.visit === 'visited') && c.visit === 0))
+      return ['visit', '방문 여부와 팀 수가 다릅니다. 기록 또는 이전 답변을 확인해 주세요.'];
+    if (a.visit === 'no_deal' && c.contract > 0)
+      return ['contract', '앞에서 계약이 없다고 답했습니다. 계약 수나 이전 답변을 확인해 주세요.'];
+    // 일부 칸만 채워도, 다른 응답에서 확인된 범위를 위반할 수 없다.
+    var least = Math.max(a.inquiry === 'some' ? 3 : a.inquiry === 'few' ? 1 : 0, (a.visit === 'no_deal' || a.visit === 'visited') ? 1 : 0);
+    var most = a.inquiry === 'none' ? 0 : a.inquiry === 'few' ? 2 : Infinity;
+    if (c.exposure != null && c.exposure < least) return ['exposure', '노출 수가 앞에서 답한 문의 또는 방문 수보다 적습니다. 중복을 뺀 노출 수를 모르면 비워 두세요.'];
+    for (var j = 2; j < STAGES.length; j++) {
+      var k = STAGES[j][0];
+      if (c[k] > (a.visit === 'none' ? 0 : most)) return [k, '앞서 선택한 문의·방문 수보다 다음 단계의 팀이 많습니다. 이전 답변을 확인해 주세요.'];
+    }
+    return null;
+  }
+
+  function bindCounts(node) {
+    var form = node.querySelector('[data-vc-form]');
+    var error = form.querySelector('[role=alert]');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (app.lastElementChild !== node) return;
+      var counts = {};
+      STAGES.forEach(function (s) {
+        var input = form.elements[s[0]], entry = input.value.trim();
+        input.removeAttribute('aria-invalid');
+        if (entry !== '') counts[s[0]] = /^\d+$/.test(entry) ? Number(entry) : NaN;
+      });
+      var issue = countError(counts, state.answers);
+      if (issue) {
+        error.textContent = issue[1];
+        form.elements[issue[0]].setAttribute('aria-invalid', 'true');
+        form.elements[issue[0]].focus();
+        return;
+      }
+      state.counts = counts;
+      next();
+    });
+    form.querySelector('[data-vc-skip]').addEventListener('click', function () {
+      if (app.lastElementChild !== node) return;
+      state.counts = {};
+      next();
+    });
+  }
+
+  function stageRows(c) {
+    var max = 0;
+    STAGES.forEach(function (s) { max = Math.max(max, c[s[0]] || 0); });
+    return STAGES.map(function (s, i) {
+      var n = c[s[0]], prev = i > 0 && c[STAGES[i - 1][0]];
+      var ratio = n != null && prev > 0 ? (n / prev * 100) : null;
+      return {
+        name: s[1], value: n == null ? '미확인' : n.toLocaleString('ko-KR') + '팀',
+        width: n && max ? 100 * n / max : 0, missing: n == null,
+        rate: !i ? '기준' : ratio == null ? '계산 불가' :
+          ratio > 0 && ratio < 0.1 ? '0.1% 미만' : ratio > 99.9 && ratio < 100 ? '99.9% 초과' : ratio.toFixed(1) + '%'
+      };
+    });
+  }
+  function stageChart(rows) {
+    return '<div class="vc-chart"><div class="vc-row vc-legend"><span>단계</span><span>최근 30일</span><span>팀 수</span><span>전환율</span></div>' +
+      rows.map(function (r) {
+        return '<div class="vc-row"><strong>' + r.name + '</strong><span class="vc-track' + (r.missing ? ' is-empty' : '') + '" aria-hidden="true">' +
+          '<span style="width:' + r.width + '%"></span></span><span>' + r.value + '</span><span>' + r.rate + '</span></div>';
+      }).join('') +
+      '<p>최대 팀 수를 기준으로 막대를 그렸습니다. 전환율은 바로 앞 단계 대비 비율입니다. 앞 단계가 0이거나 두 값 중 하나라도 모르면 계산할 수 없습니다.</p></div>';
+  }
+  // 전체 평균이나 임의의 정상 범위는 적용하지 않는다. 관찰된 사실과 확인할 가설을 구분한다.
+  function vacancyFinding(c, a) {
+    if (a.inquiry === 'none' && (a.visit === 'no_deal' || a.visit === 'visited'))
+      return ['기록 기간을 맞춰 주세요', '문의가 없었지만 방문 기록이 있습니다. 예전 응답의 집계 기간이 다를 수 있습니다.', '최근 30일에 동일한 매물을 처음 본 팀을 기준으로 문의와 방문을 다시 확인하세요.'];
+    if (c.contract > 0) return ['계약 기록을 확인하세요', '계약한 팀이 있습니다. 입주 예정일과 아직 비어 있는 호실을 나눠 기록하세요.', '진행 중인 계약은 다음 공실 진단의 모집 대상에서 빼세요.'];
+    if (c.negotiation > 0 && (c.contract === 0 || a.visit === 'no_deal'))
+      return ['협상 후 계약이 없었습니다', '협상한 ' + c.negotiation.toLocaleString('ko-KR') + '팀이 계약까지 이어지지 않았습니다.', '협상 중인 팀과 철회한 팀을 구분하고, 보증금·원상복구·입주일 중 합의하지 못한 조건을 적으세요.'];
+    if (c.visit > 0 || a.visit === 'no_deal' || a.visit === 'visited' || c.negotiation > 0) {
+      if (c.negotiation > 0) return ['협상 이후를 확인하세요', '협상한 팀이 있으나 계약 결과를 확인하지 못했습니다.', '협의 중인 팀을 구분하고 계약 여부를 확인한 뒤 다시 비교하세요.'];
+      var visits = c.visit > 0 ? c.visit.toLocaleString('ko-KR') + '팀이 방문' : '방문한 팀이 있';
+      if (c.negotiation === 0) return ['방문 후 협상이 없었습니다', visits + (c.visit > 0 ? '했지만' : '지만') + ' 조건 협상으로 이어지지 않았습니다.', '방문 메모에서 전력·배기·특약 관련 질문과 실제 거절 사유를 구분한 뒤 현장에서 다시 확인하세요.'];
+      return ['방문 이후를 확인하세요', visits + (c.visit > 0 ? '했습니다.' : '습니다.') + (c.contract === 0 || a.visit === 'no_deal' ? ' 계약은 없었고 협상 여부는 미확인입니다.' : ' 협상·계약 여부는 미확인입니다.'), '중개사에게 방문 후 제안한 조건과 돌아온 답을 요청하세요. 전력·배기 등 설비에 관한 질문도 따로 모으세요.'];
+    }
+    if (c.inquiry > 0 || a.inquiry === 'few' || a.inquiry === 'some') {
+      if (c.visit === 0 || a.visit === 'none') return ['문의 후 방문이 없었습니다', '문의가 있었지만 현장 방문으로 이어지지 않았습니다.', '층수·출입 동선·주차 정보를 보완하고 예약한 팀과 실제로 방문한 팀을 나눠 기록하세요.'];
+      return ['방문 여부를 확인하세요', '문의한 팀이 방문했는지 확인되지 않았습니다.', '같은 팀의 중복 문의를 합치고 방문 예약과 실제 방문 기록을 대조하세요.'];
+    }
+    if (c.exposure > 0 && (c.inquiry === 0 || a.inquiry === 'none'))
+      return ['노출 후 문의가 없었습니다', '매물을 본 팀은 있었지만 문의가 없었습니다.', '비슷한 층과 면적의 임대 조건을 비교하세요. 대표 사진과 임대 조건 중 한 가지만 바꾸고 반응을 살펴보세요.'];
+    if (a.inquiry === 'none' || c.inquiry === 0 || c.exposure === 0)
+      return ['매물이 제대로 보이는지 확인하세요', c.exposure === 0 ? '기록상 매물을 확인한 팀이 없습니다.' : '문의가 없었고 실제 노출 수는 확인되지 않았습니다.', '중개 채널별 게재일과 대표 사진, 연락처를 대조하고 실제로 매물을 본 팀 수를 확인하세요.'];
+    return ['문의 기록부터 정리하세요', '현재 기록만으로는 어느 단계에서 멈췄는지 알기 어렵습니다.', '한 호실의 최근 30일 문의와 방문을 중복 없이 적고, 상담이 끝난 팀과 진행 중인 팀을 나누세요.'];
+  }
+
+  var BRIEF = {
+    vacant: ['공실', '공실 점검'],
+    leased: ['임대 중', '재계약 점검'],
+    startup: ['계약·창업', '계약 전 점검'],
+    trade: ['매입·매도', '매매 조건 점검']
+  };
+  var LABELS = {
+    floor: '위치', size: '전용면적', period: '공실 기간', inquiry: '문의', visit: '방문', cut: '임대료 인하',
+    renew: '재계약', feel: '체감 임대료', free: '무상 기간', issue: '연체 등',
+    biz: '업종', stage: '검토 단계', history: '이전 업종', permit: '인허가 확인',
+    dir: '거래 구분', occupy: '임대 상태', plan: '활용 계획'
+  };
+  function reportAnswers(a) {
+    return COMMON_Q.concat(BRANCH_Q[state.situation]).map(function (q) {
+      var choice = q.opts.find(function (o) { return o.v === a[q.id]; });
+      return [LABELS[q.id], choice ? choice.label : '미확인'];
+    });
+  }
+  function countsSummary(rows) {
+    return rows.map(function (r) { return r.name + ' ' + r.value + ' (' + r.rate + ')'; }).join(' → ');
+  }
+
   function screenResult() {
-    var R = RULES[state.situation];
-    var a = state.answers;
-    var direction = R.direction(a);
+    var situation = state.situation, R = RULES[situation], a = state.answers;
+    var finding = R.finding(state.counts, a);
+    var answers = reportAnswers(a);
+    var known = answers.filter(function (r) { return r[1] !== '미확인'; }).length;
+    var rows = situation === 'vacant' && Object.keys(state.counts).length ? stageRows(state.counts) : null;
     var signals = R.signals.filter(function (s) { return s.when(a); }).slice(0, 2);
     var unresolved = R.unresolved(a);
     var recos = R.reco(a).slice(0, 2);
-    var sitLabel = SITUATIONS.filter(function (s) { return s.key === state.situation; })[0].label;
+    var brief = BRIEF[situation], asOf = state.asOf || '기준일 미기록';
+    var limits = '입력하신 내용에 따른 무료 안내입니다. 현장·서류 대조나 정식 지수 판정은 포함하지 않습니다.';
+    var signalsText = signals.length ? signals.map(function (s) { return s.t; }).join(' · ') : '응답 범위에서 추가 신호를 찾지 못했습니다.';
+    var nextNames = recos.map(function (r) { return INDEX_META[r.slug].name; }).join(' · ');
+    var answerText = answers.map(function (r) { return r.join('  '); }).join(' / ');
+    var summary = [
+      '[BLANK SPACE INDEX 무료 진단] ' + brief[1] + ' · ' + asOf, answerText,
+      finding[0], finding[1], rows ? '최근 30일 · 직전 단계 대비 전환율\n' + countsSummary(rows) : '',
+      '우선 조치  ' + finding[2], '참고 신호  ' + signalsText,
+      '추가 확인  ' + unresolved.join(' / '), '연계 진단  ' + nextNames, limits
+    ].filter(Boolean).join('\n');
 
-    var summary =
-      '[BLANK SPACE INDEX 3분 진단 요약]\n' +
-      '대상: ' + (state.addr || '(미입력)') + ' · 상황: ' + sitLabel + '\n' +
-      '방향: ' + direction + '\n' +
-      (signals.length ? '위험 신호: ' + signals.map(function (s) { return s.t; }).join(', ') + '\n' : '') +
-      '확인되지 않은 항목: ' + unresolved.join(' / ') + '\n' +
-      '다음 단계: ' + recos.map(function (r) { return INDEX_META[r.slug].name; }).join(', ') +
-      '\n(무료 진단은 점수·금액·기간을 제시하지 않습니다)';
+    // 같은 화면 데이터로 요약본을 구성한다. 별칭과 연락처는 보관·복사·인쇄에서 제외한다.
+    var paper = '<section class="bsi-paper">' +
+      '<p>BLANK SPACE INDEX　 /　 3분 무료 진단　 ·　 ' + asOf + '</p>' +
+      '<h1>' + brief[1] + '</h1><h2>' + esc(finding[0]) + '</h2><p>' + esc(finding[1]) + '</p>' +
+      '<h2>입력 조건</h2><p>' + esc(answerText) + '</p>' +
+      (rows ? '<h2>최근 30일 임대 기록</h2><table><thead><tr><th>단계</th><th>중복 제외</th><th>직전 단계 대비 전환율</th></tr></thead><tbody>' +
+        rows.map(function (r) { return '<tr><th>' + r.name + '</th><td>' + r.value + '</td><td>' + r.rate + '</td></tr>'; }).join('') +
+        '</tbody></table><p>바로 앞 단계가 0이거나 두 값 중 하나라도 모르면 전환율을 계산할 수 없습니다.</p>' : '') +
+      '<h2>먼저 할 일</h2><p>' + esc(finding[2]) + '</p><h2>참고 신호</h2><p>' + esc(signalsText) + '</p>' +
+      '<h2>추가로 확인할 자료</h2><ul>' + unresolved.map(function (u) { return '<li>' + esc(u) + '</li>'; }).join('') + '</ul>' +
+      '<p><strong>연계 진단　</strong>' + esc(nextNames) + '</p><p class="paper-foot">' + limits + '　blankspaceindex.com</p></section>';
 
     return el(
       '<div class="wiz__screen wiz__screen--result">' +
         '<div class="wiz__top">' +
-          '<button type="button" class="wiz__back" data-back aria-label="마지막 문항으로 돌아가 답변 수정">&larr; 답변 수정</button>' +
-          '<span class="chip chip--green">진단 완료</span>' +
-          (state.addr ? '<span class="wiz__addr">' + esc(state.addr) + '</span>' : '<span></span>') +
+          '<button type="button" class="wiz__back" data-back>&larr; 답변 수정</button>' +
+          (state.addr ? '<span class="wiz__addr">' + esc(state.addr) + '</span>' : '') +
+          '<span class="vc-complete">진단 완료</span>' +
         '</div>' +
-        '<p class="eyebrow" style="margin:18px 0 10px;">방향</p>' +
-        '<p class="res__direction">' + esc(direction) + '</p>' +
-
-        (signals.length
-          ? '<p class="eyebrow" style="margin:30px 0 12px;">위험 신호 · ' + signals.length + '건</p>' +
-            '<div class="res__signals">' +
-            signals.map(function (s) {
-              return '<div class="res__signal"><span class="verdict verdict--warn">' + esc(s.t) + '</span><p>' + esc(s.d) + '</p></div>';
-            }).join('') +
-            '</div>'
-          : '<p class="eyebrow" style="margin:30px 0 12px;">위험 신호</p><p class="muted">응답 범위에서 뚜렷한 적신호는 없었습니다. 아래 미확인 항목이 남은 변수입니다.</p>') +
-
-        '<p class="eyebrow" style="margin:30px 0 12px;">확인되지 않은 항목</p>' +
+        '<div class="vc-focus"><p>' + brief[1] + '　 /　 ' + asOf + '</p><h2 tabindex="-1" data-vc-title>' + esc(finding[0]) + '</h2>' +
+          '<p>' + esc(finding[1]) + '</p></div>' +
+        '<div class="vc-task"><strong>먼저 할 일</strong><p>' + esc(finding[2]) + '</p></div>' +
+        '<div class="vc-actions">' +
+          '<button type="button" class="btn btn--primary" data-bsi-print>한 장 인쇄 · PDF 저장</button>' +
+          '<button type="button" class="btn btn--ghost" data-copy>결과 요약 복사</button></div>' +
+        (rows ? '<h3 class="vc-sub">임대 진행 흐름</h3>' + stageChart(rows) : '') +
+        '<details class="vc-data"' + (rows ? '' : ' open') + '><summary>응답 내역 <span>확인한 문항 ' + known + ' / ' + answers.length + '</span></summary>' +
+          '<dl>' + answers.map(function (r) { return '<div><dt>' + r[0] + '</dt><dd>' + esc(r[1]) + '</dd></div>'; }).join('') + '</dl></details>' +
+        '<h3 class="vc-sub">함께 살필 신호</h3>' +
+        (signals.length ? '<div class="res__signals">' + signals.map(function (s) {
+          return '<div class="res__signal"><strong>' + esc(s.t) + '</strong><p>' + esc(s.d) + '</p></div>';
+        }).join('') + '</div>' : '<p class="muted">' + signalsText + ' 아래 항목은 별도로 확인하세요.</p>') +
+        '<h3 class="vc-sub">추가로 확인할 자료</h3>' +
         '<ul class="res__unresolved">' + unresolved.map(function (u) { return '<li>' + esc(u) + '</li>'; }).join('') + '</ul>' +
-        '<p class="wiz__note" style="margin-top:10px;">이 목록이 다음 단계의 근거입니다 — 무료 진단은 여기서 멈추고, 점수·금액·기간은 제시하지 않습니다.</p>' +
-
-        '<p class="eyebrow" style="margin:34px 0 12px;">상황에 맞는 다음 단계</p>' +
-        '<div class="res__recos">' +
-          recos.map(function (r) {
-            var m = INDEX_META[r.slug];
-            return (
-              '<a class="reco" href="' + m.href + '"><div><span class="lbl" style="color:var(--teal);">' + (r.slug === 'smfi' ? '본 평가' : 'Standard · 셀프 진단') + '</span>' +
-              '<b>' + m.name + '</b><p>' + esc(r.why) + '</p></div><span class="reco__meta"><span class="code-tag">' + m.time + '</span><span class="index-card__cta">자세히 보기</span></span></a>'
-            );
-          }).join('') +
-        '</div>' +
-
-        '<p class="res__read">더 읽어 보기 — <a href="' + READS[state.situation].href + '">' + READS[state.situation].t + '</a></p>' +
+        '<p class="wiz__note">' + limits + '</p><h3 class="vc-sub">이어서 살펴볼 진단</h3>' +
+        '<div class="res__recos">' + recos.map(function (r) {
+          var m = INDEX_META[r.slug];
+          return '<a class="reco" href="' + m.href + '"><div><span class="vc-link">' + (r.slug === 'smfi' ? '본 평가' : '셀프 진단') + '</span>' +
+            '<b>' + m.name + '</b><p>' + esc(r.why) + '</p></div><span class="reco__meta"><span class="code-tag">' + m.time + '</span><span class="index-card__cta">자세히 보기</span></span></a>';
+        }).join('') + '</div>' +
+        '<p class="res__read">관련 글　<a href="' + READS[situation].href + '">' + READS[situation].t + '</a></p>' +
         '<div class="res__keep" data-keep>' +
-          '<p class="eyebrow" style="margin-bottom:10px;">결과 보관</p>' +
-          '<p class="res__keep-d">이 화면을 벗어나면 결과는 사라집니다. 아래에서 결과 코드를 받아 두시면 90일 동안 같은 결과를 다시 열어 보실 수 있습니다. 이메일을 적으시면 코드와 요약을 함께 보내 드립니다.</p>' +
+          '<p class="eyebrow">결과 보관 · 선택</p>' +
+          '<p class="res__keep-d">결과 코드를 발급하면 90일 동안 다시 열 수 있습니다. 코드가 있는 사람은 누구나 볼 수 있으니 주의하세요. 이메일을 적으면 요약과 코드를 함께 보내 드립니다.</p>' +
           '<div class="res__keep-row">' +
-            '<input class="wiz__input" type="email" data-keep-mail placeholder="name@example.com (선택)" autocomplete="email" aria-label="결과를 받을 이메일">' +
+            '<input class="wiz__input" type="email" maxlength="120" data-keep-mail placeholder="name@example.com (선택)" autocomplete="email" aria-label="결과를 받을 이메일">' +
             '<button type="button" class="btn btn--primary" data-keep-go data-kpi="진단 결과 받기">결과 받기</button>' +
           '</div>' +
-          '<label class="agree"><input type="checkbox" data-keep-agree><span>결과 보관과 발송을 위해 입력한 내용을 수집·이용하는 데 동의합니다. 상세 주소는 저장하지 않고 시·구까지만 남깁니다. <a href="/legal/privacy/">처리방침</a></span></label>' +
+          '<label class="agree"><input type="checkbox" data-keep-agree><span>보관과 발송을 위한 답변·이메일(선택)의 수집과 이용에 동의합니다. 공간 별칭은 제외합니다. <a href="/legal/privacy/">처리방침</a></span></label>' +
           '<p class="res__keep-msg" data-keep-msg role="status" aria-live="polite"></p>' +
         '</div>' +
-        '<div class="res__actions">' +
-          '<button type="button" class="btn btn--ghost" data-copy>결과 요약 복사</button>' +
-          '<button type="button" class="btn btn--ghost" data-restart>처음부터 다시</button>' +
-        '</div>' +
-        '<p class="wiz__note">답변은 코드 발급을 누르기 전까지 서버로 보내지 않습니다. 계산은 이 브라우저 안에서 끝납니다.</p>' +
-        '<textarea class="sr-only" data-summary readonly>' + esc(summary) + '</textarea>' +
+        '<div class="res__actions"><button type="button" class="btn btn--ghost" data-restart>처음부터 다시</button></div>' +
+        '<textarea class="sr-only" aria-label="복사용 결과 요약" data-summary readonly>' + esc(summary) + '</textarea>' + paper +
       '</div>'
     );
   }
@@ -517,6 +614,7 @@
   /* ───────── 전환 ───────── */
   var busy = false;
   function show(step, dir) {
+    if (!flow[step]) return;
     var prev = state.step;
     state.step = step;
     if (step !== prev) {
@@ -525,13 +623,21 @@
       else if (ft === 'result') track('check_done');
     }
     var f = flow[step];
+    var rank = f.type === 'result' ? 3 : (f.type === 'addr' || f.type === 'situation') ? 1 : 2;
+    document.querySelectorAll('[data-vac-step]').forEach(function (item) {
+      if (+item.dataset.vacStep === rank) item.setAttribute('aria-current', 'step');
+      else item.removeAttribute('aria-current');
+    });
+    if (f.type === 'calc') state.asOf = today();
     var node =
       f.type === 'addr' ? screenAddr()
       : f.type === 'situation' ? screenSituation()
       : f.type === 'q' ? screenQuestion(f.q)
+      : f.type === 'counts' ? screenCounts()
       : f.type === 'calc' ? screenCalc()
       : screenResult();
 
+    while (app.childElementCount > 1) app.firstElementChild.remove();
     var old = app.firstElementChild;
     if (REDUCED || !old) {
       app.innerHTML = '';
@@ -539,16 +645,20 @@
     } else {
       node.classList.add(dir === 'back' ? 'is-enter-back' : 'is-enter');
       app.appendChild(node);
+      old.setAttribute('inert', '');
+      var obsolete = old.querySelector('.bsi-paper');
+      if (obsolete) obsolete.remove();
       old.classList.add(dir === 'back' ? 'is-exit-back' : 'is-exit');
       setTimeout(function () { old.remove(); node.classList.remove('is-enter', 'is-enter-back'); }, 210);
     }
     bind(node, f);
     /* 전환 후 위저드 상단 정렬 — 모바일에서 다음 문항이 시야에 오도록 */
-    if (state.step > 0) {
+    if (state.step > 0 || dir === 'back') {
       var top = app.getBoundingClientRect().top + window.pageYOffset - 84;
       if (Math.abs(window.pageYOffset - top) > 40) window.scrollTo({ top: top, behavior: REDUCED ? 'auto' : 'smooth' });
     }
-    var first = node.querySelector('input, .opt, [data-copy]');
+    var first = f.type === 'result' ? node.querySelector('[data-vc-title]') : node.querySelector('h2, .opt');
+    if (first && first.tagName === 'H2') first.tabIndex = -1;
     if (first && f.type !== 'calc') first.focus({ preventScroll: true });
     if (f.type === 'calc') runCalc(node);
     app.setAttribute('data-step-type', f.type);
@@ -563,7 +673,7 @@
   }
 
   function pick(btn, cb) {
-    if (busy) return;
+    if (busy || !app.lastElementChild.contains(btn)) return;
     busy = true;
     btn.classList.add('is-picked');
     setTimeout(function () { busy = false; cb(); }, REDUCED ? 40 : 300);
@@ -571,11 +681,15 @@
 
   function bind(node, f) {
     var backBtn = node.querySelector('[data-back]');
-    if (backBtn) backBtn.addEventListener('click', back);
+    if (backBtn) backBtn.addEventListener('click', function () {
+      if (!busy && app.lastElementChild === node) back();
+    });
+    if (f.type === 'counts') bindCounts(node);
 
     if (f.type === 'addr') {
       node.querySelector('[data-addrform]').addEventListener('submit', function (e) {
         e.preventDefault();
+        if (app.lastElementChild !== node) return;
         state.addr = e.target.addr.value.trim();
         next();
       });
@@ -584,8 +698,11 @@
       node.querySelectorAll('[data-sit]').forEach(function (b) {
         b.addEventListener('click', function () {
           pick(b, function () {
-            state.situation = b.getAttribute('data-sit');
-            state.answers = {};
+            if (state.situation !== b.dataset.sit) {
+              state.answers = {};
+              state.counts = {};
+            }
+            state.situation = b.dataset.sit;
             buildFlow();
             show(2, 'fwd'); // 공통 문항 시작
           });
@@ -604,7 +721,8 @@
     }
     if (f.type === 'result') {
       node.querySelector('[data-restart]').addEventListener('click', function () {
-        state = { addr: '', situation: null, answers: {}, step: 0 };
+        state = emptyState();
+        if (CODE) history.replaceState(null, '', location.pathname);
         buildFlow();
         show(0, 'back');
       });
@@ -623,20 +741,23 @@
           var ta = node.querySelector('[data-summary]');
           fetch('/api/check', {
             method: 'POST', headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ result: state, summary: ta ? ta.value : '', email: mail, agree: 'yes' }),
+            body: JSON.stringify({
+              result: { situation: state.situation, answers: state.answers, counts: state.counts, asOf: state.asOf },
+              summary: mail && ta ? ta.value : '', email: mail, agree: 'yes'
+            }),
           }).then(function (r) { return r.json(); }).then(function (j) {
-            if (!j || !j.ok) throw new Error((j && j.error) || 'fail');
+            if (!j || !j.ok || !/^BSI-[A-Z0-9]{6}$/.test(j.code)) throw new Error((j && j.error) || 'fail');
             try { window.localStorage.setItem('bsi_check_code', j.code); } catch (_) {}
             track(mail ? 'check_lead' : 'check_save');
             var url = location.origin + '/check/?code=' + encodeURIComponent(j.code);
             keep.innerHTML = '<p class="eyebrow" style="margin-bottom:10px;">결과 보관</p>' +
               '<p class="res__keep-d">결과 코드는 <b style="letter-spacing:.06em">' + j.code + '</b> 입니다. 아래 주소로 90일 동안 같은 결과를 다시 열 수 있습니다.</p>' +
               '<p class="res__keep-url"><a href="' + url + '">' + url + '</a></p>' +
-              (j.mailed ? '<p class="res__keep-msg">입력하신 이메일로도 보내 드렸습니다.</p>' : '') +
+              (j.mailed ? '<p class="res__keep-msg">입력하신 이메일로도 보내 드렸습니다.</p>' : mail ? '<p class="res__keep-msg">메일을 보내지 못했습니다. 위의 코드를 따로 보관하세요.</p>' : '') +
               '<p class="res__keep-msg">전문가 진단을 신청하실 때 이 결과가 자동으로 이어집니다.</p>';
           }).catch(function (e) {
             kGo.disabled = false;
-            kMsg.textContent = '지금은 보관이 되지 않았습니다. 아래 \u2018결과 요약 복사\u2019로 내용을 담아 두셔도 됩니다.';
+            kMsg.textContent = '지금은 보관이 되지 않았습니다. 위의 ‘결과 요약 복사’로 내용을 담아 두셔도 됩니다.';
             console.warn('check save', e);
           });
         });
@@ -649,9 +770,16 @@
           copyBtn.textContent = '복사되었습니다';
           setTimeout(function () { copyBtn.textContent = '결과 요약 복사'; }, 1800);
         };
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(ta.value).then(done, function () { ta.select(); document.execCommand('copy'); done(); });
-        } else { ta.select(); document.execCommand('copy'); done(); }
+        function manual() {
+          ta.select();
+          try { if (document.execCommand('copy')) { done(); return; } } catch (_) {}
+          ta.className = 'vc-manual';
+          ta.focus();
+          ta.select();
+          copyBtn.textContent = '아래 요약을 직접 복사하세요';
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(ta.value).then(done, manual);
+        else manual();
       });
     }
   }
@@ -660,23 +788,24 @@
     var items = node.querySelectorAll('[data-calc] li');
     var i = 0;
     (function tick() {
+      if (app.lastElementChild !== node) return;
       if (i > 0) items[i - 1].classList.add('is-done');
       if (i < items.length) {
         items[i].classList.add('is-on');
         i++;
-        setTimeout(tick, REDUCED ? 60 : 520);
+        setTimeout(tick, REDUCED ? 20 : 200);
       } else {
-        setTimeout(function () { next(); }, REDUCED ? 60 : 340);
+        setTimeout(function () { if (app.lastElementChild === node) next(); }, REDUCED ? 20 : 160);
       }
     })();
   }
 
   /* 키보드 숫자 선택 */
   document.addEventListener('keydown', function (e) {
-    if (e.key < '1' || e.key > '9') return;
+    if (e.altKey || e.metaKey || e.ctrlKey || e.repeat || !/^[1-9]$/.test(e.key)) return;
     var t = flow[state.step] && flow[state.step].type;
     if (t !== 'q' && t !== 'situation') return;
-    var btns = app.querySelectorAll('.opt');
+    var btns = app.lastElementChild.querySelectorAll('.opt');
     var idx = parseInt(e.key, 10) - 1;
     if (btns[idx]) btns[idx].click();
   });
@@ -687,7 +816,24 @@
     app.innerHTML = '<div class="wiz__screen"><p class="eyebrow">결과 불러오는 중</p><p class="lead">보관해 둔 진단 결과를 여는 중입니다.</p></div>';
     fetch('/api/check?code=' + encodeURIComponent(CODE)).then(function (r) { return r.json(); }).then(function (j) {
       if (!j || !j.ok || !j.result) throw new Error((j && j.error) || 'not_found');
-      state = { addr: j.result.addr || '', situation: j.result.situation, answers: j.result.answers || {}, step: 0 };
+      var saved = j.result;
+      if (!SITUATIONS.some(function (s) { return s.key === saved.situation; }) || !saved.answers) throw new Error('invalid');
+      var resumed = emptyState();
+      resumed.situation = saved.situation;
+      COMMON_Q.concat(BRANCH_Q[saved.situation]).forEach(function (q) {
+        var answer = saved.answers[q.id];
+        if (answer !== 'unknown' && !q.opts.some(function (o) { return o.v === answer; })) throw new Error('invalid');
+        resumed.answers[q.id] = answer;
+      });
+      if (saved.situation === 'vacant' && saved.counts) {
+        STAGES.forEach(function (s) {
+          var value = saved.counts[s[0]];
+          if (value != null) resumed.counts[s[0]] = value;
+        });
+        if (countError(resumed.counts, resumed.answers)) throw new Error('invalid');
+      }
+      if (typeof saved.asOf === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(saved.asOf)) resumed.asOf = saved.asOf;
+      state = resumed;
       buildFlow();
       track('check_resume');
       show(flow.length - 1, 'fwd');

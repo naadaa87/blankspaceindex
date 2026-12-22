@@ -4,6 +4,7 @@
   "description": "",
   "scripts": {
     "build": "node tools/build.js",
+    "test": "node tools/test-smfi.js && node tools/test-rent-gate.js && node tools/test-check.mjs",
     "audit": "node tools/audit.js",
     "check": "node tools/build.js && node tools/audit.js",
     "serve": "cd public && python3 -m http.server 8788"

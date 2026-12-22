@@ -20,7 +20,7 @@ const PAGES_DIR = path.join(__dirname, 'pages');
 
 /* 전체 사이트맵 — 제작지시서 부록 A의 공개 영역 총괄표 */
 const SITEMAP = [
-  { path: '/', title: '메인', desc: '공간·상업용 부동산 통합 평가 체계 BLANK SPACE INDEX. 왜 그런지, 그래서 무엇을 해야 하는지 — 주소 하나로 3분 진단을 시작해 보세요.' },
+  { path: '/', title: '메인', desc: '공간·상업용 부동산 통합 평가 체계 BLANK SPACE INDEX. 공실 원인과 업종별 손익, 임대료와 영업 인허가를 확인하고 결과를 인쇄하세요.' },
   { path: '/about-index/', title: '지수 체계 소개', desc: '조회가 아니라 진단. 여덟 개의 지수와 Standard·Pro 이원 체계, 평가에서 실행까지 이어지는 구조를 소개합니다.' },
   { path: '/index/vacancy/', title: '공실 수익화 평가 진단', desc: '이 공간은 왜 비어 있고, 무엇부터 바꿔야 하는가. 여덟 갈래 원인 분해와 확인 순서를 제시하는 진단입니다.' },
   { path: '/index/rent/', title: '적정임대료 진단', desc: '지금 조건이 시장과 맞는가. 보증금·렌트프리까지 반영한 실질 조건을 시장 범위 위에서 확인합니다.' },
@@ -28,7 +28,7 @@ const SITEMAP = [
   { path: '/index/business/', title: '업종 영업 허가신청 진단', desc: '이 공간에서 내가 하려는 영업이 합법적으로 가능한가. 여덟 관문을 차례로 확인합니다.' },
   { path: '/index/business/check/', title: '영업 허가 관문 간이 확인', desc: '용도·정화조·주차·소방·학교 주변 제한 — 계약 전에 걸리는 관문을 공부 기준으로 훑고, 관할에 그대로 물어볼 질문 문장까지 만들어 드리는 무료 체험입니다.' },
   { path: '/index/smfi/', title: '공간수익화 적합성 평가', desc: '이 공간으로 무엇을 해야 하는가. 결격 확인부터 수익 모델 적합도와 경제성 검증까지의 본 평가입니다.' },
-  { path: '/index/smfi/check/', title: 'SMFI 예비 진단', desc: '본 평가와 같은 산식으로 계산하는 무료 자가진단. 예비 점수와 14개 모델 순위, 손익분기 가동률까지 브라우저 안에서 산출합니다.' },
+  { path: '/index/smfi/check/', title: 'SMFI 예비 진단', desc: '14개 모델의 적용 조건을 확인하고 업종별 예비 적합도와 손익분기점을 비교합니다. 자료가 부족하면 판단을 보류합니다.' },
   { path: '/index/cashflow/', title: '현금흐름 진단 (준비 중)', desc: '이 자산의 순수익은 얼마이고 어디서 새는가. 출시를 준비하고 있는 진단입니다.' },
   { path: '/index/facility/', title: '시설·설비 상태 점검 (준비 중)', desc: '이 건물·호실을 쓰려면 앞으로 얼마가 더 드는가. 출시를 준비하고 있는 진단입니다.' },
   { path: '/index/tenant/', title: '임차인 안정성 진단 (준비 중)', desc: '이 임차인·업종과 끝까지 갈 수 있는가. 출시를 준비하고 있는 진단입니다.' },
@@ -36,7 +36,7 @@ const SITEMAP = [
   { path: '/products/', title: '상품·가격', desc: '셀프 진단 5만원, 전문가 진단 30만원부터, 본 평가 120만원부터 — 무료 3분 진단부터 현장 점검까지 상품과 가격을 모두 공개합니다. 진단비는 프로젝트 계약 시 50% 공제됩니다.' },
   { path: '/products/onsite/', title: '현장 점검', desc: '원격이 확인하지 못하는 것을 가서 보고 재고 사진으로 남기는 확정 진단. 사전 신청을 받습니다.' },
   { path: '/products/deep/', title: '종합 심층 진단', desc: '전 지수와 시나리오, 실행 계획까지 담는 종합 심층 리포트를 상담으로 안내합니다.' },
-  { path: '/check/', title: '3분 무료 진단', desc: '주소 하나와 몇 개의 문항으로 방향과 위험 신호를 확인합니다. 응답은 저장되지 않습니다.' },
+  { path: '/check/', title: '3분 무료 진단', desc: '공간 조건과 최근 문의·방문 기록으로 다음 확인 사항을 찾습니다. 직접 보관을 선택한 경우에만 결과를 저장합니다.' },
   { path: '/apply/', title: '신청', desc: '전문가 진단, 본 평가, 현장 점검, 상담 신청을 한 곳에서 접수합니다.' },
   { path: '/trust/', title: '신뢰와 검증', desc: '방법론, Model Card, 검증 현황, 거버넌스 — 신뢰를 주장 대신 구조로 보여 드립니다.' },
   { path: '/trust/methodology/', title: '방법론', desc: '접근법의 뼈대는 공인 기준에서, 판단의 살은 실행 데이터로, 성적표는 통계 지표로.' },
@@ -168,7 +168,7 @@ function pageDigest(html) {
 
 function build() {
   let built = 0, stubbed = 0;
-  const today = new Date().toISOString().slice(0, 10);
+  const today = new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10); // Korean publication date
   const lastmod = loadLastmod();
   for (const entry of SITEMAP) {
     const mod = pageModuleFor(entry.path);

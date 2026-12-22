@@ -57,13 +57,26 @@
     return clamp(Math.sqrt(area / model.minArea), 0.7, 1.6);
   }
 
-  /* ---------- 월 잠재 매출(만원, 기준 시나리오) ---------- */
+  /* 면적 입력의 정규 단위는 ㎡. 원본 모델 계수의 단위가 검증되기 전까지
+     원본 숫자와 평 환산 숫자를 독립 가정으로 시험한다. */
+  function sqm(value, unit) {
+    if (unit != null && unit !== 'py' && unit !== 'sqm') return NaN;
+    return round(Number(value) / (unit === 'py' ? 0.3025 : 1), 4);
+  }
+
+  function capacity(model, basic) {
+    return Math.round(model.maxUnits * capFactor(model, Number(basic.area)));
+  }
+
+  // 월 판매량은 정수, 금액은 원 단위로 계산 후 화면 경계에서만 만원으로 변환.
   function potentialRevenue(model, basic, rate) {
-    var rent = Number(basic.rent) || 0;
-    var area = Number(basic.area) || 0;
-    if (model.revenue === 'sublease') return round(rent * model.subleaseUplift, 0);
-    var units = model.maxUnits * capFactor(model, area) * rate;
-    return round(units * model.unitPrice / 10000, 0);
+    if (model.revenue === 'sublease') return eligibility(model,basic) ? null : Number(basic.offer);
+    return Math.round(capacity(model, basic) * rate) * model.unitPrice / 10000;
+  }
+
+  function fixedCost(model, basic) {
+    var lease = Number(basic.rent) + Number(basic.maintenance || 0);
+    return Math.round(10000 * (basic.other == null ? lease * model.fixedRatio : lease + Number(basic.other))) / 10000;
   }
 
   /* ---------- Ej : 경제성 점수 ---------- */
@@ -73,7 +86,7 @@
     var mnt = Number(basic.maintenance) || 0;
     var floor = Number(basic.floor);
 
-    // 1) 임대료 부담 (평당 월 부담액, 만원)
+    // 1) 해당 가정의 면적 단위당 부담액. 필드명 perPy는 기존 호환용.
     var perPy = area > 0 ? (rent + mnt * 0.5) / area : 99;
     var cap = model.rentCapPy;
     var rentSc = clamp(100 - ((perPy - cap * 0.6) / cap) * 100, 0, 100);
@@ -92,8 +105,9 @@
     // 4) 수익 성립 가능성 — 기준 시나리오 공헌이익이 고정비를 넘는가
     var base = C.scenarios[1].rate;
     var revMan = potentialRevenue(model, basic, base);
-    var fixedMan = (rent + mnt) * model.fixedRatio;
-    var ratio = fixedMan > 0 ? (revMan * model.margin) / fixedMan : 0;
+    if (revMan === null) return null;
+    var fixedMan = fixedCost(model, basic);
+    var ratio = fixedMan > 0 ? Math.round(revMan * 10000 * model.margin) / Math.round(fixedMan * 10000) : 0;
     var viaSc = clamp((ratio - 0.8) / 1.0 * 100, 0, 100);
 
     // 1층 유동에 의존하는 모델은 층이 어긋나면 수요 자체가 성립하지 않는다
@@ -103,7 +117,7 @@
     return {
       score: round(raw, 1),
       rent: round(rentSc, 0), area: round(areaSc, 0), floor: round(floorSc, 0), via: round(viaSc, 0),
-      perPy: round(perPy, 2), ratio: round(ratio, 2), revenue: revMan, fixed: round(fixedMan, 0)
+      perPy: round(perPy, 2), ratio: round(ratio, 2), revenue: revMan, fixed: fixedMan
     };
   }
 
@@ -112,7 +126,7 @@
     var blocked = false, penalty = 0, risks = [], unknowns = [];
     G.forEach(function (g) {
       var v = gates[g.id];
-      if (v === 'unknown' || v === undefined) { unknowns.push(g); return; }
+      if (v !== 'yes' && v !== 'no') { unknowns.push(g); return; }
       if (v === g.risk) {
         if (g.kind === '절대') { blocked = true; risks.push(g); }
         else { penalty += g.penalty; risks.push(g); }
@@ -127,7 +141,7 @@
     Q.forEach(function (q) { total++; if (typeof answers[q.id] === 'number') filled++; });
     G.forEach(function (g) {
       total++;
-      if (gates[g.id] === 'unknown' || gates[g.id] === undefined) unknown++;
+      if (gates[g.id] !== 'yes' && gates[g.id] !== 'no') unknown++;
       else filled++;
     });
     var k = (filled * C.selfCheckEvidence + unknown * C.unknownEvidence) / (total || 1);
@@ -151,92 +165,147 @@
     return { triggered: hit.length > 0, areas: hit };
   }
 
-  /* ---------- 간이 시나리오 ---------- */
-  function scenarios(model, basic) {
-    var rent = Number(basic.rent) || 0;
-    var mnt = Number(basic.maintenance) || 0;
-    var area = Number(basic.area) || 0;
-    var fixedMan = (rent + mnt) * model.fixedRatio;
-
-    if (model.revenue === 'sublease') {
-      var subMan = round(rent * model.subleaseUplift, 0);
-      return {
-        kind: 'sublease', fixed: round(fixedMan, 0), unit: '월',
-        rows: [{ name: '전대 기준', revenue: subMan, profit: round(subMan - rent - mnt, 0) }],
-        capex: model.capex, note: '입점·전대형은 이용 건수가 아니라 전대 조건으로 수지가 결정됩니다. 위 값은 임대료 대비 개산이며, 실제 조건은 입점 사업자와의 협의에 따라 달라집니다.'
-      };
-    }
-
-    var maxU = Math.round(model.maxUnits * capFactor(model, area));
-    var perUnit = model.unitPrice * model.margin;
-    var beUnits = perUnit > 0 ? Math.ceil(fixedMan * 10000 / perUnit) : null;
-    var beRate = (beUnits && maxU) ? round(beUnits / maxU * 100, 0) : null;
-
-    var rows = C.scenarios.map(function (s) {
-      var units = Math.round(maxU * s.rate);
-      var revMan = round(units * model.unitPrice / 10000, 0);
-      var profitMan = round(revMan * model.margin - fixedMan, 0);
-      return { id: s.id, name: s.name, rate: s.rate, units: units, revenue: revMan, profit: profitMan };
-    });
-
-    var lowProfit = rows[0].profit;
+  /* 고정비·매출·회수선은 예비 결과와 가정 변경에서 동일 경로 사용.
+     입력 rent/maintenance/other/capex/offer는 만원, unitPrice는 원. */
+  function trial(model, basic, change) {
+    change = change || {};
+    var sub = model.revenue === 'sublease';
+    if (sub && eligibility(model, basic)) return null;
+    var rent = Number(change.rent == null ? basic.rent : change.rent);
+    var nonRent = Math.round((fixedCost(model, basic) - Number(basic.rent)) * 10000);
+    // 임대료만 바꿀 때 기존 월세에서 개산한 기타 고정비는 고정한다.
+    var fixed = Math.round(rent * 10000) + nonRent;
+    var capex = Math.round((change.capex == null ? model.capex : change.capex) * 10000);
+    var months = Number(change.months == null ? (basic.months == null ? 36 : basic.months) : change.months);
+    var max = sub ? null : capacity(model, basic);
+    var units = sub ? null : (change.units == null ? Math.round(max * C.scenarios[1].rate) : Number(change.units));
+    var offer = Number(change.offer == null ? basic.offer : change.offer);
+    if (!(Number.isInteger(months) && months >= 1 && months <= 240 && Number.isFinite(fixed) &&
+          Number.isFinite(capex) && capex >= 0 && rent >= 0 && fixed >= 0)) return null;
+    if (sub ? !(Number.isFinite(offer) && offer >= 0) :
+        !(Number.isInteger(units) && units >= 0 && units <= max)) return null;
+    var price = sub ? Math.round(offer * 10000) : model.unitPrice;
+    var revenue = sub ? price : units * price;
+    var perUnit = Math.round(price * model.margin);
+    var contribution = sub ? perUnit : units * perUnit;
+    var profit = contribution - fixed;
+    var need = sub ? null : Math.ceil(fixed / perUnit);
+    var target = sub ? null : Math.ceil((fixed * months + capex) / (months * perUnit));
     return {
-      kind: 'unit', unit: model.unit, maxUnits: maxU, fixed: round(fixedMan, 0),
-      beUnits: beUnits, beRate: beRate, rows: rows, capex: model.capex,
-      margin: model.margin,
-      payback: lowProfit > 0 ? round(model.capex / lowProfit, 1) : null
+      units: units, rent: rent, revenue: revenue / 10000, fixed: fixed / 10000,
+      profit: profit / 10000, beUnits: need, maxUnits: max, months: months,
+      beRate: sub ? null : round(100 * need / max, 1), target: target,
+      capacityFail: !sub && need > max, targetFail: !sub && target > max,
+      shortfall: Math.max(0, capex - profit * months) / 10000,
+      payback: profit > 0 ? round(capex / profit, 1) : null,
+      // 보수적 표시를 위해 1,000원 단위 내림.
+      rentLimit: Math.floor(((contribution - nonRent) * months - capex) / (months * 1000)) / 10,
+      capex: capex / 10000, perUnit: perUnit / 10000
     };
   }
 
-  /* ---------- 전체 평가 ---------- */
+  function scenarios(model, basic) {
+    var sub = model.revenue === 'sublease';
+    var base = trial(model, basic);
+    if (base === null) return null;
+    var rows = sub ? [Object.assign({ name: '입점 제안', id: 'base' }, base)] : C.scenarios.map(function (s) {
+      var units = Math.round(base.maxUnits * s.rate);
+      return Object.assign({ id: s.id, name: s.name, rate: s.rate }, trial(model, basic, {units: units}));
+    });
+    return Object.assign({}, base, {
+      kind: sub ? 'sublease' : 'unit', unit: model.unit, rows: rows,
+      margin: model.margin, conservativePayback: rows[0].payback
+    });
+  }
+
+  function score(m, basic, as, B, penalty) {
+    var e = economyScore(m, basic);
+    var Mj = modelFit(m, as);
+    var S = clamp(round(C.weightS.B * B + C.weightS.M * Mj + C.weightS.E * e.score - penalty, 1), 0, 100);
+    return {
+      id: m.id, name: m.name, group: m.group, note: m.note,
+      M: Mj, E: e.score, econ: e, S: S, band: band(S), scenario: scenarios(m, basic)
+    };
+  }
+
+  function eligibility(m, b) {
+    if (m.id === 'P04' && b.stay !== true) return '숙박 운영 근거 확인 필요';
+    if (m.id === 'P12' && b.roof !== true) return '옥외 사용 권한·안전 확인 필요';
+    if (m.id === 'P13' && !(Number(b.offer) > 0 && Number(b.offer) <= 100000 && b.sublet === true))
+      return '전대 동의와 실제 월 제안가 필요';
+    return null;
+  }
+
+  function checkBasic(b) {
+    if (!(b.area >= 5 && b.area <= 3000 && [-1,1,2,3,4].indexOf(b.floor) >= 0)) return false;
+    if (!Number.isFinite(b.rent) || b.rent < 0 || b.rent > 100000) return false;
+    if (!Number.isFinite(b.maintenance) || b.maintenance < 0 || b.maintenance > 100000) return false;
+    if (b.months != null && !(Number.isInteger(b.months) && b.months >= 1 && b.months <= 240)) return false;
+    if (b.other != null && !(Number.isFinite(b.other) && b.other >= 0 && b.other <= 100000)) return false;
+    return b.rent > 0 || b.other > 0;
+  }
+
+  /* 우선순위는 결격 > 필수 자료 > 수지 검토 > 핵심 영역 > 가정 비교.
+     비교용 점수는 실행 추천과 분리. 기다리는 상태에는 반환값 자체에 후보가 없다. */
   function evaluate(input) {
-    var basic = input.basic || {}, gates = input.gates || {}, answers = input.answers || {};
-
-    var as = areaScores(answers);
-    var B = baseScore(as);
+    input = input || {};
+    var basic = Object.assign({}, input.basic), gates = input.gates || {}, answers = input.answers || {};
+    basic.area = sqm(basic.area, basic.areaUnit);
+    basic.areaUnit = 'sqm';
     var gr = gateResult(gates);
-    var cf = coreFloor(as);
-    var conf = confidence(answers, gates);
-
-    var ranking = M.map(function (m) {
-      var e = economyScore(m, basic);
-      var Mj = modelFit(m, as);
-      var S = clamp(round(C.weightS.B * B + C.weightS.M * Mj + C.weightS.E * e.score - gr.penalty, 1), 0, 100);
-      return {
-        id: m.id, name: m.name, group: m.group, note: m.note,
-        M: Mj, E: e.score, econ: e, S: S, band: band(S)
-      };
-    }).sort(function (a, b) { return b.S - a.S; });
-
-    // 판정 제한: 절대게이트 저촉 · 용도 미확인 · 핵심 영역 최저선
+    var complete = Q.every(function (q) {
+      var v = answers[q.id];
+      return Number.isInteger(v) && v >= 1 && v <= 5;
+    });
+    var as = complete ? areaScores(answers) : null;
+    var cf = as ? coreFloor(as) : {triggered:false, areas:[]};
     var limit = null;
     if (gr.blocked) limit = 'blocked';
-    else if (basic.use === 'unknown') limit = 'need-doc';
-    else if (cf.triggered) limit = 'floor';
-
-    // 절대게이트 저촉·핵심 자료 미확인은 점수와 무관하게 판정을 확정하지 않는다.
-    var HELD = {
-      id: 'held', min: 0, name: '판정 미확정',
-      next: limit === 'blocked'
-        ? '비용으로 해소할 수 없는 결격 항목이 확인되었습니다. 해당 항목이 정리되기 전에는 어떤 모델도 확정하지 않습니다.'
-        : '판정에 필요한 기초 자료가 확인되지 않았습니다. 자료를 확인한 뒤 다시 산출해야 합니다.'
+    else if (!complete || !checkBasic(basic)) limit = 'need-input';
+    else if (basic.use !== 'ok' || gr.unknowns.length || gates.G1 === 'yes' || gates.G2 === 'no' || gates.G3 === 'no') limit = 'need-doc';
+    var result = {
+      areaScores: as, base: as ? baseScore(as) : null, gates: gr, core: cf, confidence: confidence(answers, gates),
+      ranking: [], top3: [], limit: limit, deferred: [], overall: null, overallBand: null,
+      scenario: null, hybrid: [], basic: basic, basis: 'sqm-input/py-sensitivity', tied: []
     };
-
-    ranking.forEach(function (r) {
-      r.finalBand = r.band;
-      if (limit === 'blocked' || limit === 'need-doc') r.finalBand = HELD;
-      else if (limit === 'floor' && r.S >= 65) r.finalBand = D.BANDS[2];   // 보류로 상한 제한
+    if (limit) {
+      result.overallBand = {id:'held', name:limit === 'blocked' ? '진행 중단' : '확인 대기'};
+      return result;
+    }
+    var alt = Object.assign({}, basic, {area: round(basic.area * 0.3025, 6)});
+    M.forEach(function (m) {
+      var reason = eligibility(m, basic);
+      if (reason) { result.deferred.push({id:m.id,name:m.name,reason:reason}); return; }
+      var r = score(m, basic, as, result.base, gr.penalty);
+      r.alt = score(m, alt, as, result.base, gr.penalty);
+      var a = r.scenario, b = r.alt.scenario;
+      r.reasons = [];
+      function flag(left, right, message) {
+        if (left || right) r.reasons.push((left && right ? '두 가정 모두 ' : left ? 'A에서는 ' : 'B에서는 ') + message);
+      }
+      flag(a.capacityFail, b.capacityFail, '손익분기 판매량이 월 한도를 넘습니다.');
+      flag(a.profit <= 0, b.profit <= 0, '기준 월 잔액이 0원 이하입니다.');
+      flag(a.shortfall, b.shortfall, '목표 기간에 투자비를 회수하기 어렵습니다.');
+      r.economicHold = r.reasons.length > 0;
+      if (cf.triggered) r.reasons.push('핵심 영역의 점수가 40점에 못 미칩니다.');
+      if (gr.risks.length) r.reasons.push('관문별 해소 조건과 비용을 확인해야 합니다.');
+      if (Math.min(r.S, r.alt.S) < 65) r.reasons.push('두 가정 중 낮은 점수가 조건부 적합 기준 65점 미만입니다.');
+      r.finalBand = {id:'held', name:r.economicHold ? '경제성 재검토' :
+        cf.triggered || Math.min(r.S, r.alt.S) < 65 ? '보류' : '조건부 비교'};
+      result.ranking.push(r);
     });
-
-    var top = ranking[0];
-    return {
-      areaScores: as, base: B, gates: gr, core: cf, confidence: conf,
-      ranking: ranking, top3: ranking.slice(0, 3), limit: limit,
-      overall: top ? top.S : 0,
-      overallBand: top ? top.finalBand : null,
-      scenario: top ? scenarios(M.filter(function (m) { return m.id === top.id; })[0], basic) : null,
-      hybrid: hybridPairs(ranking)
-    };
+    result.ranking.sort(function (a, b) { return b.S - a.S || a.id.localeCompare(b.id); });
+    var top = result.ranking[0];
+    result.tied = result.ranking.filter(function (r) {return r.S === top.S;}).map(function (r) {return r.id;});
+    var altTop = Math.max.apply(null, result.ranking.map(function (r) {return r.alt.S;}));
+    result.altTied = result.ranking.filter(function (r) {return r.alt.S === altTop;}).map(function (r) {return r.id;});
+    result.top3 = result.ranking.slice(0, 3);
+    result.overall = top.S;
+    result.overallBand = top.finalBand;
+    result.limit = top.economicHold ? 'economy' : cf.triggered ? 'floor' : 'unit-review';
+    result.scenario = top.scenario;
+    result.hybrid = hybridPairs(result.ranking);
+    return result;
   }
 
   /* ---------- 하이브리드 조합 후보 ---------- */
@@ -258,6 +327,6 @@
     areaScores: areaScores, baseScore: baseScore, modelFit: modelFit,
     economyScore: economyScore, capFactor: capFactor, potentialRevenue: potentialRevenue, gateResult: gateResult, confidence: confidence,
     band: band, coreFloor: coreFloor, scenarios: scenarios, evaluate: evaluate,
-    version: 'SMFI 2.1'
+    sqm: sqm, trial: trial, version: 'SMFI 2.1', revision: 'r2'
   };
 });

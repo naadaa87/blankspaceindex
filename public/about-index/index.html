@@ -2,6 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
+<meta name="referrer" content="strict-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>지수 체계 소개 — BLANK SPACE INDEX</title>
 <meta name="description" content="조회가 아니라 진단. 여덟 개의 지수와 Standard·Pro 이원 체계, 평가에서 실행까지 이어지는 구조를 소개합니다.">
@@ -18,6 +19,7 @@
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/pretendard/woff2-dynamic-subset/PretendardVariable.subset.0.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/style.css?v=b54b771b">
+<link rel="stylesheet" href="/assets/css/diagnostics.css?v=37c01ab2">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://blankspaceindex.com/#org","name":"BLANK SPACE INDEX","alternateName":"주식회사 블랭크 · 공백","url":"https://blankspaceindex.com","logo":"https://blankspaceindex.com/assets/img/apple-touch-icon.png","email":"spaceblank0100@gmail.com","telephone":"010-2384-9580","foundingDate":"2015","knowsAbout":["상업용 부동산 공실 진단","적정임대료 산정","유효임대료 환산","업종 인허가 관문 확인","공간 수익화 모델 평가","상가 공실 해소","용도변경 검토","현장 실측 점검"],"areaServed":{"@type":"Country","name":"대한민국"},"sameAs":["https://vacancy.co.kr"]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://blankspaceindex.com/#website","name":"BLANK SPACE INDEX","alternateName":["블랭크 스페이스 인덱스","공백 스페이스 인덱스","BSI"],"url":"https://blankspaceindex.com","inLanguage":"ko-KR","publisher":{"@id":"https://blankspaceindex.com/#org"},"description":"상가 공실의 원인 진단, 적정 임대료 산정, 업종 인허가 확인까지 — 10년간 340여 개 공간을 직접 운영하며 설계한 상업용 부동산 평가 체계. 모든 결과에 근거와 한계를 함께 적습니다."}</script>
 <link rel="alternate" type="application/rss+xml" title="BLANK SPACE INDEX 자료실" href="/rss.xml">
     <link rel="alternate" type="text/plain" title="llms.txt — AI 크롤러용 사이트 요약" href="/llms.txt">
@@ -41,7 +43,7 @@
     <nav class="nav" aria-label="주 메뉴">
       <div class="nav__item">
       <a class="nav__link is-active" href="/about-index/">지수 체계 <span class="caret"></span></a>
-      <div class="nav-sub"><div class="nav-sub__group"><a href="/about-index/">지수 체계 소개</a></div><div class="nav-sub__group"><div class="nav-sub__label">지금 이용 가능</div><a href="/index/vacancy/">공실 수익화 평가 진단</a><a href="/index/smfi/">└ 본 평가 (3·4단계)</a><a href="/index/smfi/check/">└ 예비 진단 · 무료</a><a href="/index/rent/">적정임대료 진단</a><a href="/index/business/">업종 영업 허가신청 진단</a></div><div class="nav-sub__group"><div class="nav-sub__label">준비 중</div><a href="/index/cashflow/" class="is-preparing">현금흐름 진단 <span class="code-tag">준비 중</span></a><a href="/index/facility/" class="is-preparing">시설·설비 상태 점검 <span class="code-tag">준비 중</span></a><a href="/index/tenant/" class="is-preparing">임차인 안정성 진단 <span class="code-tag">준비 중</span></a><a href="/index/value/" class="is-preparing">건물 가치 범위 분석 <span class="code-tag">준비 중</span></a></div></div>
+      <div class="nav-sub"><div class="nav-sub__group"><a href="/about-index/">지수 체계 소개</a></div><div class="nav-sub__group"><div class="nav-sub__label">지금 이용 가능</div><a href="/index/vacancy/">공실 수익화 평가 진단</a><a href="/index/smfi/">└ 본 평가 (3·4단계)</a><a href="/index/smfi/check/">└ 예비 진단 · 무료</a><a href="/index/rent/">적정임대료 진단</a><a href="/index/rent/check/">└ 임대료 비교 · 무료</a><a href="/index/business/">업종 영업 허가신청 진단</a><a href="/index/business/check/">└ 인허가 확인 · 무료</a></div><div class="nav-sub__group"><div class="nav-sub__label">준비 중</div><a href="/index/cashflow/" class="is-preparing">현금흐름 진단 <span class="code-tag">준비 중</span></a><a href="/index/facility/" class="is-preparing">시설·설비 상태 점검 <span class="code-tag">준비 중</span></a><a href="/index/tenant/" class="is-preparing">임차인 안정성 진단 <span class="code-tag">준비 중</span></a><a href="/index/value/" class="is-preparing">건물 가치 범위 분석 <span class="code-tag">준비 중</span></a></div></div>
     </div>
       <div class="nav__item">
       <a class="nav__link" href="/products/">상품·가격 <span class="caret"></span></a>
@@ -67,7 +69,7 @@
   </div>
   <div class="mobile-menu" id="mobile-menu" hidden>
     <button class="mobile-menu__group" aria-expanded="false">지수 체계 <span class="caret"></span></button>
-      <div class="mobile-menu__sub" hidden><a href="/about-index/">지수 체계 소개</a><div class="nav-sub__label">지금 이용 가능</div><a href="/index/vacancy/">공실 수익화 평가 진단</a><a href="/index/smfi/">└ 본 평가 (3·4단계)</a><a href="/index/smfi/check/">└ 예비 진단 · 무료</a><a href="/index/rent/">적정임대료 진단</a><a href="/index/business/">업종 영업 허가신청 진단</a><div class="nav-sub__label">준비 중</div><a href="/index/cashflow/" class="is-preparing">현금흐름 진단</a><a href="/index/facility/" class="is-preparing">시설·설비 상태 점검</a><a href="/index/tenant/" class="is-preparing">임차인 안정성 진단</a><a href="/index/value/" class="is-preparing">건물 가치 범위 분석</a></div>
+      <div class="mobile-menu__sub" hidden><a href="/about-index/">지수 체계 소개</a><div class="nav-sub__label">지금 이용 가능</div><a href="/index/vacancy/">공실 수익화 평가 진단</a><a href="/index/smfi/">└ 본 평가 (3·4단계)</a><a href="/index/smfi/check/">└ 예비 진단 · 무료</a><a href="/index/rent/">적정임대료 진단</a><a href="/index/rent/check/">└ 임대료 비교 · 무료</a><a href="/index/business/">업종 영업 허가신청 진단</a><a href="/index/business/check/">└ 인허가 확인 · 무료</a><div class="nav-sub__label">준비 중</div><a href="/index/cashflow/" class="is-preparing">현금흐름 진단</a><a href="/index/facility/" class="is-preparing">시설·설비 상태 점검</a><a href="/index/tenant/" class="is-preparing">임차인 안정성 진단</a><a href="/index/value/" class="is-preparing">건물 가치 범위 분석</a></div>
       <button class="mobile-menu__group" aria-expanded="false">상품·가격 <span class="caret"></span></button>
       <div class="mobile-menu__sub" hidden><a href="/products/">상품 안내와 가격</a><a href="/samples/">샘플 결과지</a><a href="/products/onsite/">현장 점검</a><a href="/products/deep/">종합 심층 진단</a><a href="/apply/">신청하기</a></div>
       <button class="mobile-menu__group" aria-expanded="false">신뢰와 검증 <span class="caret"></span></button>
@@ -375,7 +377,8 @@
       </div>
     </div>
   </footer>
-<script src="/assets/js/main.js?v=83ec6c4b" defer></script>
+<script src="/assets/js/main.js?v=7e573857" defer></script>
+<script src="/assets/js/diagnostics.js?v=aa7892a6" defer></script>
 
 <!-- Cloudflare Web Analytics(쿠키 없는 방문 통계). 배포 후 대시보드에서 토큰을 발급받아 아래 주석을 해제하세요.
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "YOUR_TOKEN"}'></script> -->

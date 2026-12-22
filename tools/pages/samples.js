@@ -8,11 +8,18 @@ module.exports = (entry) => {
   <section class="dhero">
     <div class="container">
       <p class="eyebrow">샘플 결과지</p>
-      <h1 class="h-display" style="font-size:clamp(30px,3.8vw,44px);max-width:820px;">사기 전에,<br>받게 될 문서를 그대로 보세요</h1>
-      <p class="hero__sub" style="max-width:680px;">모든 결과지는 같은 뼈대 위에서 만들어집니다. 아래 여섯 요소가 그 공통 규격이고, 지수별 샘플에서 실제 지면을 확인하실 수 있습니다. 샘플의 수치는 전부 가상의 예시입니다.</p>
+      <h1 class="h-display" style="font-size:clamp(30px,3.8vw,44px);max-width:820px;">결정에 필요한 근거를<br>한 장부터 확인하세요</h1>
+      <p class="hero__sub" style="max-width:680px;">무료 진단은 입력과 결과를 담은 A4 요약본을 제공합니다. 정식 보고서는 근거와 판정, 한계와 다음 조치까지 담습니다. 샘플은 가상 조건으로 작성했습니다.</p>
     </div>
   </section>
 
+  <section class="ax-zone">
+    <div class="container">
+      <div class="ax-heading"><h2>내 조건으로 요약본 만들기</h2><a href="/samples/rent/">5쪽 샘플 바로 보기 →</a></div>
+      ${require('../partials/diagnostics').catalog()}
+      <p class="muted" style="margin-top:24px">각 진단 결과의 인쇄 버튼에서 프린터 또는 PDF 저장을 선택하세요. 무료 요약에는 정식 발행번호가 붙지 않습니다.</p>
+    </div>
+  </section>
   <section class="section section--alt">
     <div class="container">
       <div class="section-head reveal"><p class="eyebrow">리포트 공통 규격</p><h2 class="h1">모든 결과지의 여섯 요소</h2></div>

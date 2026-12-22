@@ -40,7 +40,7 @@
     } catch (_) {}
     send({
       e: 'pv', s: SID, p: location.pathname,
-      r: document.referrer || '', w: window.innerWidth || 0, f: first,
+      r: (function () { try { return new URL(document.referrer).origin; } catch (_) { return ''; } })(), w: window.innerWidth || 0, f: first,
     });
     // 어느 갈래의 글을 읽는지까지만 따로 센다
     var path = location.pathname;

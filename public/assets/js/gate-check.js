@@ -1,383 +1,256 @@
-/* BLANK SPACE INDEX — 영업 허가 관문 간이 확인
-   원칙(위음성 0):
-   · 안 되는 것을 된다고 말하지 않는다. 확정할 수 없는 값은 '통과'로 처리하지 않고 '확인 필요'로 남긴다
-   · 계산은 전부 이 브라우저 안에서 끝난다 — 서버로 보내지 않고 저장하지 않는다
-   · 공부(公簿) 기준의 사전 스크리닝이며 인허가를 보장하지 않는다. 최종 판단은 관할 행정청에 있다
-   · 수치의 출처와 기준시점은 화면 하단에 그대로 적는다 */
+/* SCPI 1.1 · 입력한 조건과 참고 기준만 대조한다.
+   대장·고시 도면·관할 회신을 조회할 수 없으므로 자동 허가/불가 판정을 하지 않는다. */
 (function () {
   'use strict';
-  var app = document.getElementById('gate-app');
+  const SEWAGE = {
+    food:['일반음식점',60], cafe:['휴게음식점 등',35], office:['사무소·일반 소매점·학원·미용원',15],
+    none:['공실·모름',null]
+  };
+  const PARK = {
+    amuse:['위락시설',100], sales:['판매·업무·의료·운동·문화집회시설',150],
+    nbh:['제1종·제2종 근린생활시설 · 숙박시설',200], etc:['그 밖의 건축물',300],
+    factory:['수련시설·공장',350], unknown:['모름·별도 기준 대상',null]
+  };
+  const BIZ = {
+    food:['일반음식점','food'], cafe:['휴게음식점·제과점','cafe'], shop:['일반 소매점','office'],
+    office:['사무소','office'], academy:['학원','office'], beauty:['미용원','office'], other:['그 밖·아직 미정',null]
+  };
+  const FLOORS = { b1:'지하층', f1:'지상 1층', up:'2층 이상' };
+  const YESNO = {yes:'예', no:'아니오', unknown:'모름'};
+  const ST = { ok:'특이 표기 없음', warn:'우선 확인', neutral:'추가 확인' };
+  const base = {
+    biz:'food', area:100, floor:'b1', door:'unknown', duplex:'no', illegal:'unknown',
+    useFrom:'nbh', useTo:'same', prev:'none', school:'unknown'
+  };
+  const fmt = (v, n=4) => v.toLocaleString('ko-KR',{maximumFractionDigits:n});
+  const optionsFrom = obj => Object.fromEntries(Object.entries(obj).map(([k,v])=> [k,v[0]]));
+  const fields = {
+    biz:['계획 업종',optionsFrom(BIZ)], area:['영업장 바닥면적 합계'],
+    floor:['영업장이 있는 층',FLOORS], door:['주 출입구와 외부 지면이 직접 이어지나요?',YESNO],
+    duplex:['내부 계단으로 연결된 복층인가요?',YESNO], illegal:['대장에 위반건축물 표기가 있나요?',YESNO],
+    useFrom:['현재 건축물대장 용도',optionsFrom(PARK)],
+    useTo:['변경 예정 용도',{same:'변경 없음',...optionsFrom(PARK)}],
+    prev:['직전 용도 · 오수량 비교',optionsFrom(SEWAGE)], school:['주변에 학교가 있나요?',YESNO]
+  };
+
+  function evaluate(s) {
+    if (!Number.isFinite(s.area) || s.area < 0.0001 || s.area > 1e6) {
+      return {error:'영업장 면적에 0.0001~1,000,000㎡ 범위의 숫자를 입력해 주세요.'};
+    }
+    const g = [];
+    function add(n,st,who,doc,note,ask) { g.push({n,st,who,doc,note,ask}); }
+    const [business, category] = BIZ[s.biz];
+    const biz = s.biz === 'other' ? '계획 중인 업종' : business;
+    const floor = FLOORS[s.floor], area = fmt(s.area,8) + '㎡';
+    const food = s.biz === 'food' || s.biz === 'cafe';
+    const before = PARK[s.useFrom], after = s.useTo === 'same' ? before : PARK[s.useTo];
+    const unknown = !before[1] || !after[1], change = !unknown && s.useFrom !== s.useTo && s.useTo !== 'same';
+
+    add('용도지역·조례','neutral','시·군·구 도시계획 부서','토지이용계획확인서',
+      '주소별 용도지역, 지구단위계획과 조례를 대조해야 합니다. 이 화면에서는 주소를 조회하지 않습니다.',
+      '이 주소의 용도지역과 지구단위계획에서 ' + biz + ' 영업에 어떤 제한이 있나요?');
+
+    add('건물 용도',change?'warn':'neutral','시·군·구 건축 부서','건축물대장·층별 평면도',
+      unknown ? '대장 용도나 변경 후 용도가 확정되지 않았습니다. 먼저 용도 분류를 확인하세요.'
+        : change ? before[0]+'에서 '+after[0]+'로 변경할 계획입니다. 주차·오수 기준도 함께 확인하세요.'
+        : '현재 선택한 용도는 '+before[0]+'입니다. 같은 분류 안에서도 업종별 세부 용도와 필요한 절차가 다를 수 있습니다.',
+      '해당 호실에서 '+biz+' 영업을 하려면 용도변경이나 대장 기재 변경이 필요한가요?');
+
+    add('위반건축물 표기',s.illegal==='yes'?'warn':s.illegal==='no'?'ok':'neutral',
+      '시·군·구 건축 부서','최신 건축물대장·시정 내역',
+      s.illegal==='yes' ? '위반건축물 표기가 있다고 답했습니다. 시정명령의 이행과 허가 제한 요청 여부를 먼저 확인하세요.'
+      : s.illegal==='no' ? '표기가 없다는 사용자 응답입니다. 대장 원본이나 실제 증축·구획 상태를 확인한 결과는 아닙니다.'
+      : '위반 표기 여부를 확인하지 못했습니다. 건축물대장과 현장 상태를 대조하세요.',
+      s.illegal==='no' ? '' : '위반 내역과 시정명령 이행 여부, 건축법 제79조에 따른 영업 제한 요청이 있는지 확인해 주시겠습니까?');
+
+    const old = SEWAGE[s.prev][1], now = category && SEWAGE[category][1];
+    const rising = old && now && now > old;
+    let water = '업종이 정해지지 않아 산정량을 표시하지 않습니다.';
+    if (now) {
+      water = area+' × 하루 '+now+'L/㎡를 적용한 예시는 하루 '+fmt(s.area*now,2)+'L입니다. ';
+      if (old) water += '직전 용도와 비교해 '+(old===now?'같습니다. ': '하루 '+fmt(Math.abs(now-old)*s.area,2)+'L '+(rising?'증가':'감소')+'합니다. ');
+      water += '실제 적용 면적과 세부 업종, 옥외영업장 및 공공하수도 연결 여부를 확인하세요. 정화조 처리대상인원은 별도 산정합니다.';
+    }
+    add('정화조·오수',rising?'warn':'neutral','시·군·구 하수 담당','시설 신고서·건물 전체 산정표',
+      water,'현재 용도를 '+biz+'으로 바꿨을 때 건물 전체 오수 처리량과 정화조 처리대상인원에 여유가 있나요?');
+
+    let park = unknown ? '용도 분류를 확정한 뒤 추가 주차 수요를 계산하세요.' : '현재 입력된 대분류에 변화가 없습니다. 세부 용도와 조례상 기준을 확인하세요.';
+    let more = false;
+    if (change) {
+      const from = s.area/before[1], to = s.area/after[1];
+      more = to > from;
+      park = '시설면적을 입력 면적과 같다고 가정한 단순 비교입니다. '+before[1]+'㎡당 1대에서 '+after[1]+'㎡당 1대로 바뀌면 '+
+        fmt(from,3)+'대 → '+fmt(to,3)+'대입니다. 실제 의무 대수는 세부 용도, 공용면적, 조례, 건물 전체 합산과 끝수 처리에 따라 달라집니다.';
+    }
+    add('주차',more?'warn':'neutral','시·군·구 주차 담당','부설주차장 도면·설치 현황',
+      park,'계획 용도에 맞는 시설면적과 조례 기준으로 산정할 때 주차장을 추가 확보해야 하나요?');
+
+    let flag='neutral', fire, ask;
+    if (food) {
+      const threshold = s.floor==='b1'?66:100;
+      const above = s.area >= threshold;
+      const near = Math.abs(s.area-threshold)<0.00000001 && s.area!==threshold;
+      const intro = floor+' 영업장 면적은 '+area+'입니다. '+(above?'면적 기준('+threshold+'㎡ 이상)에 해당합니다. ':'입력값이 '+threshold+'㎡ 미만입니다. ');
+      if (!above) {
+        fire = intro+'신고 면적과 실제 영업장 바닥면적 합계가 일치하는지, 다른 소방·피난 요건이 있는지 확인하세요.';
+        ask = '도면상 면적과 층을 기준으로 다중이용업에 해당하나요? 별도로 필요한 피난 시설은 무엇인가요?';
+      } else if (s.duplex==='yes') {
+        flag='warn';
+        fire=intro+'내부 계단으로 연결된 복층으로 답했습니다. 출입구가 외부 지면에 연결되더라도 복층 관련 규정을 먼저 검토하세요.';
+        ask='내부 계단이 있는 복층에서 다중이용업 해당 여부와 완비증명에 필요한 시설을 확인해 주시겠습니까?';
+      } else if (s.door==='unknown' || s.duplex==='unknown') {
+        fire=intro+'주 출입구의 외부 지면 직접 연결 여부 또는 내부 계단 구조가 미확인입니다. 도면과 출입구 사진으로 예외 적용 여부를 확인하세요.';
+        ask='주 출입구가 외부 지면과 직접 연결되는지, 내부 계단과 층 구조를 고려하면 다중이용업 제외 조건이 적용되는지 확인해 주시겠습니까?';
+      } else if (s.door==='yes') {
+        fire=intro+'외부 지면과 직접 연결된 주 출입구가 있다고 답했습니다. '+(s.floor==='f1'?'1층 출입구와 실제 동선을':'층 표기와 별도로 지상과 직접 접하는 층인지')+' 도면에서 검토해야 합니다.';
+        ask='출입구, 층의 지면 접촉과 내부 구조를 확인했을 때 다중이용업 제외 조건에 해당하나요?';
+      } else {
+        flag='warn';
+        fire=intro+'주 출입구가 외부 지면과 직접 연결되지 않는다고 답했습니다. 공사 전에 다중이용업 해당 여부와 안전시설을 확인하세요.';
+        ask='주 출입구가 외부 지면과 바로 연결되지 않습니다. 안전시설 설치신고와 완비증명이 필요한가요?';
+      }
+      if (near) fire+=' 화면 표시는 반올림되며 비교에는 입력 원값을 씁니다.';
+    } else {
+      fire = s.biz==='academy' ? '학원은 수용인원과 같은 건물의 다른 시설을 추가 확인해야 합니다.' : '업종별 적용 기준과 건물 전체의 소방·피난 요건을 확인하세요.';
+      ask=biz+'에 적용되는 소방·피난 시설 기준과 추가로 제출할 자료가 무엇인가요?';
+    }
+    add('소방·피난',flag,'관할 소방서','층별 평면도·출입구 사진',fire, floor+' '+area+'입니다. '+ask);
+
+    add('학교 주변 제한',s.school==='yes'?'warn':'neutral','교육지원청','교육환경보호구역 고시 도면',
+      '학교 인접 여부는 사용자가 입력한 정보입니다. 학교 경계와 출입문, 설립예정지를 포함한 고시 도면으로 보호구역을 확인하세요.',
+      '이 주소가 교육환경보호구역에 포함되나요? '+biz+' 영업은 금지 또는 심의 대상인가요?');
+    add('지역 개별 규정','neutral','시·군·구 영업 담당','업종별 신고서·자치법규',
+      '세부 업태와 지역이 정해져야 적용 조례와 신고 서류를 확인할 수 있습니다.',
+      biz+' 영업에 적용되는 추가 요건, 관할 부서와 구비 서류를 알려 주시겠습니까?');
+
+    return {g,food,summary:business+' · '+floor+' · '+area};
+  }
+  if (typeof module !== 'undefined' && module.exports) { module.exports={evaluate,base}; return; }
+  const app = document.getElementById('gate-app');
   if (!app) return;
 
-  /* ───────── 기준값 ─────────
-     오수발생량 — 환경부고시 제2025-165호(2025. 10. 1. 시행) 별표, 1일 오수발생량 L/㎡
-     주차 분모 — 「주차장법 시행령」 별표 1, 법제처 찾기쉬운 생활법령정보 2026. 10. 15. 기준시점 */
-  var SEWAGE = {
-    food:   { t: '일반음식점', v: 60 },
-    cafe:   { t: '휴게음식점·제과점', v: 35 },
-    office: { t: '사무소·소매점·학원·미용원', v: 15 },
-    none:   { t: '공실·모름', v: null },
-  };
-  var PARK = {
-    amuse:  { t: '위락시설', v: 100 },
-    sales:  { t: '판매·업무·의료·운동·문화집회시설', v: 150 },
-    nbh:    { t: '제1종·제2종 근린생활시설 · 숙박시설', v: 200 },
-    etc:    { t: '그 밖의 건축물', v: 300 },
-    factory:{ t: '수련시설 · 공장', v: 350 },
-    unknown:{ t: '모름', v: null },
-  };
-  var BIZ = {
-    food:  { t: '일반음식점', sew: 'food',   multi: true },
-    cafe:  { t: '휴게음식점 · 제과점', sew: 'cafe', multi: true },
-    shop:  { t: '소매점', sew: 'office', multi: false },
-    office:{ t: '사무소', sew: 'office', multi: false },
-    academy:{ t: '학원', sew: 'office', multi: 'capacity' },
-    beauty:{ t: '미용원', sew: 'office', multi: false },
-    other: { t: '그 밖 · 아직 미정', sew: null, multi: 'unknown' },
-  };
-
-  var S = {
-    biz: 'food', area: 100, floor: 'b1', door: 'unknown', duplex: 'no',
-    useFrom: 'nbh', useTo: 'same', prev: 'none', illegal: 'unknown', school: 'unknown',
-  };
-
-  var ST = {
-    ok:      ['CLEAR', '공부 기준 통과'],
-    warn:    ['CONDITIONAL', '조건 충족 시 가능'],
-    neutral: ['UNVERIFIED', '확인 필요'],
-    fail:    ['BLOCK', '결격'],
-  };
-
-  function num(v, d) { var n = parseFloat(String(v).replace(/[^0-9.]/g, '')); return isFinite(n) ? n : d; }
-  function cars(area, denom) { return denom ? area / denom : null; }
-  function fmt(n, dg) { return (Math.round(n * Math.pow(10, dg || 0)) / Math.pow(10, dg || 0)).toLocaleString('ko-KR'); }
-
-  /* ───────── 관문 판정 ───────── */
-  function gates() {
-    var b = BIZ[S.biz], g = [];
-    var bizName = b.t;
-    var floorT = S.floor === 'b1' ? '지하층' : S.floor === 'f1' ? '지상 1층' : '2층 이상';
-
-    /* 1 — 용도지역·조례 */
-    g.push({
-      n: '용도지역·조례', st: 'neutral',
-      p: ['용도지역과 지구단위계획, 지방자치단체 조례는 주소마다 다르고 이 화면의 입력만으로는 확인할 수 없습니다. 같은 건물·같은 면적이라도 지역에 따라 허용 업종이 달라집니다.'],
-      ask: '이 주소의 용도지역에서 ' + bizName + ' 영업이 허용되는지, 지구단위계획이나 조례로 제한되는 업종이 있는지 확인 부탁드립니다.',
-    });
-
-    /* 2 — 건물 용도 */
-    var changing = S.useTo !== 'same' && S.useTo !== S.useFrom;
-    if (S.useFrom === 'unknown') {
-      g.push({
-        n: '건물 용도', st: 'neutral',
-        p: ['건축물대장의 용도를 모르는 상태입니다. 대장 용도는 정부24나 세움터에서 바로 열람할 수 있고, 이 관문의 출발점입니다.'],
-        ask: '건축물대장상 이 호실의 용도가 무엇인지, ' + bizName + ' 영업에 용도변경이 필요한지 확인 부탁드립니다.',
-      });
-    } else if (changing) {
-      g.push({
-        n: '건물 용도', st: 'warn',
-        p: [PARK[S.useFrom].t + '에서 ' + PARK[S.useTo].t + '으로 용도를 바꾸는 상황입니다. 용도변경은 그 자체로 끝나지 않고 <b>주차와 정화조를 다시 계산하게 만듭니다</b> — 아래 두 관문이 이 변경에 따라 움직입니다.'],
-        ask: PARK[S.useFrom].t + '을 ' + PARK[S.useTo].t + '으로 용도변경할 때 필요한 절차와 추가로 요구되는 사항을 알려 주시기 바랍니다.',
-      });
-    } else {
-      g.push({
-        n: '건물 용도', st: 'neutral',
-        p: ['용도변경 없이 현재 용도(' + PARK[S.useFrom].t + ') 그대로 쓰시는 경우입니다. 다만 업종별로 허용되는 세부 용도는 조례와 관할 해석에 따라 달라져, 대장 용도가 같다는 사실만으로 통과로 처리하지 않습니다.'],
-        ask: '현재 대장 용도인 ' + PARK[S.useFrom].t + ' 상태에서 ' + bizName + ' 영업 신고가 가능한지 확인 부탁드립니다.',
-      });
-    }
-
-    /* 3 — 위반건축물 표기 */
-    if (S.illegal === 'yes') {
-      g.push({
-        n: '위반건축물 표기', st: 'warn',
-        p: ['대장에 위반건축물로 표기된 상태입니다. 「건축법」 제79조 제2항은 허가권자가 시정명령을 받고 이행하지 않은 건축물에 대해 다른 법령에 따른 영업이나 그 밖의 행위의 허가·면허·인가·등록·지정 등을 하지 않도록 요청할 수 있게 하고 있어, <b>영업 인허가가 막힐 수 있는 관문</b>입니다.',
-            '표기 자체보다 시정명령의 이행 여부가 기준입니다. 위반 부분이 내 호실과 무관하더라도 같은 건축물이면 영향을 받을 수 있으니, 해소 계획과 부담 주체를 계약 조건에 적어 두시는 편이 안전합니다.'],
-        ask: '이 건축물의 위반 내용과 시정명령 이행 여부, 그리고 「건축법」 제79조 제2항에 따라 영업 인허가가 제한되는 상태인지 확인 부탁드립니다.',
-      });
-    } else if (S.illegal === 'no') {
-      g.push({
-        n: '위반건축물 표기', st: 'ok',
-        p: ['대장에 위반건축물 표기가 없는 상태입니다. 대장 기준의 통과이며, 현장이 대장과 다르면 결과도 달라집니다 — 무단 증축이나 가설물은 대장에 아직 반영되지 않은 경우가 있습니다.'],
-        ask: '',
-      });
-    } else {
-      g.push({
-        n: '위반건축물 표기', st: 'neutral',
-        p: ['건축물대장 첫 장 우측 상단의 위반건축물 표기를 확인하지 못한 상태입니다. 정부24에서 대장을 열람하면 바로 보입니다.'],
-        ask: '이 건축물에 위반건축물 표기나 진행 중인 시정명령이 있는지 확인 부탁드립니다.',
-      });
-    }
-
-    /* 4 — 정화조·오수 */
-    var sewNew = b.sew ? SEWAGE[b.sew].v : null;
-    var sewOld = SEWAGE[S.prev].v;
-    if (sewNew == null) {
-      g.push({
-        n: '정화조·오수', st: 'neutral',
-        p: ['업종이 정해지면 1㎡당 1일 오수발생량이 정해지고, 거기에 면적을 곱한 값이 이 호실의 산정량이 됩니다. 업종을 먼저 정하셔야 계산이 됩니다.'],
-        ask: '이 건물에 설치된 개인하수처리시설의 종류와 신고 용량, 현재 입주 용도들로 산정되는 오수발생량의 합계를 알려 주시기 바랍니다.',
-      });
-    } else {
-      var litNew = sewNew * S.area;
-      var lines = ['' + bizName + '은 1일 오수발생량이 1㎡당 ' + sewNew + '리터로 산정됩니다. ' + fmt(S.area, 1) + '㎡면 이 호실의 산정량은 <b>1일 ' + fmt(litNew) + '리터</b>입니다.'];
-      var st4 = 'neutral';
-      if (sewOld != null) {
-        var litOld = sewOld * S.area;
-        var diff = litNew - litOld;
-        if (diff > 0) {
-          lines.push('직전 용도(' + SEWAGE[S.prev].t + ', ' + sewOld + '리터)보다 <b>1일 ' + fmt(diff) + '리터 늘어납니다</b>' +
-            (sewOld > 0 ? ' — 약 ' + fmt(litNew / litOld, 1) + '배' : '') + '. 늘어난 양이 건물에 설치된 용량 안에 들어가는지가 이 관문의 전부입니다.');
-          st4 = 'warn';
-        } else if (diff < 0) {
-          lines.push('직전 용도(' + SEWAGE[S.prev].t + ', ' + sewOld + '리터)보다 오히려 줄어듭니다. 용량 측면에서는 유리한 방향이지만, 건물 전체 합계는 다른 호실의 용도에도 달려 있어 통과로 확정하지 않습니다.');
-        } else {
-          lines.push('직전 용도와 산정 기준이 같아 이 호실의 산정량은 달라지지 않습니다.');
-        }
-      }
-      lines.push('용량은 호실이 아니라 <b>건물 단위로 공유</b>됩니다. 같은 건물에 이미 음식점이 있다는 사실은 가능하다는 근거가 아니라 남은 여유가 줄었다는 신호입니다. 면적도 계약서 숫자가 아니라 공용부분을 제외한 기준으로 셉니다.');
-      g.push({
-        n: '정화조·오수', st: st4, p: lines,
-        ask: '이 건물에 설치된 개인하수처리시설의 신고 용량과, 현재 입주 용도들의 오수발생량 합계에 ' + bizName + ' ' + fmt(S.area, 1) + '㎡(1일 ' + fmt(litNew) + '리터)를 더해도 용량 안에 들어오는지 확인 부탁드립니다.',
-      });
-    }
-
-    /* 5 — 주차 */
-    if (!changing) {
-      g.push({
-        n: '주차', st: 'neutral',
-        p: ['용도변경이 없으면 「주차장법 시행령」 제6조 제4항의 추가 확보 산정은 발생하지 않습니다. 다만 설치기준은 지방자치단체 조례로 2분의 1 범위에서 강화·완화될 수 있어, 조례 기준으로 다시 확인해야 합니다.'],
-        ask: '이 자리에서 용도변경 없이 영업할 때 부설주차장 추가 확보 의무가 없는지, 관할 조례의 설치기준을 알려 주시기 바랍니다.',
-      });
-    } else if (PARK[S.useFrom].v == null || PARK[S.useTo].v == null) {
-      g.push({
-        n: '주차', st: 'neutral',
-        p: ['변경 전·후 용도가 정해지면 면적을 용도별 분모로 나눠 요구 대수를 계산할 수 있습니다. 확보해야 하는 양은 변경 후 전부가 아니라 <b>변경 전과의 차이</b>입니다.'],
-        ask: '용도변경 시 추가로 확보해야 하는 부설주차장 대수를 관할 조례 기준으로 산정해 주시기 바랍니다.',
-      });
-    } else {
-      var cOld = cars(S.area, PARK[S.useFrom].v), cNew = cars(S.area, PARK[S.useTo].v);
-      var dC = cNew - cOld;
-      var p5 = ['「주차장법 시행령」 별표 1의 분모로 나누면 ' + PARK[S.useFrom].t + '은 ' + PARK[S.useFrom].v + '㎡당 1대, ' +
-        PARK[S.useTo].t + '은 ' + PARK[S.useTo].v + '㎡당 1대입니다. ' + fmt(S.area, 1) + '㎡를 각각 나누면 <b>' +
-        fmt(cOld, 2) + '대 → ' + fmt(cNew, 2) + '대</b>로 산정됩니다.'];
-      if (dC > 0) {
-        p5.push('같은 시행령 제6조 제4항에 따라 그 차이인 <b>약 ' + fmt(dC, 2) + '대</b>를 추가로 확보해야 합니다. 끝수 처리와 복합용도 합산 방식은 관할 기준을 따릅니다. 차이가 한 대뿐이어도 둘 자리가 없으면 계획은 거기서 멈춥니다.');
-      } else {
-        p5.push('변경 후 요구 대수가 늘지 않아 추가 확보 의무는 발생하지 않는 방향입니다. 다만 조례로 기준이 강화될 수 있어 통과로 확정하지 않습니다.');
-      }
-      p5.push('대지 안에 자리가 없으면 부설주차장 규모가 300대 이하일 때 부지 인근에 설치하는 길이 있고, 인근의 범위는 시·군·구 조례가 정합니다.');
-      g.push({
-        n: '주차', st: dC > 0 ? 'warn' : 'neutral', p: p5,
-        ask: PARK[S.useFrom].t + '을 ' + PARK[S.useTo].t + '으로 바꿀 때 ' + fmt(S.area, 1) + '㎡ 기준으로 추가 확보해야 하는 주차 대수가 몇 대인지, 인근 설치가 가능한 범위는 어디까지인지 확인 부탁드립니다.',
-      });
-    }
-
-    /* 6 — 소방·피난 (다중이용업) */
-    var thr = S.floor === 'b1' ? 66 : 100;
-    if (b.multi === true) {
-      var exempt = (S.floor === 'f1') && S.door === 'yes' && S.duplex === 'no';
-      if (S.area >= thr) {
-        if (exempt) {
-          g.push({
-            n: '소방·피난', st: 'warn',
-            p: ['면적은 기준(' + thr + '㎡)을 넘지만, 「다중이용업소의 안전관리에 관한 특별법 시행령」 제2조제1호가목 단서의 제외 대상에 들어갈 수 있는 구조입니다 — 지상 1층이고 주된 출입구가 건축물 외부의 지면과 직접 연결되며 내부계단 복층이 아닌 경우입니다.',
-                '다만 면적 산정은 계약서 숫자가 아니라 공용 계단·복도를 제외한 영업장 기준이고, 출입구가 내부 복도나 로비를 거치는지는 도면으로 판단합니다. 기준선 근처라면 관할에 맞춰 보셔야 합니다.'],
-            ask: '영업장 ' + fmt(S.area, 1) + '㎡, 지상 1층, 주된 출입구가 외부 지면과 직접 연결된 구조에서 ' + bizName + '이 다중이용업에 해당하는지, 안전시설등 완비증명이 필요한지 확인 부탁드립니다.',
-          });
-        } else {
-          g.push({
-            n: '소방·피난', st: 'warn',
-            p: ['같은 시행령 제2조제1호가목은 휴게음식점·제과점·일반음식점의 영업장 바닥면적 합계가 <b>100㎡ 이상</b>(영업장이 지하층이면 <b>66㎡ 이상</b>)이면 다중이용업으로 봅니다. ' +
-                floorT + '에 ' + fmt(S.area, 1) + '㎡이면 <b>기준선을 넘습니다</b>.',
-                S.floor === 'b1'
-                  ? '지하층은 면제 단서(지상 1층 또는 지상과 직접 접하는 층 + 외부 지면과 직접 연결된 주된 출입구)를 쓸 수 없고, 같은 시행령 [별표 1의2]는 간이스프링클러설비 설치 대상으로 지하층에 설치된 영업장을 들고 있습니다. 공사의 성격이 지상과 달라집니다.'
-                  : (S.duplex === 'yes'
-                      ? '내부계단으로 연결된 복층구조는 가목 단서의 제외 대상에서 아예 빠져 있어, 1층에 걸쳐 있고 각 층에 외부 출입구가 있어도 다중이용업에 해당한다는 것이 법제처 해석(안건번호 23-1156, 2024. 1. 22. 회신)입니다.'
-                      : '2층 이상은 면제 단서의 대상이 아닙니다. 단서는 지상 1층 또는 지상과 직접 접하는 층만 대상으로 하므로, 면적 기준을 넘으면 그대로 해당됩니다.'),
-                '해당되면 공사 전에 소방서에 안전시설등 설치신고를 하고, 안전시설등 완비증명서를 받은 뒤 관계기관의 허가·등록·신고를 거치는 순서가 됩니다. 증명서에는 영업장 설치층과 사용면적, <b>구획된 실의 수</b>가 적히므로 칸막이를 다 세운 뒤에 상의하면 다시 뜯는 공사가 됩니다.'],
-            ask: '영업장 ' + floorT + ' ' + fmt(S.area, 1) + '㎡에서 ' + bizName + '을 하려 합니다. 다중이용업 해당 여부와 설치해야 하는 안전시설등, 설치신고 절차를 확인 부탁드립니다.',
-          });
-        }
-      } else {
-        g.push({
-          n: '소방·피난', st: 'neutral',
-          p: [floorT + ' 기준선은 ' + thr + '㎡이고 입력하신 면적은 ' + fmt(S.area, 1) + '㎡로 <b>기준선 아래</b>입니다. 이대로면 가목의 면적 요건에 닿지 않습니다.',
-              '다만 면적은 「건축법 시행령」 제119조제1항제3호에 따라 산정한 영업장 바닥면적이고, 계약서나 분양 자료의 임대 면적과 다를 수 있습니다. 기준선과의 차이가 ' + fmt(thr - S.area, 1) + '㎡뿐이어서 통과로 확정하지 않습니다.'],
-          ask: '영업장 ' + floorT + ' ' + fmt(S.area, 1) + '㎡로 ' + bizName + '을 하려 합니다. 영업장 바닥면적 산정 기준으로도 다중이용업 기준선 아래인지 확인 부탁드립니다.',
-        });
-      }
-    } else if (b.multi === 'capacity') {
-      g.push({
-        n: '소방·피난', st: 'neutral',
-        p: ['학원은 면적이 아니라 <b>수용인원</b>이 기준이고, 같은 건축물에 다른 다중이용업이나 학원이 함께 있는지에 따라서도 달라집니다. 이 화면의 입력만으로는 판단하지 않습니다.'],
-        ask: '학원 ' + fmt(S.area, 1) + '㎡를 계획하고 있습니다. 수용인원 기준으로 다중이용업에 해당하는지, 같은 건축물의 다른 영업장이 판단에 영향을 주는지 확인 부탁드립니다.',
-      });
-    } else if (b.multi === 'unknown') {
-      g.push({
-        n: '소방·피난', st: 'neutral',
-        p: ['업종이 정해지면 다중이용업 해당 여부를 볼 수 있습니다. 음식점 계열은 면적과 층, 주된 출입구의 구조로 갈리고, 노래연습장·PC방·목욕장 등은 업종 자체가 열거되어 있습니다.'],
-        ask: '계획 중인 업종이 다중이용업에 해당하는지, 해당되면 어떤 안전시설등이 필요한지 확인 부탁드립니다.',
-      });
-    } else {
-      g.push({
-        n: '소방·피난', st: 'neutral',
-        p: [bizName + '은 음식점 계열의 면적·층 기준이 그대로 적용되는 업종이 아닙니다. 다만 건물 전체의 소방 기준과 피난 동선은 별개로 적용되고, 용도변경이 끼면 소방 기준이 함께 올라오는 경우가 많습니다.'],
-        ask: bizName + ' 영업에 적용되는 소방시설 기준과 피난 요건, 용도변경에 따라 추가되는 소방 기준이 있는지 확인 부탁드립니다.',
-      });
-    }
-
-    /* 7 — 학교 주변 제한 */
-    if (S.school === 'yes') {
-      g.push({
-        n: '학교 주변 제한', st: 'warn',
-        p: ['교육환경보호구역 안이거나 경계 근처입니다. 기준점이 둘입니다 — 절대보호구역은 <b>학교출입문에서 직선거리 50미터</b>, 상대보호구역은 <b>학교경계등에서 직선거리 200미터</b>입니다. 재는 출발점이 다르니 지도에서 직접 재 본 숫자로 판단하지 마시고 교육감이 고시한 도면을 보셔야 합니다.',
-            '금지되는 행위와 시설은 「교육환경 보호에 관한 법률」 제9조에 열거되어 있고, 상대보호구역에서는 심의를 거쳐 허용되는 경우가 있습니다.'],
-        ask: '이 주소가 교육환경보호구역에 포함되는지, 절대보호구역인지 상대보호구역인지, 그리고 ' + bizName + ' 영업이 금지 또는 심의 대상인지 고시 도면 기준으로 확인 부탁드립니다.',
-      });
-    } else if (S.school === 'no') {
-      g.push({
-        n: '학교 주변 제한', st: 'neutral',
-        p: ['주변에 학교가 없다고 보신 상태입니다. 다만 유치원과 특수학교, 신설 예정 학교까지 포함되고 기준점이 학교출입문과 학교용지 경계로 나뉘어 있어, 체감 거리로는 멀어 보이는 자리도 구역에 걸리는 경우가 있습니다. 통과로 확정하지 않습니다.'],
-        ask: '이 주소가 교육환경보호구역에 포함되지 않는지 고시 도면으로 확인 부탁드립니다.',
-      });
-    } else {
-      g.push({
-        n: '학교 주변 제한', st: 'neutral',
-        p: ['학교 인접 여부를 확인하지 못한 상태입니다. 교육환경보호구역은 교육감이 설정·고시하므로 관할 교육지원청에서 도면으로 확인하는 것이 가장 빠릅니다.'],
-        ask: '이 주소가 교육환경보호구역에 포함되는지, 포함되면 ' + bizName + '이 제한 대상인지 확인 부탁드립니다.',
-      });
-    }
-
-    /* 8 — 지역 개별 규정 */
-    g.push({
-      n: '지역 개별 규정', st: 'neutral',
-      p: ['자치법규는 지역마다 다르고 개정도 잦습니다. 같은 업종이 어떤 구에서는 되고 옆 구에서는 조건이 붙습니다. 조례 자료가 확보되지 않은 지역은 이 관문을 통과로 처리하지 않고 확인 필요로 남깁니다.'],
-      ask: '이 주소에 적용되는 조례 중 ' + bizName + ' 영업에 추가 조건을 두는 규정이 있는지 확인 부탁드립니다.',
-    });
-
-    return g;
+  function field([key,[title,options]]) {
+    const el = key==='area'
+      ? '<input class="wiz__input" type="number" data-s="area" inputmode="decimal" value="100" min="0.0001" max="1000000" step="any" required><b>㎡</b>'
+      : '<select class="wiz__input" data-s="'+key+'">'+Object.entries(options).map(([value,text])=>
+         '<option value="'+value+'"'+ (value===base[key]?' selected':'')+'>'+text+'</option>').join('')+'</select>';
+    return '<label class="calc-fld"><span class="calc-fld__lbl">'+title+'</span><span class="calc-fld__in">'+el+'</span></label>';
   }
+  app.innerHTML = `<div class="calc">
+    <div class="calc__in">
+      <div class="calc__head"><p class="eyebrow">01 &nbsp; 업종과 영업장 조건</p></div>
+      <div class="calc__grid">${Object.entries(fields).map(field).join('')}</div>
+      <p class="calc__note">초기값은 가상의 예시입니다. 확인하지 못한 조건은 ‘모름’을 선택하세요. 면적은 영업장 기준으로 입력하며 주차와 오수 산정에는 다른 면적이 적용될 수 있습니다.</p>
+      <div class="rg-actions"><button type="button" class="btn btn--ghost btn--sm" id="gate-reset">예시 복원</button><a class="link-arrow" href="#gate-result">여덟 관문 보기</a></div>
+      <p class="rg-message" role="status"></p>
+    </div>
+    <div class="calc__out" id="gate-result" tabindex="-1"></div>
+  </div>`;
 
-  /* ───────── 화면 ───────── */
-  function sel(key, label, opts) {
-    return '<label class="calc-fld"><span class="calc-fld__lbl">' + label + '</span>' +
-      '<span class="calc-fld__in"><select class="wiz__input" data-s="' + key + '">' +
-      opts.map(function (o) {
-        return '<option value="' + o[0] + '"' + (S[key] === o[0] ? ' selected' : '') + '>' + o[1] + '</option>';
-      }).join('') + '</select></span></label>';
-  }
-
+  const output=app.querySelector('#gate-result'), area = app.querySelector('[data-s="area"]');
+  let example=true;
   function render() {
-    var G = gates();
-    var tally = { ok: 0, warn: 0, neutral: 0, fail: 0 };
-    G.forEach(function (x) { tally[x.st]++; });
-    var asks = G.filter(function (x) { return x.ask; });
-
-    app.innerHTML =
-      '<div class="calc">' +
-      '<div class="calc__in">' +
-        '<div class="calc__head"><p class="eyebrow">조건 입력</p></div>' +
-        '<div class="calc__grid">' +
-          sel('biz', '하려는 업종', Object.keys(BIZ).map(function (k) { return [k, BIZ[k].t]; })) +
-          '<label class="calc-fld"><span class="calc-fld__lbl">영업장 면적</span><span class="calc-fld__in">' +
-            '<input class="wiz__input" type="number" inputmode="decimal" data-s="area" value="' + S.area + '" min="0" step="0.1"><b>㎡</b></span></label>' +
-          sel('floor', '영업장이 있는 층', [['b1', '지하층'], ['f1', '지상 1층'], ['up', '2층 이상']]) +
-          sel('door', '주된 출입구가 건물 외부 지면과 직접 연결되나요', [['yes', '예'], ['no', '아니오 — 내부 복도·로비를 거칩니다'], ['unknown', '모름']]) +
-          sel('duplex', '내부계단으로 연결된 복층인가요', [['no', '아니오'], ['yes', '예']]) +
-          sel('illegal', '대장에 위반건축물 표기가 있나요', [['no', '없습니다'], ['yes', '있습니다'], ['unknown', '모름']]) +
-          sel('useFrom', '현재 대장 용도', Object.keys(PARK).map(function (k) { return [k, PARK[k].t]; })) +
-          sel('useTo', '바꾸려는 용도', [['same', '변경 없음']].concat(Object.keys(PARK).filter(function (k) { return k !== 'unknown'; }).map(function (k) { return [k, PARK[k].t]; }))) +
-          sel('prev', '직전에 쓰던 용도 (정화조 비교용)', Object.keys(SEWAGE).map(function (k) { return [k, SEWAGE[k].t]; })) +
-          sel('school', '주변에 학교가 있나요 (직선 200m 안)', [['no', '없습니다'], ['yes', '있습니다·가까워 보입니다'], ['unknown', '모름']]) +
-        '</div>' +
-        '<p class="calc__note">모르는 항목은 <b>모름</b>으로 두셔도 됩니다. 그만큼 확인 필요로 남을 뿐이고, 모름을 통과로 바꾸지는 않습니다.</p>' +
-      '</div>' +
-
-      '<div class="calc__out">' +
-        '<div class="calc__tally">' +
-          '<div><b style="color:var(--v-ok)">' + tally.ok + '</b><span>공부 기준 통과</span></div>' +
-          '<div><b style="color:var(--v-warn)">' + tally.warn + '</b><span>조건 충족 시 가능</span></div>' +
-          '<div><b style="color:var(--v-neutral)">' + tally.neutral + '</b><span>확인 필요</span></div>' +
-          '<div><b style="color:var(--v-fail)">' + tally.fail + '</b><span>결격</span></div>' +
-        '</div>' +
-
-        '<div class="calc__gates">' +
-          G.map(function (x, i) {
-            return '<div class="calc-gate">' +
-              '<span class="calc-gate__st calc-gate__st--' + x.st + '">' + ST[x.st][0] + '</span>' +
-              '<div><b class="calc-gate__ttl">' + (i + 1) + '. ' + x.n + ' <span class="muted" style="font-weight:500;font-size:12.5px">· ' + ST[x.st][1] + '</span></b>' +
-              x.p.map(function (t) { return '<p>' + t + '</p>'; }).join('') +
-              (x.ask ? '<div class="calc-gate__ask"><span>관할에 이렇게 물어보세요</span>' + x.ask + '</div>' : '') +
-              '</div></div>';
-          }).join('') +
-        '</div>' +
-
-        '<div class="calc__equiv">' +
-          '<div class="calc__equiv-head"><h3>관할에 물어볼 질문 ' + asks.length + '개</h3>' +
-            '<button class="btn btn--ghost btn--sm" type="button" id="gate-copy">질문 전체 복사</button></div>' +
-          '<p class="calc__equiv-sub">그대로 읽거나 민원 창구에 붙여 넣으시면 됩니다. 건축물대장과 평면도를 같이 들고 가시면 대화가 짧아집니다.</p>' +
-        '</div>' +
-
-        '<div class="calc__limit">' +
-          '<p><b>공부 기준 사전 스크리닝 · 관할 제출용 아님</b> — 이 확인은 입력하신 값을 사실로 전제한 산술과 조문 대조이며, 인허가를 보장하지 않습니다. 인허가의 최종 판단 권한은 언제나 관할 행정청에 있습니다. 안 되는 것을 된다고 말하지 않기 위해, 확정할 수 없는 항목은 통과로 처리하지 않고 확인 필요로 남깁니다.</p>' +
-        '</div>' +
-
-        '<div class="calc__cta">' +
-          '<a class="btn btn--primary" href="/apply/?index=business" data-kpi="업종 허가 진단 신청 · 간이 체험">관할 확인까지 포함한 진단 신청</a>' +
-          '<a class="btn btn--ghost" href="/index/business/">관문 여덟 개 설명 보기</a>' +
-        '</div>' +
-
-        '<div class="calc__cmp">' +
-          '<span class="lbl">이 화면이 쓴 기준과 출처</span>' +
-          '<p>· 오수발생량 — 환경부 고시 「건축물의 용도별 오수발생량 및 정화조 처리대상인원 산정방법」 별표 [시행 2025. 10. 1.] [환경부고시 제2025-165호]<br>' +
-          '· 주차 설치기준 — 「주차장법 시행령」 별표 1 및 제6조 제4항, 법제처 찾기쉬운 생활법령정보 화면 표시 기준시점 2026. 10. 15.<br>' +
-          '· 다중이용업 — 「다중이용업소의 안전관리에 관한 특별법 시행령」 제2조제1호가목 및 [별표 1의2](개정 2020. 12. 1.), 법제처 법령해석 23-0149(2023. 5. 11.)·23-1156(2024. 1. 22.)<br>' +
-          '· 위반건축물 — 「건축법」 제79조 [시행 2026. 11. 12.] [법률 제21880호]<br>' +
-          '· 학교 주변 — 「교육환경 보호에 관한 법률」 [시행 2026. 6. 3.] [법률 제21148호] 제9조<br>' +
-          '조문과 기준은 개정될 수 있습니다. 계약이나 신청 전에 국가법령정보센터의 현행 조문과 관할 조례를 함께 확인하시기 바랍니다.</p>' +
-        '</div>' +
-      '</div>' +
-      '</div>';
-
-    var copy = document.getElementById('gate-copy');
-    if (copy) {
-      copy.addEventListener('click', function () {
-        var txt = asks.map(function (x, i) { return (i + 1) + '. ' + x.ask; }).join('\n\n');
-        var done = function () { copy.textContent = '복사했습니다'; setTimeout(function () { copy.textContent = '질문 전체 복사'; }, 2200); };
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(txt).then(done, function () { copy.textContent = '복사가 안 됩니다'; });
-        } else {
-          var ta = document.createElement('textarea');
-          ta.value = txt; ta.setAttribute('readonly', '');
-          ta.style.position = 'absolute'; ta.style.left = '-9999px';
-          document.body.appendChild(ta); ta.select();
-          try { document.execCommand('copy'); done(); } catch (_) { copy.textContent = '복사가 안 됩니다'; }
-          document.body.removeChild(ta);
-        }
-      });
-    }
-  }
-
-  app.addEventListener('input', function (ev) {
-    var el = ev.target, k = el.getAttribute && el.getAttribute('data-s');
-    if (!k) return;
-    if (k === 'area') {
-      var pos = el.selectionStart;
-      S.area = Math.max(0, num(el.value, S.area));
-      render();
-      var next = app.querySelector('[data-s="area"]');
-      if (next) { try { next.focus({ preventScroll: true }); next.setSelectionRange(pos, pos); } catch (_) { next.focus(); } }
+    const s = {};
+    app.querySelectorAll('[data-s]').forEach(el=>{s[el.dataset.s] = el===area ? el.valueAsNumber : el.value;});
+    const {error,g,food,summary}=evaluate(s);
+    const paper = app.querySelector('.bsi-paper');
+    if (paper) paper.remove();
+    const message = app.querySelector('.rg-message');
+    message.textContent=error||'';
+    if (error) {
+      area.setAttribute('aria-invalid','true');
+      output.innerHTML='<p class="calc__limit">면적을 확인하면 다음 단계와 질문 목록이 나타납니다.</p>';
       return;
     }
-    S[k] = el.value;
-    render();
-    var again = app.querySelector('[data-s="' + k + '"]');
-    if (again) { try { again.focus({ preventScroll: true }); } catch (_) {} }
+    area.removeAttribute('aria-invalid');
+    const tally={warn:0,neutral:0,ok:0};
+    g.forEach(x=>{tally[x.st]++;});
+    const priority=g.filter(x=>x.st==='warn');
+    const first=priority[0]||g.find(x=>x.ask);
+    const today = new Date().toLocaleDateString('ko-KR');
+    const title=priority.length?'우선 확인 '+priority.length+'건 · 판단 보류':'추가 확인 필요 · 판단 보류';
+    const details='출입구 직결 '+YESNO[s.door]+' · 내부 계단 복층 '+YESNO[s.duplex]+' · 위반 표기 '+YESNO[s.illegal]+' · 학교 인접 '+YESNO[s.school];
+    const label=example?'예시 조건':'사용자 응답';
+    const asks=[...priority,...g.filter(x=>x.st!=='warn'&&x.ask)];
+    const task = food ? '현장에서는 배기 덕트 경로와 외벽·옥상 사용 동의도 따로 확인하세요.' : '업종에 필요한 전력·급배수와 실제 피난 동선을 현장에서도 확인하세요.';
+    const opened=new Set(Array.from(output.querySelectorAll('details[open]')).map(el=>el.id));
+    const isFirst=!output.querySelector('details');
+    const messageText = '영업 허가 여부는 관할 기관에서 결정합니다. 대장·조례·회신 원본을 조회하지 않은 사전 점검입니다.';
+    const rowClass=st=>'rg-status rg-status--'+st;
+    output.innerHTML=`<div class="rg-summary">
+      <span class="rg-kicker">SCPI 1.1 &nbsp; / &nbsp; ${label} · 8개 관문</span>
+      <h2 class="rg-gate-title">${title}</h2><p>${summary}</p><p>${details}</p>
+      <div class="rg-meter" aria-hidden="true">${g.map((x,i)=>'<i class="'+rowClass(x.st)+'">'+(i+1)+'</i>').join('')}</div>
+      <p class="rg-counts">${Object.keys(tally).map(k=>'<span>'+ST[k]+' <b>'+tally[k]+'</b></span>').join('')}</p>
+      <div class="rg-summary__line"><span>먼저 준비할 자료</span><strong>${first.doc}</strong></div>
+      <p>${first.n} · ${first.who}</p>
+      <button type="button" class="btn btn--ghost btn--sm" data-bsi-print>점검표 1장 인쇄 · PDF 저장</button>
+    </div>
+    <div class="calc__limit"><p>${messageText} ${task}</p></div>
+    <div class="rg-actions"><h3 class="rg-heading">관문별 근거와 질문</h3><button type="button" class="rg-text-btn" id="gate-all">모두 펼치기</button></div>
+    <div class="calc__gates">
+      ${g.map((x,i)=>`<details class="rg-gate" id="scpi-${i+1}" ${(isFirst ? x===first : opened.has('scpi-'+(i+1)))?'open':''}>
+        <summary><span>0${i+1}</span><strong>${x.n}</strong><b class="${rowClass(x.st)}">${ST[x.st]}</b></summary>
+        <div class="rg-detail"><p>${x.note}</p><p><b>${x.who}</b> · ${x.doc}</p>
+          ${x.ask?'<div class="calc-gate__ask"><span>확인할 질문</span>'+x.ask+'</div>':''}
+        </div>
+      </details>`).join('')}
+    </div>
+    <div class="calc__equiv"><div class="calc__equiv-head"><h3>관할 문의용 질문 ${asks.length}개</h3>
+      <button class="btn btn--ghost btn--sm" type="button" id="gate-copy">질문 전체 복사</button></div>
+      <p class="calc__note">접수할 주소와 호실을 별도로 기재하고 해당 기관의 질문만 골라 사용하세요.</p>
+      <p id="gate-feedback" role="status"></p><textarea hidden readonly aria-label="복사용 질문 목록"></textarea></div>
+    <div class="calc__cta"><a class="btn btn--primary" href="/apply/?index=business" data-kpi="업종 허가 진단 신청 · 간이 체험">관할 확인 포함 진단 신청</a>
+      <a class="btn btn--ghost" href="/index/business/">여덟 관문 설명 보기</a></div>
+    <div class="calc__cmp"><span class="lbl">참고 기준 · 국가법령정보센터</span>
+      <p>오수는 환경부고시 제2025-165호 별표, 주차는 2026. 8. 25. 개정 별표의 일부 분류로 단순 비교했습니다. 예외와 지역별 기준은 계약 전에 관할과 확인하세요.</p>
+      <p class="rg-links">
+        <a href="https://law.go.kr/LSW/flDownload.do?flSeq=157950723">오수발생량 산정표</a>
+        <a href="https://www.law.go.kr/LSW/flDownload.do?flSeq=168526235">부설주차장 설치기준</a>
+        <a href="https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1032281923">다중이용업소법 시행령 제2조</a>
+        <a href="https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1032218689">건축법 제79조</a>
+        <a href="https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1015133173">교육환경법 제8조</a>
+      </p>
+    </div>`;
+    const all = output.querySelector('#gate-all'), items=Array.from(output.querySelectorAll('details'));
+    const sync = ()=> {all.textContent = items.every(el=>el.open) ? '모두 접기':'모두 펼치기';};
+    items.forEach(el=>el.addEventListener('toggle',sync));
+    sync();
+    all.addEventListener('click',()=> {
+      const expand=!items.every(el=>el.open);
+      items.forEach(el=>{el.open=expand;});sync();
+    });
+    const copy=output.querySelector('#gate-copy'), feedback=output.querySelector('#gate-feedback');
+    const text = summary+' · '+details+'\n\n'+asks.map((x,i)=>(i+1)+'. ['+x.who+'] '+x.ask).join('\n\n');
+    copy.addEventListener('click',async()=>{
+      try {
+        await navigator.clipboard.writeText(text);
+        feedback.textContent='질문 목록을 복사했습니다.';
+      } catch (_) {
+        const box=output.querySelector('textarea');
+        if (!box) return;
+        box.value=text;box.hidden=false;box.focus();box.select();
+        feedback.textContent='아래 선택한 문장을 직접 복사해 주세요.';
+      }
+    });
+    app.insertAdjacentHTML('beforeend',`<section class="bsi-paper">
+      <p>BLANK SPACE INDEX &nbsp; / &nbsp; SCPI 1.1 &nbsp; / &nbsp; ${label} · 무료 사전 점검</p>
+      <h1>${title}</h1><p>${summary}<br>${details}</p>
+      <h2>관문별 확인처와 준비 자료</h2>
+      <table><thead><tr><th>관문</th><th>상태</th><th>문의처</th><th>준비 자료</th></tr></thead><tbody>
+      ${g.map((x,i)=>'<tr><th>'+(i+1)+'. '+x.n+'</th><td>'+ST[x.st]+'</td><td>'+x.who+'</td><td>'+x.doc+'</td></tr>').join('')}
+      </tbody></table>
+      <h2>먼저 물어볼 질문</h2>
+      <ul>${asks.slice(0,3).map(x=>'<li><b>'+x.n+'</b> · '+x.ask+'</li>').join('')}</ul>
+      <p>${task}</p><p class="paper-foot">${messageText} · ${today}</p>
+    </section>`);
+  }
+  app.addEventListener('input',()=>{example=false;render();});
+  app.querySelector('#gate-reset').addEventListener('click',()=>{
+    app.querySelectorAll('[data-s]').forEach(el=>{el.value=base[el.dataset.s];});
+    example=true;output.innerHTML='';render();
   });
-
   render();
-
   try {
     var sent = false;
     app.addEventListener('input', function () {

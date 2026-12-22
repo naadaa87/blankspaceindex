@@ -52,7 +52,9 @@ const NAV = [
           { label: '└ 본 평가 (3·4단계)', href: '/index/smfi/' },
           { label: '└ 예비 진단 · 무료', href: '/index/smfi/check/' },
           { label: '적정임대료 진단', href: '/index/rent/' },
+          { label: '└ 임대료 비교 · 무료', href: '/index/rent/check/' },
           { label: '업종 영업 허가신청 진단', href: '/index/business/' },
+          { label: '└ 인허가 확인 · 무료', href: '/index/business/check/' },
         ],
       },
       {

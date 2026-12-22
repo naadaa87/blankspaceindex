@@ -10,13 +10,18 @@ module.exports = (entry) => {
   <section class="check-page">
     <div class="container check-page__grid">
       <aside class="check-side">
-        <p class="eyebrow">SMFI 2.1 · 예비 진단</p>
-        <h1 class="h1">같은 산식으로<br>내 공간을 계산해 보세요</h1>
-        <p class="lead" style="font-size:16.5px;">본 평가에 쓰는 것과 동일한 엔진이 이 브라우저 안에서 돌아갑니다. 점수와 모델 순위, 간이 수지까지 그대로 나옵니다 — 다만 자료의 등급이 달라 신뢰도가 낮게 표시됩니다.</p>
+        <p class="eyebrow">SMFI 2.1 · 예비 진단 r2</p>
+        <h1 class="h1">어떤 운영 방식이<br>내 공간에 맞을까요?</h1>
+        <p class="lead" style="font-size:16.5px;">권리와 용도부터 확인한 뒤 운영안별로 월 손익과 투자비 회수에 필요한 판매량을 비교합니다. 필수 조건이 확인되지 않으면 먼저 필요한 자료를 안내합니다.</p>
+        <details class="mobile-guidance">
+          <summary>진단 범위와 유의사항</summary>
+          <ul><li><b>약 5분 · ${D.GATES.length + D.QUESTIONS.length}문항</b> <span>기본 정보 → 결격 확인 ${D.GATES.length}개 → 영역별 ${D.QUESTIONS.length}문항.</span></li><li><b>저장되지 않습니다</b> <span>응답은 서버로 전송되지 않고 계산은 브라우저 안에서 끝납니다.</span></li><li><b>상한 추정치입니다</b> <span>자가 응답은 증거등급 C입니다. 모델별 면적 계수의 단위가 검증될 때까지 두 가지 가정을 함께 표시합니다.</span></li></ul>
+          <a href="/trust/revisions/#preview-r2">무료 진단 판정 기준 보기 →</a>
+        </details>
         <ul class="check-rules">
           <li><b>약 5분 · ${D.GATES.length + D.QUESTIONS.length}문항</b><span>기본 정보 → 결격 확인 ${D.GATES.length}개 → 영역별 ${D.QUESTIONS.length}문항.</span></li>
           <li><b>저장되지 않습니다</b><span>응답은 서버로 전송되지 않고 계산은 브라우저 안에서 끝납니다.</span></li>
-          <li><b>상한 추정치입니다</b><span>모든 응답이 증거등급 C로 계산됩니다. 정식 판정은 공부 서류와 현장 실측을 거쳐야 나옵니다.</span></li>
+          <li><b>상한 추정치입니다</b><span>자가 응답은 증거등급 C입니다. 모델별 면적 계수의 단위가 검증될 때까지 두 가지 가정을 함께 표시합니다.</span></li>
         </ul>
         <div class="side-formula">
           <span class="lbl">종합점수 산식</span>
@@ -25,7 +30,7 @@ module.exports = (entry) => {
         </div>
         <a class="link-arrow" href="/trust/methodology/">계산 기준 전체 보기</a>
       </aside>
-      <div class="wiz" id="smfi-app" aria-live="polite">
+      <div class="wiz" id="smfi-app">
         <noscript><div class="notice"><p>이 진단은 브라우저에서 계산됩니다. 자바스크립트를 켠 뒤 이용해 주세요.</p></div></noscript>
       </div>
     </div>
