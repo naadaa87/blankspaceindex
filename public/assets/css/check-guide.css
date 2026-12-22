@@ -8,3 +8,23 @@
   .mobile-guidance b {display:block}
   .mobile-guidance a {color:var(--teal);text-decoration:underline}
 }
+
+/* SMFI · one-sheet comparison. Keep individual labels readable in monochrome. */
+@media print {
+  #bsi-print-root .sx-paper-compare {display:grid;grid-template-columns:1fr 1fr;gap:4mm;margin:3mm 0}
+  #bsi-print-root .sx-paper-compare div {border:1px solid #abcac7;border-top:2pt solid #006c61;padding:2.5mm 4mm}
+  #bsi-print-root .sx-paper-compare div+div {border-top-color:#244d64}
+  #bsi-print-root .sx-paper-compare span {font-size:10pt;color:#325761;font-weight:600}
+  #bsi-print-root .sx-paper-compare strong {display:block;font-size:16pt;line-height:1.4;letter-spacing:-.03em}
+  #bsi-print-root .sx-paper-bars {break-inside:avoid}
+  #bsi-print-root .sx-rail {display:grid;align-items:center;grid-template-columns:25mm 1fr 31mm;gap:3mm;font-size:10pt;line-height:1.65}
+  #bsi-print-root .sx-rail b {text-align:right}
+  #bsi-print-root .sx-rail>i {background:#e8eff1}
+  #bsi-print-root .sx-rail>i>i {display:block;height:2.6mm;background:#006e61}
+  #bsi-print-root .sx-rail:nth-of-type(2)>i>i {background:#986412}
+  #bsi-print-root .sx-rail:nth-of-type(3)>i>i {background:#28628c}
+  #bsi-print-root .sx-rail:nth-of-type(4)>i>i {background:#728b91}
+  #bsi-print-root.sx-compact h2 {margin:3mm 0 1mm}
+  #bsi-print-root.sx-compact dl.sx-factsheet {row-gap:.6mm;padding:3mm}
+  #bsi-print-root.sx-compact li {font-size:10pt;line-height:1.4;margin-bottom:.7mm}
+}

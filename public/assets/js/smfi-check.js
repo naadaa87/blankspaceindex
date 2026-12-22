@@ -276,19 +276,25 @@
     </details>`;
   }
 
+  // Screen and print share one zero-based scale. An infeasible target can exceed capacity.
+  function unitBars(s, t) {
+    if (s.kind === 'sublease') return '';
+    const u = s.unit;
+    const scale = Math.max(t.maxUnits, t.target, t.beUnits, 1);
+    return [['현재 판매',t.units],['손익분기',t.beUnits],['목표 회수',t.target],['판매 한도',t.maxUnits]].map(row =>
+      `<div class="sx-rail"><span>${row[0]}</span><i><i style="width:${100*row[1]/scale}%"></i></i><b>${man(row[1])}${u}</b></div>`).join('');
+  }
+
   function balance(s, trial) {
     const t = trial, sub = s.kind === 'sublease', u = s.unit;
     const subtitle = t.capacityFail ? '손익분기에 월 한도보다 ' + man(t.beUnits - t.maxUnits) + u + ' 더 필요합니다.' :
       t.targetFail ? '목표 회수에 월 한도보다 ' + man(t.target - t.maxUnits) + u + ' 더 필요합니다.' :
       t.shortfall > 0 ? (sub ? '목표 기간 안에 회수가 어렵습니다.' : '회수 목표까지 월 ' + man(t.target - t.units) + u + ' 더 필요합니다.') :
         '이 가정에서는 목표 기간 안에 회수할 수 있습니다.';
-    const scale = Math.max(t.maxUnits, t.target, t.beUnits, 1);
-    const bars = sub ? '' : [['현재 판매',t.units],['손익분기',t.beUnits],['목표 회수',t.target],['판매 한도',t.maxUnits]].map(row =>
-      `<div class="sx-rail"><span>${row[0]}</span><i><i style="width:${100*row[1]/scale}%"></i></i><b>${man(row[1])}${u}</b></div>`).join('');
     return `<div class="sx-title"><h3>조정한 월 잔액</h3><span>${t.months}개월 목표</span></div>
       <strong class="sx-money">${cash(t.profit)}</strong><p class="sx-note">기준 대비 ${cash(Math.round((t.profit-s.profit)*10000)/10000)} · 조정 후 월 고정비 ${money(t.fixed)}</p>
       <p class="sx-turn">${subtitle}</p>
-      <div class="sx-rails">${bars}</div>
+      <div class="sx-rails">${unitBars(s,t)}</div>
       <div class="sx-line"><span>목표 기간의 회수 부족액</span><strong>${money(t.shortfall)}</strong></div>
       <div class="sx-line"><span>단순 회수</span><strong>${t.payback === null || t.capacityFail ? '산출 불가' : man(t.payback) + '개월'}</strong></div>
       <div class="sx-line"><span>목표 회수 월세 상한</span><strong>${t.rentLimit < 0 ? '월세 0원도 부족' : money(t.rentLimit)}</strong></div>
@@ -310,9 +316,14 @@
       G3:'비상구·피난 동선 현장 점검', G5:'최근 3년 이력과 보수 기록 요청',
       G11:'등기사항과 소유자의 서면 동의 확인', G12:'계약 기간과 갱신 조건 협의'
     };
+    let comparisonPanel = '', unitPanel = '';
     const warnings = incidentList(r).map(row => row[0] + ' / ' + (requests[row[0].split(' ')[0]] || row[1]));
     if (m) {
       const x = alternate ? m.alt : m, s = x.scenario, sub = s.kind === 'sublease';
+      comparisonPanel = `<div class="sx-paper-compare">${[m,m.alt].map((row,i) =>
+        `<div><span>${i ? 'B · 평 환산' : 'A · 기존 입력값'} · 기준 월 잔액</span><strong>${cash(row.scenario.profit)}</strong></div>`
+      ).join('')}</div>`;
+      if (!sub) unitPanel = `<div class="sx-paper-bars"><h2>조정 조건의 월 판매량 · ${t.months}개월 회수 목표</h2>${unitBars(s,t)}</div>`;
       lines.push(
         ['비교 가정', (alternate ? 'B · 평 환산' : 'A · 기존 입력값') + ' · ' + m.id + ' · 예비 ' + num(x.S) + '점'],
         ['기준 월 잔액', 'A ' + cash(m.scenario.profit) + ' / B ' + cash(m.alt.scenario.profit)],
@@ -327,9 +338,14 @@
     } else warnings.unshift('검토 조건이 해소되기 전에는 모델 점수와 수익 전망을 제시하지 않습니다.');
     const brand = 'BLANK SPACE INDEX    /    SMFI 2.1 · 예비 계산 r2    /    ' + date;
     const foot = '자가 응답 참고용 · 발행 정본과 구분됩니다. 손익은 가정값이며 세금·금융비·공사 기간과 잔존가치를 제외합니다.';
+    // Money and volume rows are presented graphically, with exact number labels.
+    const facts = lines.filter(row => row[0] !== '기준 월 잔액' && row[0] !== '월 판매');
     node.querySelector('.bsi-paper').innerHTML = `<p>${esc(brand)}</p><h1>공간수익화 적합성 평가</h1><h2>${esc(title)}</h2>
-      <dl class="sx-factsheet">${lines.map(row => `<dt>${esc(row[0])}</dt><dd>${esc(row[1])}</dd>`).join('')}</dl>
+      ${comparisonPanel}
+      <dl class="sx-factsheet">${facts.map(row => `<dt>${esc(row[0])}</dt><dd>${esc(row[1])}</dd>`).join('')}</dl>
+      ${unitPanel}
       <h2>확인할 조건</h2><ul>${warnings.map(w => `<li>${esc(w)}</li>`).join('')}</ul><p class="paper-foot">${esc(foot)}</p>`;
+    node.querySelector('.bsi-paper').classList.toggle('sx-compact', warnings.length > 6 || (b.name || '').length > 24);
     node.querySelector('[data-summary]').value = [brand,'공간수익화 적합성 평가 · ' + title].concat(lines.map(row => row.join(' / ')),warnings,foot).join('\n');
   }
 
