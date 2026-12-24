@@ -152,8 +152,8 @@
   "d": "2026-11-26"
  },
  "/insights/": {
-  "h": "4068c38fe5842688",
-  "d": "2026-12-23"
+  "h": "f57733f2e264ecbd",
+  "d": "2026-12-24"
  },
  "/insights/average-illusion/": {
   "h": "74126adc4665c672",
@@ -302,5 +302,9 @@
  "/insights/leak-history/": {
   "h": "3ac1ce842ca76123",
   "d": "2026-12-23"
+ },
+ "/insights/site-check-value/": {
+  "h": "ad3ec25e52e74a2b",
+  "d": "2026-12-24"
  }
 }
