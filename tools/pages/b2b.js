@@ -37,11 +37,11 @@ module.exports = (entry) => {
   <section class="dhero">
     <div class="container">
       <p class="eyebrow">B2B · 제휴</p>
-      <h1 class="h-display" style="font-size:clamp(30px,3.8vw,44px);max-width:820px;">데이터로 연결하고,<br><em>인사이트로 성장하는 파트너십</em></h1>
-      <p class="hero__sub" style="max-width:680px;">개인의 판단을 돕던 같은 체계를, 조직의 반복 업무 규격으로 제공합니다. 세 고객군의 자리로 나눠 안내드립니다.</p>
+      <h1 class="h-display" style="font-size:clamp(30px,3.8vw,44px);max-width:820px;">여러 점포를 검토할 때<br>같은 기준으로 비교하세요</h1>
+      <p class="hero__sub" style="max-width:680px;">프랜차이즈 출점 후보지부터 자산관리 회사의 공실, 지자체 상권 사업까지 검토 목적에 맞는 평가 항목을 제안합니다.</p>
       <div class="sit-btns">
         <a class="sit-btn" href="#franchise"><b>프랜차이즈 · 다점포</b><span>출점 검토의 표준화</span></a>
-        <a class="sit-btn" href="#broker"><b>중개 · 자산관리</b><span>설득의 근거 공급</span></a>
+        <a class="sit-btn" href="#broker"><b>중개 · 자산관리</b><span>임대 조건과 대안 비교</span></a>
         <a class="sit-btn" href="#public"><b>지자체 · 공공</b><span>상권 단위 공실 진단</span></a>
       </div>
       <div class="ph-strip" style="margin-top:38px;">

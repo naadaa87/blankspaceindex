@@ -28,17 +28,17 @@ module.exports = (entry) => {
     <div class="container doc-wrap">
       <div class="doc-toolbar reveal">
         <div><p class="eyebrow" style="margin-bottom:6px;">샘플 결과지 · 전 수치는 가상의 예시</p>
-        <h1 class="h2" style="font-size:22px;">적정임대료 진단 — Standard 결과지 (5면)</h1></div>
+        <h1 class="h2" style="font-size:22px;">적정임대료 진단 리포트 · 5쪽</h1></div>
         <div class="btn-row" style="margin:0;">
           <button class="btn btn--ghost" type="button" data-bsi-print>인쇄 · PDF 저장</button>
-          <a class="btn btn--primary" href="/index/rent/">이 진단 시작하기</a>
+          <a class="btn btn--primary" href="/index/rent/check/">임대료 계산하기</a>
         </div>
       </div>
 
       <!-- 표지 -->
       <article class="doc doc--cover reveal" aria-label="샘플 결과지 표지">
         <span class="doc__wm" aria-hidden="true">SAMPLE</span>
-        <div class="doc__brand"><span class="doc__logo"></span>BLANK SPACE INDEX</div>
+        <div class="doc__brand"><img src="/assets/img/favicon.svg?v=bsi26w" width="28" height="29" alt="">Blank Space Index</div>
         <p class="doc__kind">적정임대료 진단 결과지 <span class="code-tag">SRVI 2.1 · Standard</span></p>
         <h2 class="doc__title">서울 ○○구 ○○로 12, 1층 101호</h2>
         <dl class="doc__issue">

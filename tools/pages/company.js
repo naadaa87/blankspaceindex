@@ -11,8 +11,8 @@ module.exports = (entry) => {
   <section class="dhero">
     <div class="container">
       <p class="eyebrow">운영사 · 신뢰 구조</p>
-      <h1 class="h-display" style="font-size:clamp(30px,3.8vw,44px);max-width:840px;">평가하는 회사가<br>실행도 합니다. <em>그래서 먼저 말합니다</em></h1>
-      <p class="hero__sub" style="max-width:700px;">BLANK SPACE INDEX는 주식회사 블랭크가 운영합니다. 2015년부터 '공백'이라는 이름으로 비어 있는 상업 공간을 직접 기획·시공·운영해 왔고, 그 현장의 판단 기준을 평가 체계로 정리한 것이 이 지수들입니다. 평가와 실행이 한 회사에 있다는 구조는 이 체계의 힘이면서 동시에 관리해야 할 위험입니다 — 그래서 통제 장치를 함께 공개합니다.</p>
+      <h1 class="h-display" style="font-size:clamp(30px,3.8vw,44px);max-width:840px;">Blank Space Index를<br>만드는 사람들</h1>
+      <p class="hero__sub" style="max-width:700px;">주식회사 블랭크는 2015년부터 상업 공간을 기획하고 시공·운영해 왔습니다. 현장에서 임대 조건과 운영 방식을 결정할 때 쓰던 기준을 여덟 가지 지수로 정리했습니다.</p>
       <div class="btn-row"><a class="btn btn--ghost" href="${SITE.companySite}" rel="noopener">공백 · vacancy.co.kr 보기</a><a class="btn btn--ghost" href="mailto:${SITE.email}">채용 · 일반 문의</a></div>
     </div>
   </section>
@@ -22,8 +22,8 @@ module.exports = (entry) => {
       <div class="grid-2 reveal" style="display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:56px;align-items:center;">
         <div>
           <p class="eyebrow">평가 → 실행 → 데이터</p>
-          <h2 class="h1">순환이 이 체계의 뿌리입니다</h2>
-          <p class="lead">진단에서 발견한 문제를 개선·시공·운영으로 직접 해결하고, 실행의 결과가 다시 지수의 보정 데이터가 됩니다. 340여 개 공간의 수행 이력이 판단 기준의 원천이며, 거래 데이터만으로는 만들 수 없는 지식이 여기서 나옵니다. 다만 이 실적은 수행 역량의 증거일 뿐, 산식의 예측 정확성을 보증하지는 않습니다 — 그 검증은 별도의 절차로, 공개적으로 진행합니다.</p>
+          <h2 class="h1">현장 경험이 평가 기준이 되기까지</h2>
+          <p class="lead">340여 개 공간을 기획·개발·운영하며 얻은 경험을 진단 항목에 반영했습니다. 각 지수의 예측 정확도는 별도의 검증 절차를 거쳐 공개합니다.</p>
         </div>
         <figure class="layer-figure">${loop()}</figure>
       </div>

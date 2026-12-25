@@ -5,7 +5,7 @@ module.exports = (entry) => {
     <div class="container check-page__grid">
       <aside class="check-side">
         <p class="eyebrow">3분 무료 진단</p>
-        <h1 class="h1">이 공간에서 <br>먼저 볼 것은?</h1>
+        <h1 class="h1">이 공간에서<br>무엇부터 확인할까요?</h1>
         <p class="lead">여섯 가지 답으로 지금 확인할 문제와 다음에 할 일을 정리해 드립니다.</p>
         <details class="mobile-guidance">
           <summary>진단 범위와 유의사항</summary>

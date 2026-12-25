@@ -18,16 +18,16 @@ module.exports = (entry) => {
   const body = `
   <section class="dhero">
     <div class="container">
-      <p class="eyebrow">사이트 검색</p>
-      <h1 class="h-display" style="font-size:clamp(30px,3.8vw,44px);">찾는 말을<br>그대로 넣어 보세요</h1>
-      <p class="hero__sub" style="max-width:680px;">글 제목과 요약, 지수 설명, 용어, 지원제도 이름까지 한 번에 찾습니다. 검색어는 서버로 보내지 않고 브라우저 안에서만 처리합니다.</p>
+      <p class="eyebrow">인사이트 · 지수 · 용어</p>
+      <h1 class="h-display" style="font-size:clamp(30px,3.8vw,44px);">사이트 검색</h1>
+      <p class="hero__sub" style="max-width:680px;">지수와 진단 방법, 자료실의 글이나 용어를 찾아보세요.</p>
     </div>
   </section>
   <section class="section">
     <div class="container" style="max-width:860px;">
       <form class="srch" id="srch" role="search" autocomplete="off">
         <label class="sr-only" for="q">검색어</label>
-        <input class="srch__in" type="search" id="q" name="q" placeholder="예: 렌트프리, 정화조, 공실률, 착한임대인" aria-describedby="srch-hint">
+        <input class="srch__in" type="search" id="q" name="q" placeholder="렌트프리, 정화조, 공실률, 착한임대인" aria-describedby="srch-hint">
         <button class="btn btn--primary" type="submit">검색</button>
       </form>
       <p class="srch__hint" id="srch-hint">두 글자부터 찾습니다. 띄어쓴 말은 모두 들어간 것만 보여 줍니다.</p>

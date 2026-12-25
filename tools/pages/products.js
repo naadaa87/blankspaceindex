@@ -13,8 +13,8 @@ module.exports = (entry) => {
   <section class="dhero">
     <div class="container">
       <p class="eyebrow">상품 · 가격</p>
-      <h1 class="h-display" style="font-size:clamp(30px,3.8vw,44px);">내 상황에 맞는 상품부터<br>찾아 드릴게요</h1>
-      <p class="hero__sub" style="max-width:640px;">무료 진단에서 즉시 시작하는 셀프 진단, 전문가와 현장이 붙는 케이스형까지 — 어느 단계에서 시작하든 다음 단계로 비용이 이어지는 구조입니다.</p>
+      <h1 class="h-display" style="font-size:clamp(30px,3.8vw,44px);">진단 상품과 가격</h1>
+      <p class="hero__sub" style="max-width:640px;">간단한 조건 비교는 무료로 시작할 수 있습니다. 서류 검토나 현장 점검이 필요한 경우 상품별 범위와 비용을 먼저 확인하세요.</p>
       <div class="sit-btns" role="group" aria-label="상황 선택">
         <a class="sit-btn" href="#std"><b>공실을 갖고 있어요</b><span>원인 진단 · 조건 점검부터</span></a>
         <a class="sit-btn" href="#std"><b>계약·창업을 앞두고 있어요</b><span>관문 확인 · 적합성 평가부터</span></a>
@@ -28,7 +28,7 @@ module.exports = (entry) => {
     <div class="container">
       <div class="prod prod--free reveal">
         <div class="prod__head"><span class="chip chip--green">무료</span><h2 class="h2">3분 공간 진단</h2><span class="code-tag">P0</span></div>
-        <p class="prod__desc">주소와 몇 개의 응답으로 방향과 위험 신호, 확인되지 않은 항목을 봅니다. 저장되지 않고, 점수·금액·기간은 제시하지 않습니다.</p>
+        <p class="prod__desc">공간과 계약 상황을 선택하면 먼저 확인할 문제와 다음 행동을 정리해 드립니다.</p>
         <div class="prod__foot"><span class="prod__terms">즉시 · 웹 결과 화면</span><a class="btn btn--primary" href="/check/">지금 시작하기</a></div>
       </div>
     </div>

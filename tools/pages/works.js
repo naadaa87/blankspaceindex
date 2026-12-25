@@ -18,12 +18,12 @@ module.exports = (entry) => {
   <section class="dhero">
     <div class="container">
       <p class="eyebrow">실적 · 레퍼런스</p>
-      <h1 class="h-display" style="font-size:clamp(30px,3.8vw,44px);max-width:820px;">실행의 기록과,<br>검증이 채워질 자리</h1>
-      <p class="hero__sub" style="max-width:700px;">이 페이지는 두 층입니다. 위층은 2015년부터 직접 수행해 온 실행의 기록이고, 아래층은 평가 체계의 검증 증거가 쌓이는 대로 채워질 자리입니다. 두 층을 섞어 말하지 않습니다.</p>
+      <h1 class="h-display" style="font-size:clamp(30px,3.8vw,44px);max-width:820px;">블랭크의 공간 운영 사례</h1>
+      <p class="hero__sub" style="max-width:700px;">2015년부터 기획하고 운영한 공간을 유형별로 소개합니다. 각 지수의 검증 현황은 운영 사례와 구분해 공개합니다.</p>
     </div>
   </section>
 
-  <!-- 위층 · 실행 실적 -->
+  <!-- 실행 실적 -->
   <section class="section section--alt">
     <div class="container">
       <div class="section-head reveal"><p class="eyebrow">위층 · 실행 실적</p><h2 class="h1">만들어 온 기록</h2></div>
@@ -87,10 +87,10 @@ module.exports = (entry) => {
     </div>
   </section>
 
-  <!-- 아래층 · 평가 체계의 증거 -->
+  <!-- 평가 기준 -->
   <section class="section section--alt">
     <div class="container">
-      <div class="section-head reveal"><p class="eyebrow">아래층 · 평가 체계의 증거</p><h2 class="h1">여기는 아직 비어 있습니다</h2>
+      <div class="section-head reveal"><p class="eyebrow">아래층 · 평가 체계의 증거</p><h2 class="h1">지수별 검증 현황</h2>
       <p class="lead">진단 사례가 쌓이고 동의를 얻는 대로, 그리고 검증 조건이 충족되는 대로 아래 세 칸이 채워집니다. 빈칸을 미리 보여 드리는 것이 저희 방식입니다.</p></div>
       <div class="next-cards">
         ${[

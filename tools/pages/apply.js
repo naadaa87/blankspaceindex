@@ -1,5 +1,5 @@
 /**
- * 신청 허브 (/apply) — 제작지시서 7.3절
+ * 상담 안내 (/apply) — 제작지시서 7.3절
  *
  * 네 갈래(전문가 진단 · 본 평가 · 현장 점검 · 상담)를 한 폼으로 받는다.
  * 접수는 서버(/api/apply)로 가고, 접수번호가 바로 뜬다.
@@ -54,8 +54,8 @@ module.exports = (entry) => {
   <section class="dhero">
     <div class="container">
       <p class="eyebrow">신청 허브</p>
-      <h1 class="h-display" style="font-size:clamp(30px,3.8vw,44px);">무엇을 진행할지<br>여기서 고르시면 됩니다</h1>
-      <p class="hero__sub" style="max-width:680px;">네 갈래 중 하나를 골라 아래에서 바로 신청하시면 됩니다. 접수번호가 즉시 발급되고 접수 확인 메일이 바로 나갑니다. 담당자 회신은 <b>영업일 1일 안에</b> 드리고, 자료가 갖춰지면 영업일 3일 안에 1차 검토 방향을 회신드립니다.</p>
+      <h1 class="h-display" style="font-size:clamp(30px,3.8vw,44px);">전문가 상담 신청</h1>
+      <p class="hero__sub" style="max-width:680px;">검토가 필요한 내용을 선택하세요. 신청에 필요한 자료와 진행 절차를 확인할 수 있습니다.</p>
     </div>
   </section>
 

@@ -1,13 +1,13 @@
-/**
- * 지수 체계 소개 — 제작지시서 6.2절의 다섯 절 구성
- * ① 공실 시대와 판단 인프라의 공백  ② 다섯 번째 자리(포지셔닝)
- * ③ 일곱 지수의 지도와 연동 구조  ④ Standard·Pro와 3계층 리포트
- * ⑤ 평가→실행 순환과 통제 장치  → 진단·상세 분기
- */
 const { INDEXES, BADGES, PICTOGRAMS } = require('../data/registry');
-const { MARKET } = require('../data/site');
+const { glyph } = require('../partials/twin');
 const { assembly, loop } = require('../partials/figures');
 
+const models=[
+ ['SVDI','공실 원인','문의부터 계약까지, 어느 단계에서 멈췄을까?'],
+ ['SMFI','수익화 적합성','이 공간에 어떤 업종이 잘 맞을까?'],
+ ['SRVI','임대료 비교','월세와 무상 임대 기간을 함께 보면 어느 쪽이 유리할까?'],
+ ['SCPI','인허가 확인','이곳에서 영업하려면 어떤 조건을 확인해야 할까?']
+];
 const miniCard = (ix) => {
   const preparing = ix.status === 'preparing';
   return `<a class="index-card${preparing ? ' index-card--preparing' : ''}" href="/index/${ix.slug}/">
@@ -27,54 +27,39 @@ module.exports = (entry) => {
   <section class="dhero">
     <div class="container">
       <p class="eyebrow">지수 체계 소개</p>
-      <h1 class="h-display" style="font-size:clamp(30px,3.8vw,46px);max-width:820px;">공실의 시대에 없던 것은<br>데이터가 아니라 <em>판단</em>이었습니다</h1>
-      <p class="hero__sub" style="max-width:680px;">전국 일반상가 공실률 ${MARKET[0].num}%, 1층 ${MARKET[1].num}% — 숫자는 이미 충분히 공개되어 있습니다. 부족한 것은 그 숫자를 내 공간의 결정으로 바꿔 주는 판단의 인프라입니다. BLANK SPACE INDEX는 그 공백을 메우기 위해 만든 평가 체계입니다.</p>
-      <p class="muted" style="margin-top:12px;">통계 출처: ${MARKET[0].src} · ${MARKET[2].src}</p>
-    </div>
-  </section>
+      <h1 class="h-display" style="font-size:clamp(30px,3.8vw,46px);max-width:820px;">공간을 판단하는<br>여덟 가지 지수</h1>
+      <p class="hero__sub" style="max-width:680px;">지금 이용할 수 있는 네 가지 진단과 준비 중인 지수를 소개합니다. 각 지수가 답하는 질문과 판단 기준을 확인해 보세요.</p>
 
-  <!-- ② 다섯 번째 자리 -->
-  <section class="section section--alt">
-    <div class="container">
-      <div class="section-head reveal"><p class="eyebrow">포지셔닝</p><h2 class="h1">조회도, 시세도, 중개도 아닌<br><em>다섯 번째 자리</em></h2>
-      <p class="lead">기존의 네 자리는 각자의 일을 잘하고 있습니다. 다만 "그래서 내 공간은 어떻게 해야 하는가"라는 질문에는 어느 자리도 답하지 않습니다.</p></div>
-      <div class="pos-grid reveal">
-        ${[
-          ['조회 포털', '건물의 공부 정보를 보여 줍니다', '왜 그런지는 말하지 않습니다'],
-          ['시세 서비스', '얼마쯤인지 값을 보여 줍니다', '그 값의 근거와 조건은 말하지 않습니다'],
-          ['중개', '거래를 연결합니다', '거래 전 판단은 각자의 몫입니다'],
-          ['감정평가', '법적 효력이 있는 가액을 판정합니다', '수익화 전략을 설계하지는 않습니다'],
-        ]
-          .map(([t, d, g]) => `<div class="pos"><b>${t}</b><p>${d}</p><p class="pos__gap">${g}</p></div>`)
-          .join('')}
-        <div class="pos pos--us"><span class="lbl" style="color:#9DB4AE;">다섯 번째 자리</span><b>진단</b><p>왜 그런지, 그래서 무엇을 해야 하는지를 근거와 한계와 함께 판정합니다</p></div>
-      </div>
     </div>
   </section>
 
   <!-- ③ 지수 지도와 연동 -->
   <section class="section">
     <div class="container">
-      <div class="section-head reveal"><p class="eyebrow">일곱 개의 질문</p><h2 class="h1">지수의 지도</h2>
-      <p class="lead">각 지수는 공간에 대한 하나의 질문에 답합니다. 지금 이용할 수 있는 세 가지로 시작해, 검증을 마치는 순서대로 네 가지가 더해집니다. 공실 수익화 평가 진단은 Standard부터 본 평가까지 네 단계로 깊이를 고를 수 있습니다.</p></div>
+      <div class="section-head reveal"><p class="eyebrow">이용 가능</p><h2 class="h1">네 가지 진단</h2>
+      <p class="lead">공실 원인을 종합적으로 평가할 때는 수익화 적합성도 함께 살펴봅니다. <a class="model-jump" href="/#composition">3D로 계산해 보기 ↗</a></p></div>
       <div class="index-grid">
-        ${INDEXES.filter((i) => i.listed !== false).map(miniCard).join('\n        ')}
+        ${models.map(([code,name,q],i)=>{const ix=INDEXES.find(v=>v.code===code);return `<a class="index-card bsi-ix" href="/index/${ix.slug}/"><div class="index-card__top"><span>${code} ${ix.version}</span>${glyph(i)}</div><h3>${name}</h3><p>${q}</p><strong>평가 기준 보기 <span aria-hidden="true">↗</span></strong></a>`}).join('')}
       </div>
-      <div class="section-head reveal" style="margin-top:72px;margin-bottom:24px;">
+      <h2 class="h1" style="margin:60px 0 28px">준비 중인 지수</h2>
+      <div class="index-grid">
+        ${INDEXES.filter(i=>i.status==='preparing').map(miniCard).join('')}
+      </div>
+      </div></section><section class="section"><div class="container"><div class="section-head reveal" style="margin-bottom:24px;">
         <p class="eyebrow">상황에서 출발하기</p>
-        <h3 class="h2">지금 상황이라면, 어느 지수부터</h3>
+        <h3 class="h2">상황별 추천 진단</h3>
       </div>
       <div class="sp-wrap reveal">
         <table class="table sp-table">
           <thead><tr><th>지금 상황</th><th style="width:22%;">먼저 볼 지수</th><th>그 이유</th><th style="width:12%;"></th></tr></thead>
           <tbody>
             ${[
-              ['공실이 6개월을 넘겼다', '공실 수익화 평가 진단', '조건을 만지기 전에 원인의 자리를 먼저 갈라야 손실을 막습니다.', '/index/vacancy/'],
-              ['재계약 협상이 다가온다', '적정임대료 진단', '부를 숫자의 근거 — 유효임대료 기준의 내 위치가 협상의 출발점입니다.', '/index/rent/'],
-              ['계약·창업을 앞두고 있다', '업종 영업 허가신청 진단', '도장을 찍기 전에 여덟 관문부터 — 계약 후에는 되돌릴 수 없습니다.', '/index/business/'],
-              ['용도 전환·직접 운영을 고민한다', '공실 수익화 평가 진단 · 본 평가', '열네 가지 모델의 적합도와 경제성까지, 본 평가로 판정합니다.', '/index/smfi/'],
-              ['매입을 검토 중이다', '적합성 평가 + 적정임대료', '활용 계획의 성립과 임대료 가정 — 가격 판단의 두 기둥입니다.', '/index/smfi/'],
-              ['원격 결과에 확인 불가가 남았다', '현장 점검', '실측과 사진 증빙으로 추정을 확정으로 바꿉니다.', '/products/onsite/'],
+              ['공실이 6개월을 넘겼다', '공실 수익화 평가 진단', '임대료를 조정하기 전에 문의와 방문 중 어디에서 이탈하는지 확인합니다.', '/index/vacancy/'],
+              ['재계약 협상이 다가온다', '적정임대료 진단', '보증금과 무상 임대 기간을 월 단위로 환산해 재계약 조건을 비교합니다.', '/index/rent/'],
+              ['계약·창업을 앞두고 있다', '업종 영업 허가신청 진단', '계약 전에 영업에 필요한 건물 용도와 설비 조건을 확인합니다.', '/index/business/'],
+              ['용도 전환·직접 운영을 고민한다', '공실 수익화 평가 진단 · 본 평가', '14개 운영 모델의 적합도와 예상 손익을 비교합니다.', '/index/smfi/'],
+              ['매입을 검토 중이다', '적합성 평가 + 적정임대료', '운영하려는 업종이 공간에 맞는지, 가정한 임대료로 손익이 맞는지 봅니다.', '/index/smfi/'],
+              ['원격 결과에 확인 불가가 남았다', '현장 점검', '도면과 실제 치수가 일치하는지 현장에서 측정하고 사진으로 남깁니다.', '/products/onsite/'],
             ].map(([sit, ix, why, href]) => `<tr><th scope="row">${sit}</th><td><b>${ix}</b></td><td>${why}</td><td><a class="link-arrow" href="${href}" style="margin-top:0;">보기</a></td></tr>`).join('')}
           </tbody>
         </table>
@@ -82,8 +67,8 @@ module.exports = (entry) => {
       <div class="grid-2 reveal" style="display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:56px;align-items:center;margin-top:72px;">
         <div>
           <p class="eyebrow">지수는 서로를 돕습니다</p>
-          <h3 class="h2">따로 쓰면 진단, 함께 쓰면 체계</h3>
-          <p class="lead" style="font-size:16.5px;">공실 수익화 평가 진단은 어셈블리 지수입니다. 적정임대료 진단이 확인한 가격의 간극, 업종 영업 허가신청 진단이 걸러낸 법규의 결격, 적합성 평가의 모델 판정이 원인 축의 증거로 흘러 들어와 진단의 신뢰도를 끌어올립니다. 같은 주소의 케이스는 자동으로 연결됩니다.</p>
+          <h3 class="h2">여러 지수를 함께 보는 이유</h3>
+          <p class="lead" style="font-size:16.5px;">같은 공실이라도 임대료 부담이 문제일 때와 영업 허가가 어려울 때는 해결책이 달라집니다. 임대 조건, 인허가, 업종별 손익을 나란히 놓고 어떤 조건을 먼저 조정할지 판단합니다.</p>
         </div>
         <figure class="layer-figure">${assembly()}</figure>
       </div>
@@ -93,20 +78,20 @@ module.exports = (entry) => {
   <!-- ④ Standard·Pro와 3계층 -->
   <section class="section section--alt">
     <div class="container">
-      <div class="section-head reveal"><p class="eyebrow">이원 체계</p><h2 class="h1">같은 지수, 두 개의 약속 수준</h2>
-      <p class="lead">모든 지수는 즉시 계산되는 Standard와 전문가가 검토·서명하는 Pro의 두 버전으로 제공됩니다. 그 아래에는 결과의 신뢰 수준을 정의하는 세 개의 계층이 있습니다.</p></div>
+      <div class="section-head reveal"><p class="eyebrow">검토 범위</p><h2 class="h1">자료를 확인하는 세 단계</h2>
+      <p class="lead">입력한 조건으로 계산할 수 있는 항목과 전문가 검토 또는 현장 확인이 필요한 항목을 구분합니다.</p></div>
       <div class="tier-grid reveal">
         ${[
-          ['L1', '원격 자동', '공공데이터와 응답만으로 계산합니다. 사람의 판단이 들어가지 않으며, 결과는 범위와 방향까지만 — 확정 표현을 쓰지 않습니다.', '무료 진단 · Standard'],
-          ['L2', '심층 분석', '평가자가 원자료를 검토하고 사례를 직접 선정합니다. 시나리오와 민감도가 포함되고, 검토자 서명으로 제출 가능한 수준이 됩니다.', 'Pro · 본 평가'],
-          ['L3', '현장 검증', '실제로 방문해 측정하고 촬영합니다. 원격으로 알 수 없던 값이 확정되고, 증빙 사진이 붙는 최고 신뢰 계층입니다.', '현장 점검 결합'],
+          ['L1', '원격 자동', '입력한 조건과 지수별 기준을 바탕으로 예상 범위와 먼저 점검할 항목을 안내합니다.', '무료 진단 · Standard'],
+          ['L2', '심층 분석', '평가자가 원자료를 확인한 뒤 비교 사례를 고릅니다. 임대료나 수요가 달라지면 결과가 얼마나 바뀌는지 분석합니다.', 'Pro · 본 평가'],
+          ['L3', '현장 검증', '도면만으로 알기 어려운 출입 동선과 설비 상태를 현장에서 확인하고, 실측값과 사진을 리포트에 담습니다.', '현장 점검 결합'],
         ]
           .map(
             ([code, t, d, u]) => `<div class="tier"><span class="tier__code num">${code}</span><b>${t}</b><p>${d}</p><span class="chip chip--muted">${u}</span></div>`
           )
           .join('')}
       </div>
-      <p class="muted reveal" style="margin-top:20px;">계층이 올라갈수록 확인된 값이 늘고 신뢰도가 오릅니다. 어느 계층의 결과인지는 결과지에 항상 표기됩니다.</p>
+      <p class="muted reveal" style="margin-top:20px;">결과지에서 어디까지 확인했는지 살펴보세요.</p>
     </div>
   </section>
 
@@ -117,8 +102,8 @@ module.exports = (entry) => {
         <div>
           <p class="eyebrow">평가에서 실행까지</p>
           <h2 class="h1">진단으로 끝나지 않는 이유</h2>
-          <p class="lead">블랭크는 진단한 문제를 직접 해결해 온 회사입니다. 개선·시공·오픈·운영의 실행이 진단 뒤에 이어지고, 실행의 결과는 다시 지수의 보정 데이터가 됩니다. 이 순환이 이 체계가 책상 위 모형과 다른 이유입니다.</p>
-          <p class="lead" style="font-size:16px;">그리고 이 구조에는 통제가 붙습니다 — 판정은 이후 수주 여부와 무관하게 바뀌지 않고, 판정 분포를 공시할 계획이며, 고객은 평가 근거를 열람할 수 있습니다.</p>
+          <p class="lead">블랭크는 공간을 기획하고 직접 운영합니다. 진단 이후에는 문의, 방문, 계약 건수가 어떻게 달라졌는지 살펴봅니다. 이 기록은 다음 평가의 기준을 검토할 때 쓰입니다.</p>
+          <p class="lead" style="font-size:16px;">고객은 평가 근거를 열람할 수 있습니다. 이후 블랭크에 시공이나 운영을 맡기더라도 평가 결과는 달라지지 않습니다.</p>
           <a class="link-arrow" href="/company/">이해상충 통제 장치 자세히 보기</a>
         </div>
         <figure class="layer-figure">${loop()}</figure>

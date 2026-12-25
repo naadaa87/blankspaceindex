@@ -30,9 +30,7 @@ module.exports = (entry) => {
         </div>
         <a class="link-arrow" href="/trust/methodology/">계산 기준 전체 보기</a>
       </aside>
-      <div class="wiz" id="smfi-app">
-        <noscript><div class="notice"><p>이 진단은 브라우저에서 계산됩니다. 자바스크립트를 켠 뒤 이용해 주세요.</p></div></noscript>
-      </div>
+      <div class="wiz" id="smfi-app"></div><noscript><div class="notice"><p>이 진단은 브라우저에서 계산됩니다. 자바스크립트를 켠 뒤 이용해 주세요.</p></div></noscript>
     </div>
   </section>`;
 

@@ -17,8 +17,8 @@ module.exports = (entry) => {
   <section class="dhero">
     <div class="container">
       <p class="eyebrow">문의</p>
-      <h1 class="h-display" style="font-size:clamp(30px,3.8vw,44px);">궁금한 것을<br>그대로 보내 주세요</h1>
-      <p class="hero__sub" style="max-width:640px;">용건을 고르고 아래에 적어 주시면 바로 접수됩니다. 접수번호가 즉시 발급되고, 영업일 1일 안에 회신드립니다.</p>
+      <h1 class="h-display" style="font-size:clamp(30px,3.8vw,44px);">무엇을 도와드릴까요?</h1>
+      <p class="hero__sub" style="max-width:640px;">서비스 이용부터 기업 제휴, 결과 정정까지 용건에 맞는 문의 방법을 선택하세요.</p>
     </div>
   </section>
 
