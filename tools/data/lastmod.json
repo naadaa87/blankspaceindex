@@ -152,8 +152,8 @@
   "d": "2026-11-26"
  },
  "/insights/": {
-  "h": "f57733f2e264ecbd",
-  "d": "2026-12-24"
+  "h": "49595910d565cb78",
+  "d": "2026-12-25"
  },
  "/insights/average-illusion/": {
   "h": "74126adc4665c672",
@@ -306,5 +306,9 @@
  "/insights/site-check-value/": {
   "h": "ad3ec25e52e74a2b",
   "d": "2026-12-24"
+ },
+ "/insights/buy-checklist/": {
+  "h": "0b8e8da418803b68",
+  "d": "2026-12-25"
  }
 }
