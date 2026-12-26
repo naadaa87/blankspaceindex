@@ -152,7 +152,7 @@
   "d": "2026-11-26"
  },
  "/insights/": {
-  "h": "b82b9828a0e529fb",
+  "h": "3d1047c016b793bd",
   "d": "2026-12-26"
  },
  "/insights/average-illusion/": {
@@ -310,5 +310,9 @@
  "/insights/buy-checklist/": {
   "h": "0b8e8da418803b68",
   "d": "2026-12-25"
+ },
+ "/insights/vacant-asset-price/": {
+  "h": "4c9b5ab91fe449eb",
+  "d": "2026-12-26"
  }
 }
