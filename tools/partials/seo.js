@@ -31,7 +31,7 @@ const organization = () => ({
   '@type': 'Organization',
   '@id': SITE.origin + '/#org',
   name: 'BLANK SPACE INDEX',
-  alternateName: '주식회사 블랭크 · 공백',
+  alternateName: ['BSI', '블랭크 스페이스 인덱스'],
   url: SITE.origin,
   logo: abs('/assets/img/apple-touch-icon.png'),
   email: SITE.email,
@@ -43,7 +43,8 @@ const organization = () => ({
     '용도변경 검토', '현장 실측 점검',
   ],
   areaServed: { '@type': 'Country', name: '대한민국' },
-  sameAs: [SITE.companySite],
+  // 운영 회사 — 회사 공식 홈페이지의 구조화 데이터와 같은 식별자를 쓴다
+  parentOrganization: { '@type': 'Organization', '@id': SITE.corpSite + '/#org', name: SITE.biz.company, alternateName: ['블랭크', 'BLANK'], url: SITE.corpSite + '/' },
 });
 
 /* 빵부스러기 — 페이지의 위치를 알려 검색결과에 경로가 표시되게 한다 */

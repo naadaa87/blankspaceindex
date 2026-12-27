@@ -42,8 +42,9 @@ const footer=()=>`<footer class="bsi-end">
       <div><b>무료 진단</b>${groupLinks(links[0][2])}</div>
       <div><b>리포트</b>${groupLinks(links[1][2].filter((_,i)=>[0,2,5,6].includes(i)))}<a href="/apply/">전문가 상담</a></div>
       <div><b>평가 기준</b>${groupLinks([['신뢰와 검증','/trust/'],['방법론','/trust/methodology/'],['지수별 설명서','/trust/model-cards/'],['자료와 출처','/trust/data/'],['이의와 정정','/trust/governance/']])}</div>
-      <div><b>블랭크</b>${groupLinks([['운영사 소개','/company/'],['공간 운영 사례','/works/'],['기업·제휴','/b2b/'],['공백','https://vacancy.co.kr/'],['임대인센터','https://vacancy.co.kr/center']])}</div>
+      <div><b>블랭크</b>${groupLinks([['운영사 소개','/company/'],['공간 운영 사례','/works/'],['기업·제휴','/b2b/'],['임대인센터','https://vacancy.co.kr/center']])}</div>
     </div>
+    <nav class="bsi-family" aria-label="패밀리 사이트"><b>패밀리 사이트</b>${SITE.family.map(([name,url,desc])=>`<a href="${url}" title="${desc}">${name}</a>`).join('')}</nav>
     <div class="bsi-legals"><p>${NOTICES.disclaimer}</p><p>모든 상담과 진단은 신청서 접수 후 서면 견적으로 진행합니다. 온라인 결제는 받지 않습니다.</p></div>
     <div class="bsi-bottom"><span>© <span data-year>2026</span> BLANK Inc.</span><nav aria-label="약관">${groupLinks([['이용약관','/legal/terms/'],['개인정보처리방침','/legal/privacy/'],['환불 규정','/legal/refund/'],['고지 사항','/legal/notice/']])}</nav></div>
   </div>

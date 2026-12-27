@@ -111,6 +111,8 @@ body{letter-spacing:-.022em}
 .bsi-end b{display:block;font-size:1rem;margin-bottom:14px}
 .bsi-map a:not(.bsi-brand){display:block;width:fit-content;margin-bottom:8px}
 .bsi-legals{color:#526480;font-size:.846rem;padding:24px 0;border-block:1px solid #dce5f1}
+.bsi-family{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 20px;margin-bottom:28px}
+.bsi-end .bsi-family b{margin:0;font-size:.92rem}
 .bsi-bottom{justify-content:space-between;padding-top:24px;gap:16px;font-size:.875rem;flex-wrap:wrap}
 .bsi-bottom nav{gap:16px;flex-wrap:wrap}
 .bsi-actions,.bsi-brand,.bsi-pill{flex-shrink:0}

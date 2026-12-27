@@ -13,7 +13,7 @@ module.exports = (entry) => {
       <p class="eyebrow">운영사 · 신뢰 구조</p>
       <h1 class="h-display" style="font-size:clamp(30px,3.8vw,44px);max-width:840px;">Blank Space Index를<br>만드는 사람들</h1>
       <p class="hero__sub" style="max-width:700px;">주식회사 블랭크는 2015년부터 상업 공간을 기획하고 시공·운영해 왔습니다. 현장에서 임대 조건과 운영 방식을 결정할 때 쓰던 기준을 여덟 가지 지수로 정리했습니다.</p>
-      <div class="btn-row"><a class="btn btn--ghost" href="${SITE.companySite}" rel="noopener">공백 · vacancy.co.kr 보기</a><a class="btn btn--ghost" href="mailto:${SITE.email}">채용 · 일반 문의</a></div>
+      <div class="btn-row"><a class="btn btn--ghost" href="${SITE.corpSite}/" rel="noopener">블랭크 공식 홈페이지 보기</a><a class="btn btn--ghost" href="${SITE.companySite}" rel="noopener">공백 · vacancy.co.kr 보기</a><a class="btn btn--ghost" href="mailto:${SITE.email}">채용 · 일반 문의</a></div>
     </div>
   </section>
 
