@@ -152,8 +152,8 @@
   "d": "2026-11-26"
  },
  "/insights/": {
-  "h": "3d1047c016b793bd",
-  "d": "2026-12-26"
+  "h": "70bedc53581cde83",
+  "d": "2026-12-27"
  },
  "/insights/average-illusion/": {
   "h": "74126adc4665c672",
@@ -314,5 +314,9 @@
  "/insights/vacant-asset-price/": {
   "h": "4c9b5ab91fe449eb",
   "d": "2026-12-26"
+ },
+ "/insights/capex-3years/": {
+  "h": "b23cf8c348c72cdf",
+  "d": "2026-12-27"
  }
 }
