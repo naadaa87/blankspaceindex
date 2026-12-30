@@ -152,8 +152,8 @@
   "d": "2026-11-26"
  },
  "/insights/": {
-  "h": "92ea82fda9e08b02",
-  "d": "2026-12-29"
+  "h": "8a387316417cc446",
+  "d": "2026-12-30"
  },
  "/insights/average-illusion/": {
   "h": "74126adc4665c672",
@@ -326,5 +326,9 @@
  "/insights/what-we-dont-say/": {
   "h": "d8607086b99cf4c5",
   "d": "2026-12-29"
+ },
+ "/insights/appraisal-difference/": {
+  "h": "93fac2bd58101dec",
+  "d": "2026-12-30"
  }
 }
