@@ -1,6 +1,6 @@
 # BLANK SPACE INDEX — 전문
 
-> 이 파일은 https://blankspaceindex.com 의 공개 페이지 본문을 한곳에 모은 것입니다. 기준일 2026-12-30. 목차와 인용 주의사항은 https://blankspaceindex.com/llms.txt 를 보십시오.
+> 이 파일은 https://blankspaceindex.com 의 공개 페이지 본문을 한곳에 모은 것입니다. 기준일 2026-12-31. 목차와 인용 주의사항은 https://blankspaceindex.com/llms.txt 를 보십시오.
 > 인용할 때: 저희 진단은 감정평가가 아니며, 공개 지수는 모두 전문가 설계 단계입니다. 수치는 범위와 판정으로 제시되며 수익·인허가를 보장하지 않습니다.
 
 

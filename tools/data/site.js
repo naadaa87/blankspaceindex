@@ -22,6 +22,8 @@ const SITE = {
     ['블랭크 공식 홈페이지', 'https://blankgroup.kr/', '주식회사 블랭크 회사 소개와 포트폴리오'],
     ['공백', 'https://vacancy.co.kr/', '상가·건물 공실개발 솔루션'],
     ['블랭크 파트너스', 'https://blankpartners.kr/', '사업·운영 파트너 모집'],
+    ['지유공간개발', 'https://guspace.kr/', '건물 시설관리(FM)·자산관리(PM)'],
+    ['오르비스중개법인', 'https://orbis-estate.com/', '상업용 부동산 중개·상권분석'],
     ['최시준 대표', 'https://choisijun.com/', '대표 경력, 강의, 공간 포트폴리오'],
   ],
   email: 'spaceblank0100@gmail.com',
