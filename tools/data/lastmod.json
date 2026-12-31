@@ -152,8 +152,8 @@
   "d": "2026-11-26"
  },
  "/insights/": {
-  "h": "8a387316417cc446",
-  "d": "2026-12-30"
+  "h": "a68428ed7134f4fc",
+  "d": "2026-12-31"
  },
  "/insights/average-illusion/": {
   "h": "74126adc4665c672",
@@ -330,5 +330,9 @@
  "/insights/appraisal-difference/": {
   "h": "93fac2bd58101dec",
   "d": "2026-12-30"
+ },
+ "/insights/conflict-of-interest/": {
+  "h": "e8b010236dbff7e8",
+  "d": "2026-12-31"
  }
 }
