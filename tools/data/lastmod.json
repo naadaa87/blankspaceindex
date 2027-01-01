@@ -152,8 +152,8 @@
   "d": "2026-11-26"
  },
  "/insights/": {
-  "h": "a68428ed7134f4fc",
-  "d": "2026-12-31"
+  "h": "e9d37dae6f381f95",
+  "d": "2027-01-01"
  },
  "/insights/average-illusion/": {
   "h": "74126adc4665c672",
@@ -334,5 +334,9 @@
  "/insights/conflict-of-interest/": {
   "h": "e8b010236dbff7e8",
   "d": "2026-12-31"
+ },
+ "/insights/franchise-site-review/": {
+  "h": "4127898b32e9bc5d",
+  "d": "2027-01-01"
  }
 }
